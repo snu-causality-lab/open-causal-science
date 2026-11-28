@@ -1,6 +1,6 @@
 # Causal graph foundations
 
-The [Lean cases](../OpenCausalScience/Examples/DSeparation.lean) check d-separation on four-vertex collider, chain, and fork graphs using the project's finite DAG library. The topics below follow their mathematical dependencies.
+The topics below follow their mathematical dependencies.
 
 ## Statistical graphical models
 
@@ -13,7 +13,9 @@ The [Lean cases](../OpenCausalScience/Examples/DSeparation.lean) check d-separat
 
 ## DAG separation and causal identification
 
-1. **d-Separation.** Start with the executable active-path criterion for finite DAGs. Connect it to the lecture's direction-sensitive search by proving the correspondence. A subsequent theorem relates graph separation to conditional independence under the global Markov property. [Geiger, Verma, and Pearl, Networks, 1990](https://doi.org/10.1002/net.3230200504) · [Shachter, UAI, 1998](https://web.stanford.edu/~shachter/pubs/bayesbl.pdf)
+1. **d-Separation.** The finite DAG reference checker searches for active simple paths and rejects coincident or conditioned endpoints. On the four-vertex examples, conditioning on the collider or its descendant connects the two parents. The chain and fork agree on all 48 queries with distinct singleton endpoints. The collider has the same skeleton and gives a different answer on one unconditioned query. [Reference checker](../OpenCausalScience/Graph/DSeparation.lean) · [Lean examples](../OpenCausalScience/Examples/DSeparation.lean) · [Geiger, Verma, and Pearl, Networks, 1990](https://doi.org/10.1002/net.3230200504)
+
+   The [Bayes-ball companion](papers/shachter-1998-bayes-ball.md) proves that the directional worklist search agrees with the active-path criterion under its endpoint conventions.
 2. **Do-calculus.** Define intervention graph operations, then check the graphical premises of a rule on a worked example. The finite probability identity for supported action–observation exchange is in the [Rule 2 companion](papers/pearl-1995-do-calculus.md). [Pearl, Biometrika, 1995](https://doi.org/10.1093/biomet/82.4.669)
 3. **Tian's Identify procedure.** Ancestral marginalization and c-component extraction compute one causal factor from another. The [Q-decomposition companion](papers/tian-pearl-2003-q-decomposition.md) proves these steps for finite independent-root SCMs and uses them to justify successful execution of the graph plan under observational positivity. The 2003 report leaves identifiability unresolved when the ancestral reduction stalls. [Tian, 2002 dissertation](https://ftp.cs.ucla.edu/pub/stat_ser/r309.pdf) · [Tian and Pearl, 2003, Figure 7 and following discussion](https://ftp.cs.ucla.edu/pub/stat_ser/R290-L.pdf#page=26)
 4. **Observational ID.** The [joint ID companion](papers/shpitser-pearl-2006-joint-id.md) proves that intervening on additional nonancestors leaves the query unchanged. The [graphical fixing companion](papers/richardson-et-al-2023-nested-markov.md) proves the persistence of fixable choices. A [later note by Shpitser](papers/shpitser-2023-id-failure.md) characterizes failure using the exact input query. [Huang and Valtorta, AAAI, 2006](https://cdn.aaai.org/AAAI/2006/AAAI06-180.pdf) · [Huang and Valtorta, UAI, 2006](https://www.cse.sc.edu/~mgv/papers/HuangValtortaUAI06.pdf)
