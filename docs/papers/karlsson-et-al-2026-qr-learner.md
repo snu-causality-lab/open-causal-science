@@ -75,7 +75,7 @@ in the rare stratum and zero elsewhere, and take $f=1$ everywhere.
 
 The assignment is randomized given the stratum and the nuisances are fixed.
 Here $\tau=0$, $\widetilde C=1$, $\widetilde\sigma^2=0$, and
-$\operatorname{Var}(\epsilon)=3/4$. The rare stratum has probability $1/10$
+$\mathrm{Var}(\epsilon)=3/4$. The rare stratum has probability $1/10$
 among treated units, giving $L_1=3/10$ and $L_0=0$. The printed bound is
 $3/5<3/4$. `stratified_design` checks the trial probabilities and overlap.
 `printed_bound_counterexample` checks the centered cross term, its variance,
@@ -98,7 +98,7 @@ For constant propensity, each standardized risk equals the printed risk.
 finite randomized laws, using the potential-outcome residuals and
 $\mathbb E[(Y^1-Y^0-\tau(X))^2\mid S=1]$ for
 $\widetilde\sigma^2$. The latter equals
-$\operatorname{Var}(Y^1-Y^0\mid S=1)-\operatorname{Var}(\tau(X)\mid S=1)$
+$\mathrm{Var}(Y^1-Y^0\mid S=1)-\mathrm{Var}(\tau(X)\mid S=1)$
 when $\tau$ is the conditional mean effect. The proof uses the mean-zero
 cross term and the two-arm conditional squared error.
 [Lean proof](../../OpenCausalScience/Papers/KarlssonEtAl2026/PseudoRisk.lean)
@@ -114,10 +114,10 @@ $C+A\delta^2-2B\delta$ and its unique minimizer is $\widehat\delta=B/A$.
 With a fixed test covariate second moment $T$, the squared PEHE of that fit
 is $T(B/A)^2$. If $\mathbb E[B\mid D]=0$ for the given training design $D$,
 the conditional expected squared PEHE is
-$(T/A^2)\operatorname{Var}(B\mid D)$. Decreasing the variance of
+$(T/A^2)\mathrm{Var}(B\mid D)$. Decreasing the variance of
 $B$ then decreases expected squared PEHE when $T>0$ and the variance decrease
 is strict. For any fixed $\delta\ne 0$, the empirical cross term has variance
-$4\delta^2\operatorname{Var}(B)$. The calculation compares actual variances
+$4\delta^2\mathrm{Var}(B)$. The calculation compares actual variances
 while holding the design, fitted class, and test law fixed. Comparing upper
 bounds alone leaves either ordering of the actual variances possible.
 

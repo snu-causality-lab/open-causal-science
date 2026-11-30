@@ -31,6 +31,8 @@ OpenCausalScience/
 
 ## Paper records
 
+For named operators in GitHub Markdown math, use forms such as `\mathrm{Var}`.
+
 Use one Markdown record per paper in `docs/papers/`, with a stable filename such as `witte-et-al-2020-efficient-adjustment.md`. Give the record a level-one title followed by a topic comment such as `<!-- topic: Adjustment -->`. Use sections within the record for multiple figures, statements, or connected versions.
 
 Link new references directly to the record, adding a section fragment when useful. Older links into `paper-checks.md` are retained through `index-anchor` and `topic-anchor` comments. Keep those comments when updating an existing record.
