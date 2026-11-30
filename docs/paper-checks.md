@@ -14,6 +14,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Correa, Tian and Bareinboim (2019) · Theorem 2, necessity](papers/correa-tian-bareinboim-2019-selection-identification.md#where-the-selected-only-rc-procedure-stops) | **Verified counterexample** · RC stops on a six-vertex graph where adjustment using the selected sample recovers the same effect. |
 | [Elahi, Akbari, Etesami, Kiyavash and Thiran (2024) · Lemma 2 and Algorithm 1, line 8](papers/elahi-et-al-2024-fast-proxy-experiment-design.md#the-intervention-domain) | **Verified counterexample** · The printed split network can select the outcome itself, even when the resulting experiment cannot identify its response to treatment. |
 | [Elahi, Akbari, Etesami, Kiyavash and Thiran (2024) · Lemma 2, eligibility of adjustment variables](papers/elahi-et-al-2024-fast-proxy-experiment-design.md#a-treatment-descendant-in-the-adjustment-set) | **Verified counterexample** · A zero-cost observational cut can adjust for a treatment descendant and give the wrong response, even with interventions restricted to vertices outside the target ancestor set. |
+| [Karlsson et al. (2026) · Lemma 1 with covariate-dependent assignment](papers/karlsson-et-al-2026-qr-learner.md#lemma-1-and-covariate-dependent-assignment) | **Verified counterexample** · A stratified randomized trial gives variance 3/4 for Lemma 1’s epsilon and a printed upper bound of 3/5. |
 | [Lee and Honavar (2016) · Section 4.1.1, six-label bound](papers/lee-honavar-2016-rpcd.md#the-original-construction) | **Verified counterexample** · A 13-item skeleton has an unshielded triple that needs twelve middle-path labels from either endpoint. |
 | [Park and Lee (2026) · Proposition 1, no-conflict test](papers/park-lee-2026-ctf-scb.md#the-proceedings-statements) | **Verified counterexample** · The test can reject an action with a realizable reward. |
 | [Park and Lee (2026) · Proposition 2, equivalent specifications](papers/park-lee-2026-ctf-scb.md#the-proceedings-statements) | **Verified counterexample** · Distinct possibly optimal specifications can be equivalent. |
@@ -32,6 +33,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Akbari, Etesami and Kiyavash (2025) · Definition 5 and Algorithm 1](papers/akbari-et-al-2025-optimal-experiment-design.md#hedge-hull-with-no-proper-hedge) | **Verified discrepancy** · The algorithm returns the target when the union of proper hedges is empty. |
 | [Chickering (2002) · Figure 2, Step 8, eligible parents](papers/chickering-2002-greedy-equivalence-search.md#eligible-parents-in-step-8) | **Verified discrepancy** · The parent choice for inserting an arrow into `Y` must exclude `Y` itself. |
 | [Ghassami, Salehkaleybar, Kiyavash and Bareinboim (2018) · Lemma 1, inequality direction](papers/ghassami-et-al-2018-budgeted-experiment-design.md#the-printed-inequality) | **Verified discrepancy** · The main text reverses the inequality. Supplementary Appendix B proves the increasing direction. |
+| [Karlsson et al. (2026) · §4.2 and Appendix A.2](papers/karlsson-et-al-2026-qr-learner.md#pseudo-risk-decomposition) | **Verified discrepancy** · The displayed cross term has the opposite sign. |
 | [Kivva et al. (2022) · Example 2, two probabilities](papers/kivva-et-al-2022-general-identifiability.md#the-two-printed-probabilities) | **Verified discrepancy** · The printed probabilities are twice the exact cell masses. The two models still disagree on the target. |
 | [Lam, Andrews and Ramsey (2022) · Supplement Lemma B.8(c), edge count in the proof](papers/lam-et-al-2022-grasp.md#edge-count-in-lemma-b8c) | **Verified discrepancy** · The covered reversal preserves the original DAG’s arrow count. Figure 2 shows that the reinduced DAG can be sparser. |
 | [Lee and Honavar (2016) · Appendix, maximal pivots and the proof of Lemma 5](papers/lee-honavar-2016-rcd-light.md#the-appendix-corrections) | **Verified discrepancy** · The maximal-pivot set uses the forward word twice, and the unequal-pivot formula uses a one-sided difference. |
@@ -181,6 +183,10 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Bareinboim, Tian and Pearl (2014), recovery from selection bias](papers/bareinboim-tian-pearl-2014-selection-recovery.md)
 - [Correa, Tian and Bareinboim (2018), adjustment under confounding and selection](papers/correa-tian-bareinboim-2018-selection-adjustment.md)
 - [Correa, Tian and Bareinboim (2019), causal identification under selection](papers/correa-tian-bareinboim-2019-selection-identification.md)
+
+## Treatment effect estimation
+
+- [Karlsson et al. (2026), the QR-learner](papers/karlsson-et-al-2026-qr-learner.md)
 
 ## Uncertainty quantification
 

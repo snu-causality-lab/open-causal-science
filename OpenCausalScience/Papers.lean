@@ -6,6 +6,9 @@ public import OpenCausalScience.AugmentationParentPairs
 public import OpenCausalScience.Papers.JungEtAl2024.SequentialAdjustment
 public import OpenCausalScience.Papers.JungEtAl2024.SequentialFormula
 public import OpenCausalScience.Papers.JungEtAl2024.StageGraph
+public import OpenCausalScience.Papers.KarlssonEtAl2026.LinearPEHE
+public import OpenCausalScience.Papers.KarlssonEtAl2026.PseudoRisk
+public import OpenCausalScience.Papers.KarlssonEtAl2026.VarianceCounterexamples
 public import OpenCausalScience.Papers.KimEtAl2024.DeduceDep
 public import OpenCausalScience.Papers.LeeEtAl2019.GeneralIdentifiabilityErratum
 public import OpenCausalScience.Papers.HwangEtAl2023.ContextIndependence
