@@ -1460,3 +1460,7 @@ open OpenCausalScience.Papers.VermaPearl1990.ExecutableQuery
 #print axioms OpenCausalScience.Papers.KarlssonEtAl2026.VarianceCounterexamples.binary_erm_loss_le
 #print axioms OpenCausalScience.Papers.KarlssonEtAl2026.VarianceCounterexamples.balanced_design
 #print axioms OpenCausalScience.Papers.KarlssonEtAl2026.VarianceCounterexamples.lower_variance_higher_expected_pehe
+
+#print axioms OpenCausalScience.Papers.ArnoEtAl2026.Clipping.clipping_reverses_pair
+#print axioms OpenCausalScience.Papers.ArnoEtAl2026.Clipping.clip_label_complement
+#print axioms OpenCausalScience.Papers.ArnoEtAl2026.Clipping.shared_dr_score_can_reverse_order

@@ -186,6 +186,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 
 ## Treatment effect estimation
 
+- [Arno et al. (2026), Rank-Learner](papers/arno-et-al-2026-rank-learner.md)
 - [Karlsson et al. (2026), the QR-learner](papers/karlsson-et-al-2026-qr-learner.md)
 
 ## Uncertainty quantification
