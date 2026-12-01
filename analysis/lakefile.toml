@@ -26,6 +26,7 @@ globs = [
   "OpenCausalScienceAnalysis.Decision.SCB2026Transport",
   "OpenCausalScienceAnalysis.Estimation.RankLearner",
   "OpenCausalScienceAnalysis.Identification.CanonicalDomainReduction",
+  "OpenCausalScienceAnalysis.Identification.FiniteProxyIdentification",
   "OpenCausalScienceAnalysis.Identification.TianKernelOperations",
   "OpenCausalScienceAnalysis.Uncertainty.ConformalShapley",
 ]

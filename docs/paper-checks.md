@@ -48,6 +48,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - <a name="jeong-tian-and-bareinboim-2022-lemma-4"></a>[Jeong, Tian and Bareinboim (2022), Lemma 4](papers/jeong-tian-bareinboim-2022-front-door.md)
 - <a name="jung-park-and-lee-2024-sequential-adjustment-correction"></a>[Jung, Park and Lee (2024), sequential adjustment correction](papers/jung-park-lee-2024-sequential-adjustment.md)
 - <a name="perković-et-al-2018-dag-adjustment"></a>[Perković et al. (2018), DAG adjustment](papers/perkovic-et-al-2018-dag-adjustment.md)
+- [Rotnitzky and Smucler (2020), efficient adjustment in a DAG](papers/rotnitzky-smucler-2020-efficient-adjustment.md)
 - [Runge (2021), the O-set construction](papers/runge-2021-o-set.md)
 - [Smucler, Sapienza and Rotnitzky (2022), adjustment efficiency graph](papers/smucler-et-al-2022-adjustment-efficiency-graph.md)
 - <a name="witte-et-al-2020-figure-2b"></a><a name="witte-et-al-2020-figure-2f"></a>[Witte et al. (2020), efficient adjustment](papers/witte-et-al-2020-efficient-adjustment.md)
@@ -85,6 +86,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Meek (1995), orientation rules and consistent extensions](papers/meek-1995-orientation.md)
 - [Park et al. (2026), Breaking Bad](papers/park-et-al-2026-component-parent-deletion.md)
 - [Raskutti and Uhler (2018), sparsest permutations](papers/raskutti-uhler-2018-sparsest-permutations.md)
+- [Solus, Wang and Uhler (2021), greedy permutation-based causal inference](papers/solus-wang-uhler-2021-greedy-permutation.md)
 - [Spirtes and Glymour (1991), oracle PC](papers/spirtes-glymour-1991-pc.md)
 - [Wang, Qin and Zhou (2023), local background knowledge](papers/wang-qin-zhou-2023-local-background-knowledge.md)
 - [Wienöbst, Bannach and Liśkiewicz (2021), consistent PDAG extensions](papers/wienobst-bannach-liskiewicz-2021-pdag-extension.md)
@@ -109,6 +111,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - <a name="verma-and-pearl-1990-dag-equivalence"></a>[Verma and Pearl (1990), DAG equivalence](papers/verma-pearl-1990-dag-equivalence.md)
 - [Zhang (2008), Causal Reasoning with Ancestral Graphs](papers/zhang-2008-causal-reasoning.md)
 - [Zhang and Spirtes (2005), legitimate mark changes in directed MAGs](papers/zhang-spirtes-2005-legitimate-mark-changes.md)
+- [Zhao, Zheng and Liu (2005), minimal collider paths in MAGs](papers/zhao-zheng-liu-2005-mag-equivalence.md)
 
 <a name="finite-dag-and-ancestral-graph-separation"></a>
 
@@ -147,6 +150,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Jaber, Zhang and Bareinboim (2019), IDP](papers/jaber-zhang-bareinboim-2019-idp.md)
 - <a name="kivva-et-al-2022-example-2"></a>[Kivva et al. (2022), Example 2](papers/kivva-et-al-2022-general-identifiability.md)
 - <a name="lee-correa-and-bareinboim-2019-gid-erratum"></a>[Lee, Correa and Bareinboim (2019), gID erratum](papers/lee-correa-bareinboim-2019-gid.md)
+- [Miao, Geng and Tchetgen Tchetgen (2018), identification with confounder proxies](papers/miao-geng-tchetgen-tchetgen-2018-proxy-identification.md)
 - [Pearl (1995), action and observation exchange](papers/pearl-1995-do-calculus.md)
 - [Perković (2020), partial causal ordering of MPDAG buckets](papers/perkovic-2020-partial-causal-order.md)
 - [Richardson et al. (2023), nested Markov properties](papers/richardson-et-al-2023-nested-markov.md)
@@ -164,6 +168,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 
 ## Missing data
 
+- [Li, Miao and Tchetgen Tchetgen (2023), mean identification with a shadow variable](papers/li-miao-tchetgen-tchetgen-2023-shadow-variable-mean.md)
 - [Mohan and Pearl (2014), testability with missing data](papers/mohan-pearl-2014-missing-data-testability.md)
 - [Mohan and Pearl (2018), consistent estimation with missing data](papers/mohan-pearl-2018-consistent-estimation-missing-data.md)
 - [Mohan and Pearl (2021), graphical models for processing missing data](papers/mohan-pearl-2021-missing-data-factorization.md)

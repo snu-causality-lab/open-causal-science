@@ -263,3 +263,8 @@ public import OpenCausalScience.Papers.RaskuttiUhler2018.SparsestRepresentation
 public import OpenCausalScience.Probability.FiniteErrors
 public import OpenCausalScience.Probability.FiniteGraphoid
 public import OpenCausalScience.Probability.Graphoid
+public import OpenCausalScience.Papers.SolusEtAl2021.Figure10
+public import OpenCausalScience.Papers.ZhaoEtAl2005.MinimalColliderPaths
+public import OpenCausalScience.Papers.RotnitzkySmucler2020.EfficientAdjustment
+public import OpenCausalScience.Papers.LiEtAl2023.FiniteShadowRepresenter
+public import OpenCausalScience.Papers.RotnitzkySmucler2020.DAGComparison

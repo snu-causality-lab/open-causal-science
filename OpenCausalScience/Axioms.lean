@@ -1464,3 +1464,25 @@ open OpenCausalScience.Papers.VermaPearl1990.ExecutableQuery
 #print axioms OpenCausalScience.Papers.ArnoEtAl2026.Clipping.clipping_reverses_pair
 #print axioms OpenCausalScience.Papers.ArnoEtAl2026.Clipping.clip_label_complement
 #print axioms OpenCausalScience.Papers.ArnoEtAl2026.Clipping.shared_dr_score_can_reverse_order
+
+#print axioms OpenCausalScience.Papers.SolusEtAl2021.Figure10.triangle_plateau_closed
+#print axioms OpenCausalScience.Papers.SolusEtAl2021.Figure10.plateau_moves
+#print axioms OpenCausalScience.Papers.SolusEtAl2021.Figure10.four_edge_minimum
+#print axioms OpenCausalScience.Papers.SolusEtAl2021.Figure10.minimum_orders_share_skeleton_and_colliders
+#print axioms OpenCausalScience.Papers.SolusEtAl2021.Figure10.printed_order_has_six_edges
+#print axioms OpenCausalScience.Papers.SolusEtAl2021.Figure10.adjacent_search_improves_or_is_minimum
+#print axioms OpenCausalScience.Papers.ZhaoEtAl2005.UnshieldedChain.transfer
+#print axioms OpenCausalScience.Papers.ZhaoEtAl2005.UnshieldedChain.toColliderChain
+#print axioms OpenCausalScience.Papers.ZhaoEtAl2005.endpoints_nonadjacent
+#print axioms OpenCausalScience.Papers.ZhaoEtAl2005.common_discriminating_status
+#print axioms OpenCausalScience.Papers.ZhaoEtAl2005.minimal_path_transfer_of_collider_paths
+#print axioms OpenCausalScience.Papers.RotnitzkySmucler2020.EfficientAdjustment.supplementation_variance
+#print axioms OpenCausalScience.Papers.RotnitzkySmucler2020.EfficientAdjustment.deletion_variance
+#print axioms OpenCausalScience.Papers.RotnitzkySmucler2020.EfficientAdjustment.comparison_variance
+#print axioms OpenCausalScience.Papers.RotnitzkySmucler2020.EfficientAdjustment.comparison_variance_le
+#print axioms OpenCausalScience.Papers.LiEtAl2023.FiniteShadowRepresenter.mean_eq_observed
+#print axioms OpenCausalScience.Papers.LiEtAl2023.FiniteShadowRepresenter.same_observed_eq_mean
+#print axioms OpenCausalScience.Papers.LiEtAl2023.FiniteShadowRepresenter.FiniteIllustration.same_observed_different_full_laws
+#print axioms OpenCausalScience.Papers.RotnitzkySmucler2020.DAGComparison.comparison_variance_le
+#print axioms OpenCausalScience.Papers.RotnitzkySmucler2020.DAGComparison.o_set_variance_le
+#print axioms OpenCausalScience.Papers.ZhaoEtAl2005.MatchedPrefix.transfer
