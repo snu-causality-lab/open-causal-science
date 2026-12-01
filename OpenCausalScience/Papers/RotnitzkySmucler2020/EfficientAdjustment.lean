@@ -182,10 +182,6 @@ private theorem mass_ne_zero_of_sub_mass (law : FiniteLaw Ω) {e d : Ω → Bool
     (h : ∀ u ∈ law.atoms, e u = true → d u = true) (fine : law.mass e ≠ 0) :
     law.mass d ≠ 0 := fun hd => fine (law.submass_eq_zero h hd)
 
-private theorem value_event_pair_eq [DecidableEq A] [DecidableEq Z] (x : Ω → A) (z : Ω → Z)
-    (a : A) (c : Z) : valueEvent (fun u => (x u, z u)) (a, c) = valueEvent x a ∩ₑ valueEvent z c :=
-  value_event_pair x z a c
-
 private theorem eventMoment_sum (law : FiniteLaw Ω) (e : Ω → Bool)
     (levels : List Z) (f : Z → Ω → Rat) :
     eventMoment law e (fun u => sumOver levels (fun c => f c u)) =
@@ -276,13 +272,13 @@ private theorem propensity_pair_eq [DecidableEq A] [DecidableEq B] [DecidableEq 
     (supported : law.mass (valueEvent (fun u => (b u, g u)) (bc, gc)) ≠ 0) :
     propensity law treatment (fun u => (b u, g u)) a (bc, gc) = propensity law treatment b a bc := by
   unfold propensity
-  simp only [value_event_pair_eq]
+  simp only [value_event_pair]
   have eq := eventMean_of_independent law (valueEvent b bc) treatment g (ci bc)
     (fun c => decide (c = gc)) (fun c => if decide (c = a) then 1 else 0)
   change law.mass (valueEvent b bc ∩ₑ valueEvent g gc) ≠ 0 →
     eventMean law (valueEvent b bc ∩ₑ valueEvent g gc) (fun u => if valueEvent treatment a u then 1 else 0) =
       eventMean law (valueEvent b bc) (fun u => if valueEvent treatment a u then 1 else 0) at eq
-  rw [value_event_pair_eq] at supported
+  rw [value_event_pair] at supported
   specialize eq supported
   simpa only [eventMean, eventMoment_indicator] using eq
 
@@ -358,7 +354,7 @@ private theorem weightedResidual_cell_zero [DecidableEq A] [DecidableEq Z] (law 
   · subst arm
     have esame : e = valueEvent z cell ∩ₑ valueEvent treatment a := by
       unfold e
-      rw [value_event_pair_eq, and_event_comm]
+      rw [value_event_pair, and_event_comm]
     have eq : eventMoment law e (weightedResidual law treatment outcome z a) =
         eventMoment law e (fun u => (outcome u - eventMean law e outcome) *
           (1 / propensity law treatment z a cell)) := by
@@ -486,12 +482,12 @@ private theorem coarse_outcome_regression_eq [DecidableEq A] [DecidableEq B] [De
       outcomeRegression law treatment outcome g a gc := by
   let e := valueEvent g gc ∩ₑ valueEvent treatment a
   have h := ci (a, gc)
-  rw [value_event_pair_eq, and_event_comm (valueEvent treatment a)] at h
+  rw [value_event_pair, and_event_comm (valueEvent treatment a)] at h
   have eq := eventMean_of_independent law e outcome b h (fun t => decide (t = bc)) id
   have events : e ∩ₑ valueEvent b bc =
       valueEvent (fun u => (b u, g u)) (bc, gc) ∩ₑ valueEvent treatment a := by
     unfold e
-    rw [value_event_pair_eq, and_event_comm _ (valueEvent b bc), ← and_event_assoc]
+    rw [value_event_pair, and_event_comm _ (valueEvent b bc), ← and_event_assoc]
   change law.mass (e ∩ₑ valueEvent b bc) ≠ 0 →
     eventMean law (e ∩ₑ valueEvent b bc) outcome = eventMean law e outcome at eq
   rw [events] at eq
@@ -584,10 +580,10 @@ private theorem deletion_increment_cell_zero [DecidableEq A] [DecidableEq B] [De
     let coarse := 1 / propensity law treatment g a gc
     have events : cell = e ∩ₑ valueEvent outcome yc := by
       unfold cell e x
-      rw [value_event_pair_eq, value_event_pair_eq, and_event_comm (valueEvent treatment a)]
+      rw [value_event_pair, value_event_pair, and_event_comm (valueEvent treatment a)]
     have ctrl : law.IndependentAt b outcome e := by
       have eq := (ci (a, gc)).symm
-      simpa only [x, value_event_pair_eq, and_event_comm (valueEvent treatment a)] using eq
+      simpa only [x, value_event_pair, and_event_comm (valueEvent treatment a)] using eq
     have collapse : eventMoment law e (fine ∘ b) = law.mass (valueEvent g gc) := by
       rw [← inverse_propensity_tower law treatment b g a gc positive]
       apply eventMoment_congr

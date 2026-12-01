@@ -19,7 +19,8 @@ SHA-256 `4f50fd16f223ca4a5bd008c10872d81aecab6b5007a9df68eee0049a1ab6f72d`.
 
 The structural statements correspond to Sections 6.2–6.5 of Park and Lee,
 [*Generalizing Causal Decision-Making*](https://arxiv.org/html/2611.14066v1),
-arXiv:2611.14066v1. The source chapter's SHA-256 is
+arXiv:2611.14066v1. The [source archive](https://arxiv.org/src/2611.14066v1)
+contains `sections/06-counterfactual_structural_causal_bandits.tex` with SHA-256
 `1c4656f108ebfa3154c8873dbcf14c8fba46f89034de88847094f98ae96d9156`.
 The ctf-MIS and ctf-POMIS statements are Theorems 81 and 87, and the
 specification enumerator corresponds to Algorithm 11.
@@ -64,6 +65,7 @@ The axiom check lists the transitive dependencies of the reported declarations.
 The expected dependencies are Lean's standard `propext`, `Classical.choice`, and
 `Quot.sound`.
 
-Fourteen supporting modules are copied from the public
-[Lee and Bareinboim 2018 formalization](https://github.com/sanghack81/SCMMAB-NIPS2018/tree/49b6c9f285135afafe533913c07c25f8e4db54bc/lean).
-Their MIT notice is included in [LICENSE.LB2018.txt](LICENSE.LB2018.txt).
+Thirteen supporting modules come unchanged from the public Lee and Bareinboim
+2018 formalization. [LB2018.lean](MecLean/ScbMec/LB2018.lean) adapts the
+pinned source to expose `LB18.exists_pomis_witness`. The MIT notice covers
+all fourteen files. [Pinned source](https://github.com/sanghack81/SCMMAB-NIPS2018/tree/49b6c9f285135afafe533913c07c25f8e4db54bc/lean) · [License](LICENSE.LB2018.txt)

@@ -2,13 +2,13 @@
 
 <!-- topic: Discovery -->
 
-> **Verified discrepancy** · [Appendix, maximal pivots and the proof of Lemma 5](#the-appendix-corrections) · The maximal-pivot set uses the forward word twice, and the unequal-pivot formula uses a one-sided difference.
+> **Verified discrepancy** · [Appendix, maximal pivots and the proof of Lemma 5](#the-appendix-corrections) · The printed maximal-pivot bound reverses its first right-hand argument, and the printed unequal-pivot index uses an absolute difference.
 
 Sanghack Lee and Vasant Honavar, *On Learning Causal Models from Relational Data*, AAAI 2016, pp. 3263–3270. The Lean development uses the appendix corrections dated 2026-11-27. The correction is unofficial and author review is pending. [Proceedings](https://doi.org/10.1609/aaai.v30i1.10417) · [Correction PDF](https://www.sanghacklee.me/ai-corrected/RCDLight_AI_corrected_2026-11-27.pdf)
 
 ## The appendix corrections
 
-The maximal-pivot bound uses `pivots(Q,Q)` where the appendix used `pivots(reverse Q,Q)`. In the proof of Lemma 5, the unequal-pivot index is `|Q| − m + 1 + max(0,n − m)`. [RCDLight.lean](../../OpenCausalScience/Papers/LeeHonavar2016RCDLight/RCDLight.lean) gives counterexamples to the printed expressions and checks the corrected indices.
+The maximal-pivot bound uses `pivots(Q,Q)` where the appendix used `pivots(reverse Q,Q)`. In the proof of Lemma 5, the corrected unequal-pivot index is `|Q| − m + 1 + max(0,n − m)`, replacing the printed absolute difference `|m − n|`. [RCDLight.lean](../../OpenCausalScience/Papers/LeeHonavar2016RCDLight/RCDLight.lean) gives counterexamples to the printed expressions and checks the corrected indices.
 
 [RCDPathValidity.lean](../../OpenCausalScience/Papers/LeeHonavar2016RCDLight/RCDPathValidity.lean) proves the corrected Lemma 5 in `RCDPathValidity.representative_unshielded_triple`. The result preserves the two inducing dependencies and constructs a representative with nonintersectable flanks. Terminal sets use whole-history bridge burning on finite legal skeletons. The proof handles equal and unequal pivots, including repeated endpoint attributes. [BridgeBurningEnumeration.lean](../../OpenCausalScience/Papers/LeeHonavar2016RCDLight/BridgeBurningEnumeration.lean) connects the construction to Algorithm 1's finite enumeration.
 
