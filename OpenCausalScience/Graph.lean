@@ -10,3 +10,5 @@ public import OpenCausalScience.Graph.DirectedEdgeEdit
 
 public import OpenCausalScience.Graph.ChainGraph
 public import OpenCausalScience.Graph.ChainMarkov
+public import OpenCausalScience.Graph.SigmaSeparation
+public import OpenCausalScience.Graph.SigmaSeparationAcyclic

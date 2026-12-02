@@ -268,3 +268,17 @@ public import OpenCausalScience.Papers.ZhaoEtAl2005.MinimalColliderPaths
 public import OpenCausalScience.Papers.RotnitzkySmucler2020.EfficientAdjustment
 public import OpenCausalScience.Papers.LiEtAl2023.FiniteShadowRepresenter
 public import OpenCausalScience.Papers.RotnitzkySmucler2020.DAGComparison
+public import OpenCausalScience.Papers.BoekenEtAl2024.DomainPivot
+public import OpenCausalScience.Papers.BoutilierEtAl1996.CPTTree
+public import OpenCausalScience.Papers.ChenDarwiche2026.StateSpecificIdentification
+public import OpenCausalScience.Papers.DeAguasEtAl2025.MissingnessPatternMixture
+public import OpenCausalScience.Papers.DuarteSolus2026.StageConditionals
+public import OpenCausalScience.Papers.MokhtarianEtAl2022.RootControls
+public import OpenCausalScience.Papers.MooijClaassen2020.Figure2
+public import OpenCausalScience.Papers.MooijEtAl2020.JointCausalInference
+public import OpenCausalScience.Papers.TikkaEtAl2019.ContextIdentification
+public import OpenCausalScience.Papers.ClaassenEtAl2013.DSeparatingHierarchy
+public import OpenCausalScience.Papers.SchubertEtAl2025.AncestralRestriction
+public import OpenCausalScience.Papers.ForreMooij2020.ConsolidatedDistrict
+public import OpenCausalScience.Papers.ForreMooij2020.Figure1
+public import OpenCausalScience.Papers.ClaassenBucur2022.OrderedTriples

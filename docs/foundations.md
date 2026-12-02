@@ -27,6 +27,25 @@ The topics below follow their mathematical dependencies.
 2. **Causal effects from selected data.** The [RC companion](papers/bareinboim-tian-2015-selection-recovery.md) checks recursive kernel extraction and division, with both recovery and failure cases. The [2019 companion](papers/correa-tian-bareinboim-2019-selection-identification.md#where-the-selected-only-rc-procedure-stops) checks the public six-vertex example in which RC stops and selected-only adjustment recovers the target.
 3. **Causal effects with external data.** The [generalized adjustment companion](papers/correa-tian-bareinboim-2018-selection-adjustment.md) verifies the criterion for a pair of adjustment sets and its two-source formula. The [IDSB companion](papers/correa-tian-bareinboim-2019-selection-identification.md) checks population extension, mixed-source district factors, and the ratio in Figure 2(b).
 
+### Context-specific independence
+
+The [CPT-tree companion](papers/boutilier-et-al-1996-context-specific-independence.md)
+proves that context restriction preserves the local probability row and
+that a parent skipped by every compatible path can be omitted. The
+[context-specific tree companion](papers/duarte-solus-2026-context-specific-trees.md)
+derives stage conditionals by marginalizing the tail of a finite tree.
+
+The [Tikka–Hyttinen–Karvanen companion](papers/tikka-et-al-2019-context-specific-identification.md)
+and the [root-control companion](papers/mokhtarian-et-al-2022-control-variable-csi.md)
+share finite kernel operations for the context-specific effect and its
+mixture. The root-control example also shows how a shared outcome
+mechanism lets one context identify the overall effect.
+[State-specific identification](papers/chen-darwiche-2026-state-specific-identifiability.md)
+distinguishes recovery of one treatment entry from recovery of the whole
+interventional table. The
+[missingness-pattern companion](papers/de-aguas-et-al-2025-missingness-specific-recovery.md)
+combines pattern-specific identification formulas using their population weights.
+
 ## Counterfactual identification and path-specific effects
 
 1. **Parallel worlds.** The [ID* and IDC* companion](papers/shpitser-pearl-2008-counterfactual-id.md) proves that merging equivalent world copies preserves event mass and checks the published exchange, district, and normalization trace.
@@ -45,6 +64,31 @@ The topics below follow their mathematical dependencies.
 
 1. **Ancestral graphs and MAG equivalence.** Extend path separation to m-separation. Start by checking one inducing-path or marginalization example, then introduce maximal ancestral graphs (MAGs) and the characterization by adjacencies and colliders with order. Ancestral graphs representing selection can include undirected edges. State the allowed edge types for each example. [Richardson and Spirtes, 2002](https://www.cmu.edu/dietrich/philosophy/docs/spirtes/annals2002.pdf) · [Ali, Richardson, and Spirtes, 2009, Theorem 3.7](https://www.cmu.edu/dietrich/philosophy/docs/spirtes/AOS626.pdf)
 2. **PAGs and Fast Causal Inference (FCI).** Define a partial ancestral graph by the invariant endpoint marks of a MAG equivalence class. Start with orienting an unshielded collider from an oracle separating set, then study a discriminating-path example. Zhang's completeness result concerns invariant marks under the stated causal assumptions, allowing latent confounding and selection bias. Ancestral-graph do-calculus is a later identification topic. [Spirtes, Meek, and Richardson, UAI, 1995](https://www.microsoft.com/en-us/research/publication/causal-inference-in-the-presence-of-latent-variables-and-selection-bias/) · [Jiji Zhang, Artificial Intelligence, 2008](https://doi.org/10.1016/j.artint.2008.08.001) · [Jiji Zhang, JMLR, 2008](https://www.jmlr.org/papers/v9/zhang08a.html)
+
+### Feedback and contexts
+
+The [cyclic FCI companion](papers/mooij-claassen-2020-cyclic-fci.md)
+checks the σ-separation walk search, proves agreement with d-separation
+on acyclic directed mixed graphs, and checks the published acyclification
+example. The [Joint Causal Inference companion](papers/mooij-magliacane-claassen-2020-joint-causal-inference.md)
+uses that walk criterion for the three-variable LCD graph classification
+and proves the corresponding intervention formula under a finite
+factorization premise. The [domain-pivot companion](papers/boeken-et-al-2024-domain-pivot.md)
+checks transport between intervention domains when the conditional mean
+is invariant within a supported pivot cell.
+
+The [cyclic causal calculus companion](papers/forre-mooij-2020-cyclic-causal-calculus.md)
+checks the selected-population adjustment example and computes
+consolidated districts as reachability through bidirected edges and
+strongly connected components.
+
+The [FCI+ companion](papers/claassen-et-al-2013-fci-plus.md) proves the
+closure construction for recorded separating sets and checks a graph
+where a separator must reach outside both endpoint neighborhoods. The
+[SNAP companion](papers/schubert-claassen-magliacane-2025-snap.md) shows
+when an induced subgraph preserves the adjacencies and orientations of
+a CPDAG. The [GPS companion](papers/claassen-bucur-2022-greedy-pag-search.md)
+checks the ordered-triple recurrence and its published MAG example.
 
 ## Experiment design and interventional equivalence
 

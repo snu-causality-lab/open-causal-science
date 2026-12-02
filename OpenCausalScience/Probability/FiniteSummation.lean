@@ -57,6 +57,32 @@ theorem sum_product (left : List A) (right : List B) (f : A → Rat) (g : B → 
       sumOver left f * sumOver right g := by
   simp only [sum_mul_left, sum_mul_right]
 
+theorem sum_add (values : List A) (p q : A → Rat) :
+    sumOver values (fun c => p c + q c) = sumOver values p + sumOver values q := by
+  induction values with
+  | nil => simp [sumOver, Rat.zero_add]
+  | cons c cs ih =>
+    change p c + q c + sumOver cs (fun c => p c + q c) =
+      (p c + sumOver cs p) + (q c + sumOver cs q)
+    rw [ih]
+    grind
+
+theorem sum_swap (left : List A) (right : List B) (f : A → B → Rat) :
+    sumOver left (fun c => sumOver right (f c)) =
+      sumOver right (fun l => sumOver left (fun c => f c l)) := by
+  induction left with
+  | nil =>
+    induction right with
+    | nil => rfl
+    | cons l ls ih =>
+      change 0 = sumOver ls (fun _ => 0) at ih
+      change 0 = 0 + sumOver ls (fun _ => 0)
+      rw [Rat.zero_add, ← ih]
+  | cons c cs ih =>
+    change sumOver right (f c) + sumOver cs (fun c => sumOver right (f c)) =
+      sumOver right (fun l => f c l + sumOver cs (fun c => f c l))
+    rw [sum_add, ih]
+
 theorem product_congr (values : List A) (first second : A → Rat)
     (agree : ∀ x ∈ values, first x = second x) :
     productOver values first = productOver values second := by

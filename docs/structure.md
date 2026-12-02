@@ -27,6 +27,12 @@ OpenCausalScience/
 
 **Examples and verification.** Put general reference examples under `Examples/` and published figures beside the paper result. Keep the axiom inspection commands in `Axioms.lean`, keyed by declaration name. In the paper record, distinguish a calculation on a concrete graph, a theorem quantified over a class of models, and a proof that an implementation meets a specification. For a counterexample, show which hypotheses hold and which conclusion fails. Record a corrected theorem with its own assumptions and conclusion. The release or toolchain revision, source version, theorem name, and precise mathematical statement identify what was checked.
 
+**Partial formalizations.** Proofs close without `sorry`, `admit`, or new
+axioms. Use a proved dependency when available. If a step requires an
+unformalized result, state its precise conclusion as a hypothesis and record
+the obligation in the paper companion. List the statements that Lean checks
+and the source claims that remain open.
+
 **Mathlib modules.** The optional [analysis package](../analysis/) contains proofs using Mathlib. Import `OpenCausalScienceAnalysis.Identification.TianKernelOperations` for the Q-decomposition proofs, which reuse the [finite structural model](../analysis/ctf-scb/MecLean/Common/SCM.lean). Register new Mathlib companions in [the analysis Lake file](../analysis/lakefile.toml) and add their theorem reports to [FocusedAxioms.lean](../analysis/FocusedAxioms.lean).
 
 ## Paper records
