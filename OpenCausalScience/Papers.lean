@@ -303,3 +303,5 @@ public import OpenCausalScience.Papers.TikkaKarvanen2018.LatentSubstitution
 public import OpenCausalScience.Papers.WienobstEtAl2023.ForbiddenPrefixes
 public import OpenCausalScience.Papers.WienobstEtAl2023.RankSampling
 public import OpenCausalScience.Papers.Zhang2008OrientationRules.Closure
+public import OpenCausalScience.Papers.WienobstEtAl2023.SourceClique
+public import OpenCausalScience.Papers.Zhang2008OrientationRules.CompletionColliders

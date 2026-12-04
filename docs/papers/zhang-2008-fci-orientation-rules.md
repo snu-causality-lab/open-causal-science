@@ -46,3 +46,9 @@ the initial list length. `close_fixed_point` proves saturation
 when the list covers every initial circle. Connecting CGA's exact
 R0–R10 scanner and proving that all remaining circles vary in the
 same MAG class remain open.
+
+[CompletionColliders.lean](../../OpenCausalScience/Papers/Zhang2008OrientationRules/CompletionColliders.lean)
+proves equality of the unshielded colliders under completion when the
+R1 and R7 restrictions hold and the chosen circle–circle orientation
+creates no unshielded collider within those edges. Ancestrality,
+maximality and colliders with order still need separate arguments.

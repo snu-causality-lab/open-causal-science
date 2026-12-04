@@ -28,7 +28,14 @@ clique picking. The results below address parts of the general counting and samp
 proves the decomposition at the first forbidden prefix when the
 forbidden sets are ordered by size. Earlier forbidden prefixes
 can be tested entirely inside that first prefix. Distinct first
-violations therefore give disjoint classes.
+violations therefore give disjoint classes. `cut_glue` and `glue_cut`
+give the bijection between each first-forbidden class and the permitted
+prefix orders paired with permutations of the clique complement.
+
+[SourceClique.lean](../../OpenCausalScience/Papers/WienobstEtAl2023/SourceClique.lean)
+proves that reordering a source clique preserves the entire DAG
+skeleton and unshielded collider set. The clique has no incoming
+arrows from outside it, as when it is a topological prefix.
 
 [RankSampling.lean](../../OpenCausalScience/Papers/WienobstEtAl2023/RankSampling.lean)
 proves mutually inverse rank and choice maps for recursive disjoint

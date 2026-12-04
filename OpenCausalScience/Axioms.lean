@@ -1638,3 +1638,10 @@ open OpenCausalScience.Papers.VermaPearl1990.ExecutableQuery
 #print axioms OpenCausalScience.Papers.Zhang2008OrientationRules.Closure.close_spec
 #print axioms OpenCausalScience.Papers.Zhang2008OrientationRules.Closure.close_covers_circles
 #print axioms OpenCausalScience.Papers.Zhang2008OrientationRules.Closure.close_fixed_point
+
+#print axioms OpenCausalScience.Papers.ShpitserPearl2009.TreatmentCopy.action_consistency
+#print axioms OpenCausalScience.Papers.ShpitserPearl2009.TreatmentCopy.binary_ett_of_scm
+#print axioms OpenCausalScience.Papers.WienobstEtAl2023.ForbiddenPrefixes.glue_cut
+#print axioms OpenCausalScience.Papers.WienobstEtAl2023.ForbiddenPrefixes.cut_glue
+#print axioms OpenCausalScience.Papers.WienobstEtAl2023.SourceClique.reoriented_same_signature
+#print axioms OpenCausalScience.Papers.Zhang2008OrientationRules.CompletionColliders.unshielded_collider_iff

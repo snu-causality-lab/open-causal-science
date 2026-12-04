@@ -1,5 +1,6 @@
 module
 public import OpenCausalScience.Papers.TianPearl2003.AncestralMarginal
+public import OpenCausalScience.Papers.ShpitserPearl2009.FrontDoorETT
 
 /-! A fixed copy of the treatment supplies its children's inputs while
 the original treatment keeps its factual parents. This is the causal
@@ -104,6 +105,57 @@ theorem copy_conditional_eq_ett (G : DAG n)
     evaluate (cutChildren G x) (replaceChildInput G x assigned mechanism) unit noAction x == factual) =
       (fun unit => evaluate G mechanism unit noAction x == factual) from
         funext fun unit => congrArg (· == factual) (factualEq unit)]
+
+theorem action_consistency (G : DAG n) (mechanism : Ω → Fin n → (Fin n → Bool) → Bool)
+    (unit : Ω) (x : Fin n) (assigned : Bool)
+    (factual : evaluate G mechanism unit noAction x = assigned) (v : Fin n) :
+    evaluate G mechanism unit (action x assigned) v = evaluate G mechanism unit noAction v := by
+  induction bound : G.rank v using Nat.strongRecOn generalizing v with
+  | ind r ih =>
+    by_cases same : v = x
+    · subst v
+      rw [factual]
+      rw [evaluate]
+      simp [action]
+    · rw [evaluate, evaluate]
+      simp only [action, same, ite_false, noAction]
+      apply congrArg (mechanism unit v)
+      funext u
+      by_cases edge : G.edge u v = true
+      · rw [dite_eq_left edge, dite_eq_left edge]
+        exact ih (G.rank u) (bound ▸ G.edge_increases _ _ edge) u rfl
+      · simp [edge]
+
+/-- The off-diagonal binary ETT follows from an ordinary intervention
+marginal and two observed masses. The partition comes from SCM
+consistency and the two factual treatment values. -/
+theorem binary_ett_of_scm (G : DAG n) (mechanism : Ω → Fin n → (Fin n → Bool) → Bool)
+    (units : List Ω) (weight : Ω → Rat) (x : Fin n) (assigned : Bool)
+    (event : (Fin n → Bool) → Bool) :
+    let actual := fun u => evaluate G mechanism u noAction x
+    let intervened := fun u => event (evaluate G mechanism u (action x assigned))
+    let factualEvent := fun u => event (evaluate G mechanism u noAction)
+    mass units weight (fun u => intervened u && decide (actual u = !assigned)) /
+        mass units weight (fun u => decide (actual u = !assigned)) =
+      (mass units weight intervened -
+        mass units weight (fun u => factualEvent u && decide (actual u = assigned))) /
+        mass units weight (fun u => decide (actual u = !assigned)) := by
+  dsimp only
+  let actual := fun u => evaluate G mechanism u noAction x
+  let intervened := fun u => event (evaluate G mechanism u (action x assigned))
+  let factualEvent := fun u => event (evaluate G mechanism u noAction)
+  have same : (fun u => intervened u && decide (actual u = assigned)) =
+      (fun u => factualEvent u && decide (actual u = assigned)) := by
+    funext u
+    by_cases treat : actual u = assigned
+    · exact congrArg (fun result => event result && decide (actual u = assigned))
+        (funext (action_consistency G mechanism u x assigned treat))
+    · simp [treat]
+  have partition := TianPearl2003.AncestralMarginal.sum_masses_of_partition
+    [assigned, !assigned] (by cases assigned <;> decide) units weight actual
+    (by intro u _; cases assigned <;> cases actual u <;> simp_all) intervened
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Rat.add_zero, same] at partition
+  exact FrontDoorETT.binary_ett_from_intervention _ _ _ _ partition.symm
 
 end
 end OpenCausalScience.Papers.ShpitserPearl2009.TreatmentCopy

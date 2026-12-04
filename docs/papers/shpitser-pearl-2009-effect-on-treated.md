@@ -24,7 +24,12 @@ binary-treatment reduction. It assumes the interventional outcome
 probability decomposes into the observed joint cell and the
 counterfactual joint cell with the other factual treatment. The proof
 subtracts the observed cell and divides by the supported probability of
-the other factual treatment. The SCM consistency step supplying this partition remains open here.
+the other factual treatment.
+[TreatmentCopy.lean](../../OpenCausalScience/Papers/ShpitserPearl2009/TreatmentCopy.lean)
+proves consistency and supplies this partition for arbitrary finite
+binary SCMs. `binary_ett_of_scm` proves the off-diagonal formula with
+the observational joint cell and the probability of the other factual
+treatment, whenever that conditional is supported.
 
 ## Treatment-copy reduction for a finite SCM
 
