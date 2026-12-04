@@ -39,3 +39,14 @@ vertex 4, the signatures of `D` and `D₁` still agree. After cutting
 arrows into vertex 4, the adjacency between 3 and 4 is absent in `D`
 and present in `D₂`, which distinguishes their cut signatures.
 [Figure 2, p. 2415](https://www.jmlr.org/papers/volume13/hauser12a/hauser12a.pdf#page=7)
+
+## A chain with a left-endpoint source
+
+[SourceChain.lean](../../OpenCausalScience/Papers/HauserBuhlmann2012/SourceChain.lean)
+checks the one-sided chain in §3.4. In a path with no unshielded
+collider, a forward first edge forces every later edge to point forward.
+An intervention at the left endpoint fixes that first edge from the
+cut skeleton. The general correctness of Algorithm 1 still requires
+the strong-protection invariant and the proof that every undirected
+edge can vary among equivalent DAGs.
+[Section 3.4 and Algorithm 1](https://www.jmlr.org/papers/volume13/hauser12a/hauser12a.pdf#page=11)

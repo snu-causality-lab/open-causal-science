@@ -83,6 +83,12 @@ theorem sum_swap (left : List A) (right : List B) (f : A → B → Rat) :
       sumOver right (fun l => f c l + sumOver cs (fun c => f c l))
     rw [sum_add, ih]
 
+theorem scaled_ratio (factor numerator denominator : Rat) (support : factor ≠ 0) :
+    (factor * numerator) / (factor * denominator) = numerator / denominator := by
+  rw [Rat.mul_comm factor numerator, Rat.mul_comm factor denominator,
+    Rat.div_def (numerator * factor), Rat.inv_mul_rev, Rat.div_def, Rat.mul_assoc,
+    ← Rat.mul_assoc factor, Rat.mul_inv_cancel _ support, Rat.one_mul]
+
 theorem product_congr (values : List A) (first second : A → Rat)
     (agree : ∀ x ∈ values, first x = second x) :
     productOver values first = productOver values second := by

@@ -73,6 +73,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Correa, Lee and Bareinboim (2021), nested counterfactual identification](papers/correa-lee-bareinboim-2021-counterfactual-identification.md)
 - [Richardson and Robins (2013), single-world intervention graphs](papers/richardson-robins-2013-swig.md)
 - [Shpitser and Pearl (2008), counterfactual identification](papers/shpitser-pearl-2008-counterfactual-id.md)
+- [Shpitser and Pearl (2009), effects of treatment on the treated](papers/shpitser-pearl-2009-effect-on-treated.md)
 
 <a name="graph-learning"></a>
 
@@ -113,9 +114,11 @@ We develop these formalizations to reuse results from the causal graph literatur
 - <a name="ali-richardson-and-spirtes-2009-mag-equivalence"></a>[Ali, Richardson and Spirtes (2009), MAG equivalence](papers/ali-richardson-spirtes-2009-mag-equivalence.md)
 - [Andersson, Madigan and Perlman (1997), essential graphs](papers/andersson-madigan-perlman-1997-essential-graphs.md)
 - [Chickering (1995), covered edge reversal](papers/chickering-1995-covered-reversals.md)
+- [Hu and Evans (2020), ADMG to MAG conversion](papers/hu-evans-2020-admg-to-mag.md)
 - [Maathuis, Kalisch and Bühlmann (2009), local IDA](papers/maathuis-kalisch-buhlmann-2009-ida.md)
 - [Nandy, Maathuis and Richardson (2017), joint-IDA](papers/nandy-maathuis-richardson-2017-joint-ida.md)
 - <a name="verma-and-pearl-1990-dag-equivalence"></a>[Verma and Pearl (1990), DAG equivalence](papers/verma-pearl-1990-dag-equivalence.md)
+- [Wienöbst, Bannach and Liśkiewicz (2023), counting and sampling Markov equivalent DAGs](papers/wienobst-et-al-2023-clique-picking.md)
 - [Zhang (2008), Causal Reasoning with Ancestral Graphs](papers/zhang-2008-causal-reasoning.md)
 - [Zhang and Spirtes (2005), legitimate mark changes in directed MAGs](papers/zhang-spirtes-2005-legitimate-mark-changes.md)
 - [Zhao, Zheng and Liu (2005), minimal collider paths in MAGs](papers/zhao-zheng-liu-2005-mag-equivalence.md)
@@ -151,6 +154,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Richardson (2003), Markov properties for acyclic directed mixed graphs](papers/richardson-2003-ordered-local-markov.md)
 - [Richardson (2009), a factorization criterion for acyclic directed mixed graphs](papers/richardson-2009-admg-factorization.md)
 - [Sadeghi and Lauritzen (2014), Markov properties for mixed graphs](papers/sadeghi-lauritzen-2014-mixed-graph-markov.md)
+- [Tian and Pearl (2002), equality constraints on observed distributions](papers/tian-pearl-2002-verma-constraints.md)
 
 ## Identification
 
@@ -173,6 +177,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Shpitser and Pearl (2006), joint interventional identification](papers/shpitser-pearl-2006-joint-id.md)
 - [Tian (2004), identification of conditional causal effects](papers/tian-2004-conditional-effects.md)
 - [Tian and Pearl (2003), generalized Q-decomposition](papers/tian-pearl-2003-q-decomposition.md)
+- [Tikka and Karvanen (2018), identification by pruning](papers/tikka-karvanen-2018-pruning.md)
 - [Tikka, Hyttinen and Karvanen (2019), context-specific identification](papers/tikka-et-al-2019-context-specific-identification.md)
 
 ## Linear graphical models

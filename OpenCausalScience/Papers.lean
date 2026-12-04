@@ -282,3 +282,13 @@ public import OpenCausalScience.Papers.SchubertEtAl2025.AncestralRestriction
 public import OpenCausalScience.Papers.ForreMooij2020.ConsolidatedDistrict
 public import OpenCausalScience.Papers.ForreMooij2020.Figure1
 public import OpenCausalScience.Papers.ClaassenBucur2022.OrderedTriples
+public import OpenCausalScience.Papers.HauserBuhlmann2012.SourceChain
+public import OpenCausalScience.Papers.HuEvans2020.AncestralProjection
+public import OpenCausalScience.Papers.NabiEtAl2020.OddsRatio
+public import OpenCausalScience.Papers.ShpitserPearl2009.FrontDoorETT
+public import OpenCausalScience.Papers.TianPearl2002.VermaConstraint
+public import OpenCausalScience.Papers.TikkaKarvanen2018.GraphPruning
+public import OpenCausalScience.Papers.TikkaKarvanen2018.Figures2And4
+public import OpenCausalScience.Papers.WienobstEtAl2023.Example4
+public import OpenCausalScience.Papers.NabiEtAl2020.PatternFactorization
+public import OpenCausalScience.Papers.Shpitser2013.SimpleMediation

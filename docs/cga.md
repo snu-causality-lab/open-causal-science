@@ -36,6 +36,24 @@ The [Kivva et al. Example 2 check](papers/kivva-et-al-2022-general-identifiabili
 
 The [CGA repository](https://github.com/snu-causality-lab/cga) provides the Python and C implementations. The [v0.2.0a1 tag](https://github.com/snu-causality-lab/cga/tree/v0.2.0a1/tests) includes the singleton m-separation and d-separation replay scripts. The mixed-graph replay below uses the later public source. The two projects build independently.
 
+## Reference results for published algorithms
+
+These results describe the mathematical reference and the Lean check for each
+operation. Consult the [CGA source](https://github.com/snu-causality-lab/cga)
+for implementation availability, input restrictions, and release coverage.
+
+| CGA operation | Lean result and remaining proof |
+| --- | --- |
+| `id_pruning_plan`, `identify_causal_effect_with_pruning` | Lean proves the candidate membership and latent projection criteria and computes Figures 2 and 4. CGA first restricts to outcome ancestors. Theorem 9's causal equality remains open. [Tikka–Karvanen pruning](papers/tikka-karvanen-2018-pruning.md) |
+| `admg_to_mag` | Lean checks the head and tail computation and singleton m-separations in Figure 2(i). General m-separation preservation and maximality remain open. [Hu–Evans projection](papers/hu-evans-2020-admg-to-mag.md) |
+| `identify_effect_on_treated` | Lean proves the front-door finite-factor expression and the binary-treatment algebra under the partition and support hypotheses. The general graphical reduction remains open. [Shpitser–Pearl ETT](papers/shpitser-pearl-2009-effect-on-treated.md) |
+| `dag_interventional_essential_graph` | Lean checks the cut-graph equivalence, Figure 2, and the one-sided chain orientation. Full strong-protection closure remains open. [Hauser–Bühlmann essential graph](papers/hauser-buhlmann-2012-interventional-equivalence.md) |
+| `identify_path_specific_effect` | Lean proves the recanting-district criterion and the fully observed three-vertex mediation formula, and checks Figures 4 and 5. The general density identification in Theorems 3 and 4 remains open. [Shpitser's recanting districts](papers/shpitser-2013-longitudinal-mediation.md) |
+| `count_cpdag_dags`, `sample_cpdag_dag` | Independent enumeration checks the 54 distinct DAGs of Example 4. The general counting and uniform sampling proofs remain open. [Wienöbst et al.](papers/wienobst-et-al-2023-clique-picking.md) |
+| `nabi_full_law` | Lean verifies the division recursion from masked pattern masses under the pattern factorization, two-response odds normalization, and the colluding-path predicate. Deriving the factorization from the graph and observations remains open. [Nabi et al.](papers/nabi-et-al-2020-missing-data-full-law.md#reconstruction-from-masked-pattern-masses) |
+| `enumerate_tian_constraints` | Lean proves the finite-factor equality in Figure 1(a), Eq. (1). The recursive constraint generator and the Figure 3 factor extraction remain open. [Tian–Pearl equality constraints](papers/tian-pearl-2002-verma-constraints.md) |
+| `orient_fci_skeleton` | Lean proves soundness of R0–R10 individually and chordality under the stated closure properties. The orientation executor and full invariant-mark completeness remain open. [Zhang's FCI rules](papers/zhang-2008-fci-orientation-rules.md) |
+
 ## Compare the m-separation examples
 
 After `lake build`, run the exporter to obtain Lean's verdicts for every legal ordered singleton query on the nine four-vertex graphs in Richardson–Spirtes Figure 9 and Ali–Richardson–Spirtes Figures 4 and 6.

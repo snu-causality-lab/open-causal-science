@@ -1,4 +1,5 @@
 module
+public import OpenCausalScience.Graph.DirectedMixedGraph
 public import OpenCausalScience.Papers.CorreaTianBareinboim2019.HybridDistrict
 public import OpenCausalScience.Papers.CorreaTianBareinboim2018.Criterion
 public import OpenCausalScience.Papers.BareinboimTian2015.RC
@@ -22,30 +23,9 @@ open CorreaTianBareinboim2018.Criterion (Query valid)
 
 @[expose] public section
 
-def graphEdge {n : Nat} (directed bidirected : List (Fin n × Fin n))
-    (u : Fin n) (a : Bool) (v : Fin n) (b : Bool) : Bool :=
-  (u != v) && (match a, b with
-    | false, true => directed.contains (u, v)
-    | true, false => directed.contains (v, u)
-    | true, true => bidirected.contains (u, v) || bidirected.contains (v, u)
-    | false, false => false)
-
-def diagram {n : Nat} (directed bidirected : List (Fin n × Fin n)) : MixedGraph n where
-  edge := graphEdge directed bidirected
-  symmetric := by
-    intro u a v b
-    have distinct : (u != v) = (v != u) := by
-      have equal : (u == v) = (v == u) := BEq.comm
-      exact congrArg (! ·) equal
-    cases a <;> cases b <;> simp [graphEdge, distinct, Bool.or_comm]
-  loop_free := by
-    intro u a b
-    simp [graphEdge]
-  no_arrow_of_undirected := by
-    intro u v w mark edge
-    simp [graphEdge] at edge
-
-def vertices {n : Nat} (xs : List (Fin n)) : Fin n → Bool := xs.contains
+abbrev graphEdge {n : Nat} := @MixedGraph.graphEdge n
+abbrev diagram {n : Nat} := @MixedGraph.ofArcs n
+abbrev vertices {n : Nat} := @MixedGraph.vertices n
 
 namespace Figure2A
 

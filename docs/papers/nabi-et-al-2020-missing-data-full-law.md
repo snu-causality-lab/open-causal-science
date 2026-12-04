@@ -42,3 +42,31 @@ used for the CGA search through bidirected edges. This is a graph theorem
 for the obstruction predicate. The general odds-ratio functional and the
 proof that this predicate characterizes full-law identification remain open
 in Lean.
+
+## Odds-ratio normalization with two response variables
+
+[OddsRatio.lean](../../OpenCausalScience/Papers/NabiEtAl2020/OddsRatio.lean)
+checks Equation (2) at a fixed stratum with two response variables.
+The two reference conditionals are represented by the corresponding
+row and column odds. `weight_eq_scaled_cell` proves that each
+reference weight is proportional to its joint cell, and
+`normalized_weights_eq_cell` recovers the normalized table when the
+reference cells have support. The proof starts with the conditional
+ratios. Deriving them from the observed proxies and extending the
+argument to an arbitrary number of response variables are separate
+parts of Theorem 3.
+[Equation (2) and Theorem 3](https://proceedings.mlr.press/v119/nabi20a/nabi20a.pdf#page=6)
+
+## Reconstruction from masked pattern masses
+
+[PatternFactorization.lean](../../OpenCausalScience/Papers/NabiEtAl2020/PatternFactorization.lean)
+checks the response-pattern recursion used by CGA. For a missing set
+(S), the factor (h_S) depends only on the observed entries. The
+observed mass for (S) is (h_S) times the sum over completions of the
+product of factors indexed by proper subsets of (S). Given this
+factorization and nonzero denominators, `recover_eq_factor` proves by
+induction that the division recursion recovers every factor. The
+complete-case step uses the empty product and a single completion.
+Deriving the factorization from ICIN with the checked proxy support
+remains a separate proof.
+[Sadinle and Reiter (2017), Theorem 1](https://doi.org/10.1093/biomet/asw063)

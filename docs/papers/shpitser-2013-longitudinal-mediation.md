@@ -32,12 +32,26 @@ In each panel the ancestor region is `{L₁,M₁,L₂,M₂,Y}`.
 | Figure 5(a) | The added `L₂ ↔ M₂` places the first successors of `A₁ → M₂ → Y` and `A₁ → L₂ → Y` in `{L₁,L₂,M₂,Y}`. The first path is selected and the second is excluded. |
 | Figure 5(b) | The added `M₁ → L₂` gives `A₀ → M₁ → Y` a proper excluded counterpart `A₀ → M₁ → L₂ → Y`. Both start through the singleton district `{M₁}`. |
 
-[Author preprint, Figures 4–5](https://arxiv.org/pdf/1205.0241#page=41)
+[Journal article, Figures 4–5](https://onlinelibrary.wiley.com/doi/full/10.1111/cogs.12058)
 
 The paper's Theorem 3 connects the absence of a recanting district to
 representation in terms of interventional densities. When that
 condition holds, Theorem 4 connects identification from observations
 to standard ID for the total effect. The Lean result here checks the
-graphical criterion and its examples. The interventional density
-formula and the probability-level conclusions come from the paper.
+graphical criterion and its examples. The general interventional density formula and the probability-level
+conclusions in the presence of hidden confounding come from the paper.
 [Journal article, Theorems 3–4](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/cogs.12058)
+
+## Active treatment through one mediator
+
+[SimpleMediation.lean](../../OpenCausalScience/Papers/Shpitser2013/SimpleMediation.lean)
+checks the fully observed graph with arrows (A 	o M), (M 	o Y)
+and (A 	o Y). Assigning (a) on (A 	o M) and (a') on
+(A 	o Y) gives
+(sum_m P(mmid a)P(ymid a',m)).
+`identified_path_mass` derives this equality by summing the
+[edge g-formula](shpitser-tchetgen-tchetgen-2016-intervention-hierarchy.md)
+over the natural root and mediator values in a binary SCM with
+independent vertex noises and supported observational conditionals.
+Identifying the district factors in the presence of hidden confounding
+and the general conclusion of Theorem 4 remain open here.
