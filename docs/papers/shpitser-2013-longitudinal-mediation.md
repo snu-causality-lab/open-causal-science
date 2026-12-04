@@ -45,10 +45,10 @@ conclusions in the presence of hidden confounding come from the paper.
 ## Active treatment through one mediator
 
 [SimpleMediation.lean](../../OpenCausalScience/Papers/Shpitser2013/SimpleMediation.lean)
-checks the fully observed graph with arrows (A 	o M), (M 	o Y)
-and (A 	o Y). Assigning (a) on (A 	o M) and (a') on
-(A 	o Y) gives
-(sum_m P(mmid a)P(ymid a',m)).
+checks the fully observed graph with arrows $A \to M$, $M \to Y$
+and $A \to Y$. Assigning $a$ on $A \to M$ and $a'$ on
+$A \to Y$ gives
+$\sum_m P(m\mid a)P(y\mid a',m)$.
 `identified_path_mass` derives this equality by summing the
 [edge g-formula](shpitser-tchetgen-tchetgen-2016-intervention-hierarchy.md)
 over the natural root and mediator values in a binary SCM with

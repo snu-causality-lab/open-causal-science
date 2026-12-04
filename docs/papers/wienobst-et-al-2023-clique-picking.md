@@ -20,7 +20,8 @@ three distinct DAGs and order multiplicities 1, 2 and 1. Uniform
 topological orders therefore weight its DAGs differently.
 
 The finite enumeration checks the published count independently of
-clique picking. The results below address parts of the general counting and sampling algorithms.
+clique picking. The results below address parts of the general
+counting and sampling algorithms.
 
 ## Forbidden prefixes and sampling ranks
 

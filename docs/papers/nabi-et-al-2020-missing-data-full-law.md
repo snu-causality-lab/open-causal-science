@@ -61,9 +61,9 @@ parts of Theorem 3.
 
 [PatternFactorization.lean](../../OpenCausalScience/Papers/NabiEtAl2020/PatternFactorization.lean)
 checks the response-pattern recursion used by CGA. For a missing set
-(S), the factor (h_S) depends only on the observed entries. The
-observed mass for (S) is (h_S) times the sum over completions of the
-product of factors indexed by proper subsets of (S). Given this
+$S$, the factor $h_S$ depends only on the observed entries. The
+observed mass for $S$ is $h_S$ times the sum over completions of the
+product of factors indexed by proper subsets of $S$. Given this
 factorization and nonzero denominators, `recover_eq_factor` proves by
 induction that the division recursion recovers every factor. The
 complete-case step uses the empty product and a single completion.
