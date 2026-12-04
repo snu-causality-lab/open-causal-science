@@ -292,3 +292,14 @@ public import OpenCausalScience.Papers.TikkaKarvanen2018.Figures2And4
 public import OpenCausalScience.Papers.WienobstEtAl2023.Example4
 public import OpenCausalScience.Papers.NabiEtAl2020.PatternFactorization
 public import OpenCausalScience.Papers.Shpitser2013.SimpleMediation
+public import OpenCausalScience.Papers.HauserBuhlmann2012.EssentialGraph
+public import OpenCausalScience.Papers.HuEvans2020.ProjectionAncestry
+public import OpenCausalScience.Papers.NabiEtAl2020.GraphicalICIN
+public import OpenCausalScience.Papers.NabiEtAl2020.ICIN
+public import OpenCausalScience.Papers.Shpitser2013.ObservedPathFormula
+public import OpenCausalScience.Papers.ShpitserPearl2009.TreatmentCopy
+public import OpenCausalScience.Papers.TianPearl2002.Figure3
+public import OpenCausalScience.Papers.TikkaKarvanen2018.LatentSubstitution
+public import OpenCausalScience.Papers.WienobstEtAl2023.ForbiddenPrefixes
+public import OpenCausalScience.Papers.WienobstEtAl2023.RankSampling
+public import OpenCausalScience.Papers.Zhang2008OrientationRules.Closure

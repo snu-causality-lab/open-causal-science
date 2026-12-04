@@ -35,3 +35,14 @@ The proof follows the chordality argument in Lemma 3 of Zhang's UAI 2007 paper, 
 | `CircleStructure.chordal_of_r5_closed` | R5 closure then makes the remaining circle graph chordal. |
 
 The proof takes the named structural and closure properties as hypotheses. The full FCI proof also requires correctness of skeleton and separator discovery, the derivation of the structural properties, and the completion arguments that show each remaining circle can vary among compatible MAGs. [Lean source](../../OpenCausalScience/Papers/Zhang2008OrientationRules/CircleStructure.lean)
+
+## Iterating orientation rules on a fixed skeleton
+
+[Closure.lean](../../OpenCausalScience/Papers/Zhang2008OrientationRules/Closure.lean)
+implements a finite scan over endpoint slots. Given sound local
+actions, `close_spec` proves preservation of the compatible
+completions and bounds the number of successful orientations by
+the initial list length. `close_fixed_point` proves saturation
+when the list covers every initial circle. Connecting CGA's exact
+R0–R10 scanner and proving that all remaining circles vary in the
+same MAG class remain open.

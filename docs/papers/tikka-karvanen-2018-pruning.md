@@ -21,4 +21,17 @@ Corollary 11 selects \(Z=\operatorname{An}(Y)_G\setminus\operatorname{Co}(Y)_{G_
 
 ## Open causal argument
 
-Theorem 9 assumes that \(X\) intercepts every path from \(Z\) to \(Y\), that \(X\cap Z=\varnothing\), and that the induced and projected graphs agree. It states \(P_x(y)=P'_x(y)\), where the right-hand effect is obtained in the reduced graph from the observational marginal \(P'=P(V\setminus Z)\). Corollary 10 permits dropping certain interventions under additional path and descendant conditions. The causal equality, the reduction of the intervention set, and the identification claims in the published figures remain to be formalized. [Theorem 9 and Corollary 10](https://www.jmlr.org/papers/volume18/17-563/17-563.pdf#page=9)
+Theorem 9 assumes that \(X\) intercepts every path from \(Z\) to \(Y\), that \(X\cap Z=\varnothing\), and that the induced and projected graphs agree. It states \(P_x(y)=P'_x(y)\), where the right-hand effect is obtained in the reduced graph from the observational marginal \(P'=P(V\setminus Z)\). Corollary 10 permits dropping certain interventions under additional path and descendant conditions. The next section gives the unit-level causal equality for directed mechanism substitution. [Theorem 9 and Corollary 10](https://www.jmlr.org/papers/volume18/17-563/17-563.pdf#page=9)
+
+## Substitution of removed directed mechanisms
+
+[LatentSubstitution.lean](../../OpenCausalScience/Papers/TikkaKarvanen2018/LatentSubstitution.lean)
+constructs the retained mechanisms by recursively substituting each
+removed parent. If every directed path through removed vertices
+between retained endpoints has a corresponding induced edge,
+`substituted_response` proves equality on each unit under any
+intervention on retained vertices. `substituted_mass` gives equality
+for observational and interventional events that read only retained
+vertices. This retains the original unit law with arbitrary shared
+noise. The semi-Markovian latent-source conditions of Theorem 9
+and intervention reduction in Corollary 10 remain open.

@@ -18,7 +18,18 @@ over the hidden variable and canceling the supported normalizer
 rewrites the expression as (sum_u P(u)P(dmid c,u)). The proof uses
 normalization of the kernel for (B) given (A,U).
 
-The recursive generation of equality constraints in §4.2 and the
-district calculations of Figure 3 remain open here. The
+The recursive generation of equality constraints in §4.2 remains open here. The
 [Tian–Pearl Q decomposition](tian-pearl-2003-q-decomposition.md)
 gives the factorization used by those calculations.
+
+## Figure 3 and the district factor of V₄
+
+[Figure3.lean](../../OpenCausalScience/Papers/TianPearl2002/Figure3.lean)
+starts with the finite two-hidden-source factors of Figure 3.
+`prefix_product` proves the local prefix-ratio identity that removes
+the factor for V₂. `marginalized_district_eq_product` sums out V₁
+using normalization and factors the result into V₃ and V₄ terms.
+`extracted_fourth_factor` cancels the supported V₃ term. The result
+depends only on V₄ and its parent V₃, so it is invariant to V₂.
+Correctness of the full recursive constraint generator in §4.2
+remains open.

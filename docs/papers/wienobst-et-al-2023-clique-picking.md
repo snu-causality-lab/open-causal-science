@@ -20,6 +20,20 @@ three distinct DAGs and order multiplicities 1, 2 and 1. Uniform
 topological orders therefore weight its DAGs differently.
 
 The finite enumeration checks the published count independently of
-clique picking. The general counting recurrence, the bijection from
-discrete sampling ranks to DAGs, and the complexity bound remain
-open here.
+clique picking. The results below address parts of the general counting and sampling algorithms.
+
+## Forbidden prefixes and sampling ranks
+
+[ForbiddenPrefixes.lean](../../OpenCausalScience/Papers/WienobstEtAl2023/ForbiddenPrefixes.lean)
+proves the decomposition at the first forbidden prefix when the
+forbidden sets are ordered by size. Earlier forbidden prefixes
+can be tested entirely inside that first prefix. Distinct first
+violations therefore give disjoint classes.
+
+[RankSampling.lean](../../OpenCausalScience/Papers/WienobstEtAl2023/RankSampling.lean)
+proves mutually inverse rank and choice maps for recursive disjoint
+alternatives and independent products. Each represented choice has a
+unique rank, so drawing a uniform integer gives uniform choices.
+Identifying these choices bijectively with the DAGs of an arbitrary
+CPDAG still requires the clique-branch partition and the complete
+count of permutations avoiding forbidden prefixes.

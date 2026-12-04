@@ -55,3 +55,14 @@ over the natural root and mediator values in a binary SCM with
 independent vertex noises and supported observational conditionals.
 Identifying the district factors in the presence of hidden confounding
 and the general conclusion of Theorem 4 remain open here.
+
+## Joint path responses in fully observed DAGs
+
+[ObservedPathFormula.lean](../../OpenCausalScience/Papers/Shpitser2013/ObservedPathFormula.lean)
+composes recursive path substitution with the edge g-formula in a
+finite binary SCM with independent vertex noises.
+`path_row_eq_edge_row` checks joint substitution when every outcome's
+live directed suffixes agree with the same edge setting.
+`path_marginal_eq_observed_formula` identifies the sum over supported
+full rows extending an outcome assignment. The general district
+formula in the presence of hidden confounding remains open.

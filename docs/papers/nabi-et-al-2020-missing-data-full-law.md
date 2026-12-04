@@ -67,6 +67,23 @@ product of factors indexed by proper subsets of (S). Given this
 factorization and nonzero denominators, `recover_eq_factor` proves by
 induction that the division recursion recovers every factor. The
 complete-case step uses the empty product and a single completion.
-Deriving the factorization from ICIN with the checked proxy support
-remains a separate proof.
+The next section derives the factorization on Cartesian support.
 [Sadinle and Reiter (2017), Theorem 1](https://doi.org/10.1093/biomet/asw063)
+
+## ICIN and full-law recovery on Cartesian support
+
+[GraphicalICIN.lean](../../OpenCausalScience/Papers/NabiEtAl2020/GraphicalICIN.lean)
+proves that absence of a colluding path separates each true variable
+from its response indicator given the other vertices in the graph
+with deterministic proxy edges removed. Under the corresponding
+global Markov implication, `no_colluding_implies_icin` derives the
+conditional response odds identities.
+
+[ICIN.lean](../../OpenCausalScience/Papers/NabiEtAl2020/ICIN.lean)
+constructs the subpattern enumeration and proves that ICIN makes
+each response-pattern interaction constant on its completion fiber
+when supported substantive values form a Cartesian product.
+`full_law_eq_recover` then identifies the finite joint masses from
+their observed pattern sums, with nonzero supported cells and
+nonzero masked masses. The arbitrary colluding-path nonidentification
+construction remains open.

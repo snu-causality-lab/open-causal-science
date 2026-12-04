@@ -50,3 +50,15 @@ cut skeleton. The general correctness of Algorithm 1 still requires
 the strong-protection invariant and the proof that every undirected
 edge can vary among equivalent DAGs.
 [Section 3.4 and Algorithm 1](https://www.jmlr.org/papers/volume13/hauser12a/hauser12a.pdf#page=11)
+
+## Exact reference construction of the essential graph
+
+[EssentialGraph.lean](../../OpenCausalScience/Papers/HauserBuhlmann2012/EssentialGraph.lean)
+orients the observational skeleton by each topological order and
+compares the signatures after intervention. For finite labelled DAGs
+and conservative targets, `complete_orders` shows that every member of
+the intervention equivalence class occurs in the search.
+`invariant_arrow_iff` proves the reference arrow test for every adjacent
+pair. `line_has_both_orientations` gives two representatives with
+opposite arrows for an undirected edge. Algorithm 1's replacement
+invariant and termination at this reference graph remain open.

@@ -24,6 +24,17 @@ binary-treatment reduction. It assumes the interventional outcome
 probability decomposes into the observed joint cell and the
 counterfactual joint cell with the other factual treatment. The proof
 subtracts the observed cell and divides by the supported probability of
-the other factual treatment. The SCM consistency step that supplies this
-partition, the general reduction in Theorem 2, and its failure cases
-remain open here.
+the other factual treatment. The SCM consistency step supplying this partition remains open here.
+
+## Treatment-copy reduction for a finite SCM
+
+[TreatmentCopy.lean](../../OpenCausalScience/Papers/ShpitserPearl2009/TreatmentCopy.lean)
+cuts the original treatment's outgoing edges, supplies the assigned
+value through the affected mechanisms, and keeps the factual
+treatment's own equation. `copy_conditional_eq_ett` proves that the
+conditional in this regime equals the ETT for every Boolean event
+outside the treatment, on supported factual treatment cells. The
+same unit noise is used on both sides and may be shared among equations.
+Recovering the conditional from the original observational law, and
+characterizing nonidentification, still require the graphical part of
+Theorem 2.

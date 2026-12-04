@@ -19,6 +19,13 @@ edges. `same_separation` compares the input with the expected output
 for every distinct singleton endpoint pair and disjoint conditioning set.
 [Figure 2(i)](https://proceedings.mlr.press/v124/hu20a/hu20a.pdf#page=7)
 
-For arbitrary ADMGs, ancestry preservation, maximality and equality of
-m-separation profiles still require a proof connecting the head construction
-to augmented ancestral graphs.
+## General preservation of ancestors
+
+[ProjectionAncestry.lean](../../OpenCausalScience/Papers/HuEvans2020/ProjectionAncestry.lean)
+proves that Algorithm 2 preserves every directed arrow and adds
+directed arrows only between existing ancestors and descendants.
+`ancestors_preserved` gives equality of directed ancestor sets for
+every target set. `bidirected_joins_incomparable` proves that a projected
+bidirected edge joins vertices incomparable in the retained ancestor
+relation. Equality of augmented ancestral graphs, and thus maximality
+and full m-separation preservation, remain open.
