@@ -2,6 +2,8 @@
 
 These records relate CGA operations to the published statements and Lean results they use. The operations below are tested through the CGA Python API. The Lean code checks specific mathematical statements in its own graph representations. Each operation below names its proof scope so that a finite replay, a general theorem, and a complexity claim can be read in context. The [paper checks](paper-checks.md) give the source editions and declarations.
 
+The [notation guides](notation/README.md) explain how paper symbols map to CGA keywords and Lean statements in adjustment, identification, and PAG/MAG equivalence.
+
 | CGA operation | Published statement or example | What Lean checks |
 | --- | --- | --- |
 | `d_separated`, `d_separated_sets` | Ancestral moralization and the active-path criterion. | On finite DAGs, deleting the conditioning set from the ancestral moral graph separates the query sets exactly when no active simple path joins them. The query sets are disjoint from the conditioning set. Lean also proves the Boolean ancestral-moral traversal implements this criterion. CGA uses the same reduction with undirected reachability. [Theorem 35](papers/perkovic-et-al-2018-dag-adjustment.md#ancestral-moralization) · [Bayes-ball worklist](papers/shachter-1998-bayes-ball.md) |

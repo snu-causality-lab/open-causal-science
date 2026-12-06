@@ -9,8 +9,8 @@ with treatments removed. It runs `Identify` on each district of that
 ancestral graph. Phase 3 starts with the failed district factors and
 repeatedly pulls in factors that share a summed argument. Phase 4
 returns `FAIL` if any outcome appears in the resulting factors' arguments.
-Tian's `Pa(S)` includes the members of `S` as well as their directed
-parents. [UAI 2004, §3 definition of `Pa(S)`](https://arxiv.org/pdf/1207.4161#page=3) ·
+Section 3 of the UAI 2004 conditional-identification paper defines `Pa(S)`
+to include the members of `S` and their directed parents. [UAI 2004, §3](https://arxiv.org/pdf/1207.4161#page=3) ·
 [Figure 3, Phases 1–4](https://arxiv.org/pdf/1207.4161#page=7)
 
 ## Failure agreement with IDC

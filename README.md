@@ -6,6 +6,7 @@ Open Causal Science is a Lean library for reusing results from published researc
 
 - [Paper index](docs/paper-checks.md#browse-by-topic) covers graphical Markov models, adjustment, identification, discovery, selection, missing data, and more.
 - [Foundations](docs/foundations.md) traces results and their mathematical dependencies. The [module guide](docs/structure.md) shows which Lean modules to import and how to [reuse them in another project](docs/structure.md#downstream-projects).
+- [Notation](docs/notation/README.md) compares the symbols and assumptions used in adjustment, fixed-graph identification, and PAG/MAG equivalence.
 - [Corrections and counterexamples](docs/paper-checks.md#corrections-and-counterexamples) links specific statements to the evidence. The [errata reviews](docs/errata.md) document what the Lean checks cover in author-posted revisions.
 - [Causal Graph Algorithms (CGA)](docs/cga.md) connects implementation operations to Lean reference results and records where the executable outputs were compared.
 
