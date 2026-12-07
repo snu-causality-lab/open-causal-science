@@ -62,3 +62,6 @@ the intervention equivalence class occurs in the search.
 pair. `line_has_both_orientations` gives two representatives with
 opposite arrows for an undirected edge. Algorithm 1's replacement
 invariant and termination at this reference graph remain open.
+The [Hauser and Bühlmann (2014) record](hauser-buhlmann-2014-active-learning.md)
+uses these equivalence classes to check the target count in Corollary 2
+of the follow-up paper.

@@ -31,3 +31,16 @@ a bidirected edge cannot meet one.
 
 The probability-kernel part of Theorem 31 and the nested factorization
 characterizations require additional results. [Version of record, §3.1](https://doi.org/10.1214/22-AOS2253)
+
+## Reachable closures
+
+[ReachableClosure.lean](../../OpenCausalScience/Papers/RichardsonEtAl2023/ReachableClosure.lean)
+extends graphical fixing to the reachable closure of a set of random
+vertices, its smallest reachable superset. `reachableClosure` fixes
+vertices outside the set while one is fixable. `reachableClosure_spec`
+and `closure_unique` show that the result is the unique reachable
+closure. The module also shows that reachable sets are closed under
+intersection and that a closure can be computed inside any reachable
+superset of the set. These statements follow §4.1 of Shpitser, Evans and
+Richardson (2018) and are described in
+[that record](shpitser-evans-richardson-2018-maximal-arid.md#reachable-closures).

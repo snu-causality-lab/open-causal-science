@@ -10,6 +10,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 
 | Published statement | Finding |
 | --- | --- |
+| [Correa and Bareinboim (2019) · Lemma 4](papers/correa-bareinboim-2019-statistical-transportability.md#lemma-4-on-a-chain) | **Verified counterexample** · On the chain `K → Z → X` with `C = W = {X}`, the lemma's condition holds for `H = {Z}` and for `H = ∅`, but in both cases `Q[X ‖ H]` differs from `∑_{w∖c} P(w) = P(x)` at some parent value. |
 | [Correa, Tian and Bareinboim (2018) · Definition 8(b), literal wording](papers/correa-tian-bareinboim-2018-selection-adjustment.md#proper-paths-with-joint-treatment) | **Verified counterexample** · For joint treatments, requiring all noncausal paths to be blocked can reject a valid pair. Definition 9 checks proper paths. |
 | [Correa, Tian and Bareinboim (2019) · Theorem 2, necessity](papers/correa-tian-bareinboim-2019-selection-identification.md#where-the-selected-only-rc-procedure-stops) | **Verified counterexample** · RC stops on a six-vertex graph where adjustment using the selected sample recovers the same effect. |
 | [Elahi, Akbari, Etesami, Kiyavash and Thiran (2024) · Lemma 2 and Algorithm 1, line 8](papers/elahi-et-al-2024-fast-proxy-experiment-design.md#the-intervention-domain) | **Verified counterexample** · The printed split network can select the outcome itself, even when the resulting experiment cannot identify its response to treatment. |
@@ -21,6 +22,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Park and Lee (2026) · Proposition 1, no-conflict test](papers/park-lee-2026-ctf-scb.md#the-proceedings-statements) | **Verified counterexample** · The test can reject an action with a realizable reward. |
 | [Park and Lee (2026) · Proposition 2, equivalent specifications](papers/park-lee-2026-ctf-scb.md#the-proceedings-statements) | **Verified counterexample** · Distinct possibly optimal specifications can be equivalent. |
 | [Park and Lee (2026) · Corollary 3 and Theorem 2, empty border](papers/park-lee-2026-ctf-scb.md#the-proceedings-statements) | **Verified counterexample** · Under the published regime-graph convention, a dominated action can have an empty border. |
+| [Saadati and Tian (2019) · Theorem 2, completeness of Algorithm 1](papers/saadati-tian-2019-m-adjustment.md#runs-of-algorithm-1-without-output) | **Verified counterexample** · On `X → M → Y` with an isolated indicator for `M`, the empty set satisfies Definition 8, but no run of Algorithm 1 outputs any set. |
 | [Shpitser and Pearl (2006) · UAI Corollary 2 with empty conditioning](papers/shpitser-pearl-2006-conditional-idc.md#later-hedge-criterion) | **Verified counterexample** · With empty conditioning, the corollary inherits the refuted arbitrary-subquery hedge condition. |
 | [Witte et al. (2020) · Figure 2B, adjustment claim](papers/witte-et-al-2020-efficient-adjustment.md#figure-2b) | **Verified counterexample** · The drawn graph admits no valid adjustment set for the stated treatment and outcome. |
 | [Chickering (2002) · Appendix C, potential sinks](papers/chickering-2002-greedy-equivalence-search.md#potential-sink-condition) | **Author correction** · The erratum replaces the clique test on neighbors and parents with adjacency requirements for the undirected neighbors. |
@@ -34,27 +36,32 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Van der Zander, Liśkiewicz and Textor (2019, 2023) · Lemma 2, step 4 complexity](papers/van-der-zander-et-al-2019-ancestral-graphs.md#step-4-complexity) | **Author correction** · The corrigendum revises the bound for the explicit parent-pair loop. Its check count can grow cubically. |
 | [Akbari, Etesami and Kiyavash (2025) · Definition 5 and Algorithm 1](papers/akbari-et-al-2025-optimal-experiment-design.md#hedge-hull-with-no-proper-hedge) | **Verified discrepancy** · The algorithm returns the target when the union of proper hedges is empty. |
 | [Boeken, Zoeter and Mooij (2024) · Appendix B, proof of Proposition 11](papers/boeken-et-al-2024-domain-pivot.md#appendix-b-xor-models) | **Verified discrepancy** · The displayed XOR equations assign the target means to the two models in the reverse order from the text. |
+| [Chen and Pearl (2013) · Figure 9(c)](papers/chen-pearl-2013-selection-bias-odds-ratio.md#figures) | **Verified discrepancy** · The text describes Figure 9 as free of resilient paths, but Figure 9(c) contains the Type 2 path `X → Y ← W₃ → W₂ → S`. The paper's Theorem 1 therefore rules out Equation 1 for this diagram. |
 | [Chickering (2002) · Figure 2, Step 8, eligible parents](papers/chickering-2002-greedy-equivalence-search.md#eligible-parents-in-step-8) | **Verified discrepancy** · The parent choice for inserting an arrow into `Y` must exclude `Y` itself. |
 | [Ghassami, Salehkaleybar, Kiyavash and Bareinboim (2018) · Lemma 1, inequality direction](papers/ghassami-et-al-2018-budgeted-experiment-design.md#the-printed-inequality) | **Verified discrepancy** · The main text reverses the inequality. Supplementary Appendix B proves the increasing direction. |
+| [Hauser and Bühlmann (2014) · Binary coloring construction](papers/hauser-buhlmann-2014-active-learning.md#sufficiency-and-the-binary-coloring-construction) | **Verified discrepancy** · For ω(G) = 4 the largest color has three binary digits, not ⌈log₂ ω(G)⌉ = 2; the two lowest digits still give valid targets. |
 | [Karlsson et al. (2026) · §4.2 and Appendix A.2](papers/karlsson-et-al-2026-qr-learner.md#pseudo-risk-decomposition) | **Verified discrepancy** · The displayed cross term has the opposite sign. |
 | [Kivva et al. (2022) · Example 2, two probabilities](papers/kivva-et-al-2022-general-identifiability.md#the-two-printed-probabilities) | **Verified discrepancy** · The printed probabilities are twice the exact cell masses. The two models still disagree on the target. |
 | [Lam, Andrews and Ramsey (2022) · Supplement Lemma B.8(c), edge count in the proof](papers/lam-et-al-2022-grasp.md#edge-count-in-lemma-b8c) | **Verified discrepancy** · The covered reversal preserves the original DAG’s arrow count. Figure 2 shows that the reinduced DAG can be sparser. |
 | [Lee and Honavar (2016) · Appendix, maximal pivots and the proof of Lemma 5](papers/lee-honavar-2016-rcd-light.md#the-appendix-corrections) | **Verified discrepancy** · The printed maximal-pivot bound reverses its first right-hand argument, and the printed unequal-pivot index uses an absolute difference. |
 | [Mohan and Pearl (2018) · Example 2, conditional independence](papers/mohan-pearl-2018-consistent-estimation-missing-data.md#conditioning-on-the-response-collider) | **Verified discrepancy** · The stated independence conditions on a collider in Figure 1(b). The same page gives the separation needed for the response ratio. |
+| [Pearl and Paz (2014) · Figure 1 caption, journal p. 79](papers/pearl-paz-2014-confounding-equivalence.md#figure-1) | **Verified discrepancy** · The pair in the caption, `T = {V₁, W₂}` and `Z = {V₂, W₂}`, satisfies Theorem 1's conditions. The pair in the text uses `Z = {V₂, W₁}` and fails them. |
+| [Van der Zander, Textor and Liśkiewicz (2015) · Section 3 example](papers/van-der-zander-textor-liskiewicz-2015-conditional-instruments.md#graph-examples) | **Verified discrepancy** · The text says that $Z_1$ and $X$ are initially independent, but the DAG has $Z_1 \to X$; the marginally independent pair is $Z_2$ and $X$. |
 | [Witte et al. (2020) · Figure 2F, projected arrows](papers/witte-et-al-2020-efficient-adjustment.md#figure-2f) | **Verified discrepancy** · The printed projection contains two extra arrows. The panel’s adjustment conclusion still follows. |
 
 <a name="browse-by-topic"></a>
 
 ## Adjustment
 
-- [Henckel, Perković and Maathuis (2022), the O-set in a DAG](papers/henckel-et-al-2022-dag-o-set.md)
-- <a name="jeong-tian-and-bareinboim-2022-lemma-4"></a>[Jeong, Tian and Bareinboim (2022), Lemma 4](papers/jeong-tian-bareinboim-2022-front-door.md)
-- <a name="jung-park-and-lee-2024-sequential-adjustment-correction"></a>[Jung, Park and Lee (2024), sequential adjustment correction](papers/jung-park-lee-2024-sequential-adjustment.md)
+- [Pearl and Paz (2014), confounding equivalence](papers/pearl-paz-2014-confounding-equivalence.md)
 - <a name="perković-et-al-2018-dag-adjustment"></a>[Perković et al. (2018), DAG adjustment](papers/perkovic-et-al-2018-dag-adjustment.md)
 - [Rotnitzky and Smucler (2020), efficient adjustment in a DAG](papers/rotnitzky-smucler-2020-efficient-adjustment.md)
-- [Runge (2021), the O-set construction](papers/runge-2021-o-set.md)
-- [Smucler, Sapienza and Rotnitzky (2022), adjustment efficiency graph](papers/smucler-et-al-2022-adjustment-efficiency-graph.md)
 - <a name="witte-et-al-2020-figure-2b"></a><a name="witte-et-al-2020-figure-2f"></a>[Witte et al. (2020), efficient adjustment](papers/witte-et-al-2020-efficient-adjustment.md)
+- [Runge (2021), the O-set construction](papers/runge-2021-o-set.md)
+- [Henckel, Perković and Maathuis (2022), the O-set in a DAG](papers/henckel-et-al-2022-dag-o-set.md)
+- <a name="jeong-tian-and-bareinboim-2022-lemma-4"></a>[Jeong, Tian and Bareinboim (2022), Lemma 4](papers/jeong-tian-bareinboim-2022-front-door.md)
+- [Smucler, Sapienza and Rotnitzky (2022), adjustment efficiency graph](papers/smucler-et-al-2022-adjustment-efficiency-graph.md)
+- <a name="jung-park-and-lee-2024-sequential-adjustment-correction"></a>[Jung, Park and Lee (2024), sequential adjustment correction](papers/jung-park-lee-2024-sequential-adjustment.md)
 
 ## Causal decision making
 
@@ -69,144 +76,158 @@ We develop these formalizations to reuse results from the causal graph literatur
 
 ## Counterfactual identification
 
-- [Choe, Kwon, Park and Lee (2026), Canonical Domain Reduction](papers/choe-kwon-park-lee-2026-canonical-domain-reduction.md)
-- [Correa, Lee and Bareinboim (2021), nested counterfactual identification](papers/correa-lee-bareinboim-2021-counterfactual-identification.md)
-- [Richardson and Robins (2013), single-world intervention graphs](papers/richardson-robins-2013-swig.md)
 - [Shpitser and Pearl (2008), counterfactual identification](papers/shpitser-pearl-2008-counterfactual-id.md)
 - [Shpitser and Pearl (2009), effects of treatment on the treated](papers/shpitser-pearl-2009-effect-on-treated.md)
+- [Richardson and Robins (2013), single-world intervention graphs](papers/richardson-robins-2013-swig.md)
+- [Correa, Lee and Bareinboim (2021), nested counterfactual identification](papers/correa-lee-bareinboim-2021-counterfactual-identification.md)
+- [Choe, Kwon, Park and Lee (2026), Canonical Domain Reduction](papers/choe-kwon-park-lee-2026-canonical-domain-reduction.md)
 
 <a name="graph-learning"></a>
 
 ## Discovery
 
-- [Andrews et al. (2023), BOSS and grow–shrink trees](papers/andrews-et-al-2023-boss.md)
+- [Spirtes and Glymour (1991), oracle PC](papers/spirtes-glymour-1991-pc.md)
+- [Meek (1995), orientation rules and consistent extensions](papers/meek-1995-orientation.md)
 - [Chickering (2002), GES and the inclusion transformation](papers/chickering-2002-greedy-equivalence-search.md)
-- [Claassen and Bucur (2022), Greedy PAG Search](papers/claassen-bucur-2022-greedy-pag-search.md)
+- [Ramsey, Zhang and Spirtes (2006), conservative PC](papers/ramsey-zhang-spirtes-2006-conservative-pc.md)
+- [Zhang (2008), FCI orientation rules](papers/zhang-2008-fci-orientation-rules.md)
+- [Claassen and Heskes (2011), minimal independencies and causal relations](papers/claassen-heskes-2011-logical-causal-discovery.md)
 - [Claassen, Mooij and Heskes (2013), FCI+ and D-separating sets](papers/claassen-et-al-2013-fci-plus.md)
-- [Jaber, Kocaoglu, Shanmugam and Bareinboim (2020), soft interventions with unknown targets](papers/jaber-et-al-2020-unknown-soft-targets.md)
-- <a name="kim-hwang-and-lee-2024-deduce-dep-correction"></a>[Kim, Hwang and Lee (2024), DEDUCE-DEP correction](papers/kim-hwang-lee-2024-deduce-dep.md)
-- [Kocaoglu, Jaber, Shanmugam and Bareinboim (2019), controlled soft interventions](papers/kocaoglu-et-al-2019-controlled-soft-interventions.md)
-- [Lam, Andrews and Ramsey (2022), GRaSP](papers/lam-et-al-2022-grasp.md)
+- [Colombo and Maathuis (2014), order-independent PC](papers/colombo-maathuis-2014-order-independent-pc.md)
 - [Lee and Honavar (2016), RCD-Light](papers/lee-honavar-2016-rcd-light.md)
 - [Lee and Honavar (2016), relational causal discovery under path semantics](papers/lee-honavar-2016-rpcd.md)
-- [Meek (1995), orientation rules and consistent extensions](papers/meek-1995-orientation.md)
-- [Mooij and Claassen (2020), constraint-based causal discovery with cycles](papers/mooij-claassen-2020-cyclic-fci.md)
-- [Park et al. (2026), Breaking Bad](papers/park-et-al-2026-component-parent-deletion.md)
+- [Nandy, Hauser and Maathuis (2018), independence maps for ARGES](papers/nandy-hauser-maathuis-2018-arges.md)
 - [Raskutti and Uhler (2018), sparsest permutations](papers/raskutti-uhler-2018-sparsest-permutations.md)
-- [Schubert, Claassen and Magliacane (2025), Sequential Non-Ancestor Pruning](papers/schubert-claassen-magliacane-2025-snap.md)
+- [Kocaoglu, Jaber, Shanmugam and Bareinboim (2019), controlled soft interventions](papers/kocaoglu-et-al-2019-controlled-soft-interventions.md)
+- [Jaber, Kocaoglu, Shanmugam and Bareinboim (2020), soft interventions with unknown targets](papers/jaber-et-al-2020-unknown-soft-targets.md)
+- [Mooij and Claassen (2020), constraint-based causal discovery with cycles](papers/mooij-claassen-2020-cyclic-fci.md)
 - [Solus, Wang and Uhler (2021), greedy permutation-based causal inference](papers/solus-wang-uhler-2021-greedy-permutation.md)
-- [Spirtes and Glymour (1991), oracle PC](papers/spirtes-glymour-1991-pc.md)
-- [Wang, Qin and Zhou (2023), local background knowledge](papers/wang-qin-zhou-2023-local-background-knowledge.md)
 - [Wienöbst, Bannach and Liśkiewicz (2021), consistent PDAG extensions](papers/wienobst-bannach-liskiewicz-2021-pdag-extension.md)
-- [Zhang (2008), FCI orientation rules](papers/zhang-2008-fci-orientation-rules.md)
+- [Claassen and Bucur (2022), Greedy PAG Search](papers/claassen-bucur-2022-greedy-pag-search.md)
+- [Lam, Andrews and Ramsey (2022), GRaSP](papers/lam-et-al-2022-grasp.md)
+- [Andrews et al. (2023), BOSS and grow–shrink trees](papers/andrews-et-al-2023-boss.md)
+- [Wang, Qin and Zhou (2023), local background knowledge](papers/wang-qin-zhou-2023-local-background-knowledge.md)
+- <a name="kim-hwang-and-lee-2024-deduce-dep-correction"></a>[Kim, Hwang and Lee (2024), DEDUCE-DEP correction](papers/kim-hwang-lee-2024-deduce-dep.md)
+- [Schubert, Claassen and Magliacane (2025), Sequential Non-Ancestor Pruning](papers/schubert-claassen-magliacane-2025-snap.md)
+- [Park et al. (2026), Breaking Bad](papers/park-et-al-2026-component-parent-deletion.md)
 
 ## Experimental design
 
-- [Akbari, Etesami and Kiyavash (2025), optimal experiment design](papers/akbari-et-al-2025-optimal-experiment-design.md)
-- [Elahi, Akbari, Etesami, Kiyavash and Thiran (2024), fast proxy experiment design](papers/elahi-et-al-2024-fast-proxy-experiment-design.md)
-- [Ghassami, Salehkaleybar, Kiyavash and Bareinboim (2018), budgeted experiment design](papers/ghassami-et-al-2018-budgeted-experiment-design.md)
 - [Hauser and Bühlmann (2012), interventional Markov equivalence](papers/hauser-buhlmann-2012-interventional-equivalence.md)
+- [Hyttinen, Eberhardt and Hoyer (2013), experiment selection for causal discovery](papers/hyttinen-eberhardt-hoyer-2013-experiment-selection.md)
+- [Hauser and Bühlmann (2014), two optimal strategies for active learning](papers/hauser-buhlmann-2014-active-learning.md)
 - [Kocaoglu, Dimakis and Vishwanath (2017), cost-optimal learning of causal graphs](papers/kocaoglu-et-al-2017-cost-optimal-graph-learning.md)
 - [Kocaoglu, Shanmugam and Bareinboim (2017), experimental design with latent variables](papers/kocaoglu-et-al-2017-latent-experimental-design.md)
+- [Ghassami, Salehkaleybar, Kiyavash and Bareinboim (2018), budgeted experiment design](papers/ghassami-et-al-2018-budgeted-experiment-design.md)
+- [Elahi, Akbari, Etesami, Kiyavash and Thiran (2024), fast proxy experiment design](papers/elahi-et-al-2024-fast-proxy-experiment-design.md)
+- [Akbari, Etesami and Kiyavash (2025), optimal experiment design](papers/akbari-et-al-2025-optimal-experiment-design.md)
 
 ## Graph equivalence
 
-- <a name="ali-richardson-and-spirtes-2009-mag-equivalence"></a>[Ali, Richardson and Spirtes (2009), MAG equivalence](papers/ali-richardson-spirtes-2009-mag-equivalence.md)
-- [Andersson, Madigan and Perlman (1997), essential graphs](papers/andersson-madigan-perlman-1997-essential-graphs.md)
-- [Chickering (1995), covered edge reversal](papers/chickering-1995-covered-reversals.md)
-- [Hu and Evans (2020), ADMG to MAG conversion](papers/hu-evans-2020-admg-to-mag.md)
-- [Maathuis, Kalisch and Bühlmann (2009), local IDA](papers/maathuis-kalisch-buhlmann-2009-ida.md)
-- [Nandy, Maathuis and Richardson (2017), joint-IDA](papers/nandy-maathuis-richardson-2017-joint-ida.md)
 - <a name="verma-and-pearl-1990-dag-equivalence"></a>[Verma and Pearl (1990), DAG equivalence](papers/verma-pearl-1990-dag-equivalence.md)
-- [Wienöbst, Bannach and Liśkiewicz (2023), counting and sampling Markov equivalent DAGs](papers/wienobst-et-al-2023-clique-picking.md)
-- [Zhang (2008), Causal Reasoning with Ancestral Graphs](papers/zhang-2008-causal-reasoning.md)
+- [Chickering (1995), covered edge reversal](papers/chickering-1995-covered-reversals.md)
+- [Andersson, Madigan and Perlman (1997), essential graphs](papers/andersson-madigan-perlman-1997-essential-graphs.md)
 - [Zhang and Spirtes (2005), legitimate mark changes in directed MAGs](papers/zhang-spirtes-2005-legitimate-mark-changes.md)
 - [Zhao, Zheng and Liu (2005), minimal collider paths in MAGs](papers/zhao-zheng-liu-2005-mag-equivalence.md)
+- [Zhang (2008), Causal Reasoning with Ancestral Graphs](papers/zhang-2008-causal-reasoning.md)
+- <a name="ali-richardson-and-spirtes-2009-mag-equivalence"></a>[Ali, Richardson and Spirtes (2009), MAG equivalence](papers/ali-richardson-spirtes-2009-mag-equivalence.md)
+- [Maathuis, Kalisch and Bühlmann (2009), local IDA](papers/maathuis-kalisch-buhlmann-2009-ida.md)
+- [Nandy, Maathuis and Richardson (2017), joint-IDA](papers/nandy-maathuis-richardson-2017-joint-ida.md)
+- [Hu and Evans (2020), ADMG to MAG conversion](papers/hu-evans-2020-admg-to-mag.md)
+- [Wienöbst, Bannach and Liśkiewicz (2023), counting and sampling Markov equivalent DAGs](papers/wienobst-et-al-2023-clique-picking.md)
 
 <a name="finite-dag-and-ancestral-graph-separation"></a>
 
 ## Graph separation
 
-- [Richardson and Spirtes (2002), ancestral graph separation](papers/richardson-spirtes-2002-ancestral-graphs.md)
 - [Shachter (1998), Bayes-ball](papers/shachter-1998-bayes-ball.md)
-- [Van der Zander and Liśkiewicz (2020), finding minimal d-separators](papers/van-der-zander-liskiewicz-2020-minimal-separators.md)
+- [Richardson and Spirtes (2002), ancestral graph separation](papers/richardson-spirtes-2002-ancestral-graphs.md)
 - <a name="van-der-zander-liśkiewicz-and-textor-2019-2023-lemma-2"></a>[Van der Zander, Liśkiewicz and Textor (2019, 2023), Lemma 2](papers/van-der-zander-et-al-2019-ancestral-graphs.md)
+- [Van der Zander and Liśkiewicz (2020), finding minimal d-separators](papers/van-der-zander-liskiewicz-2020-minimal-separators.md)
 
 ## Graphical Markov models
 
-- [Andersson, Madigan and Perlman (2001), alternative Markov properties for chain graphs](papers/andersson-et-al-2001-amp-chain-graphs.md)
-- [Besag (1974), spatial interaction](papers/besag-1974-spatial-interaction.md)
-- [Boutilier et al. (1996), context-specific independence in Bayesian networks](papers/boutilier-et-al-1996-context-specific-independence.md)
-- [Darroch, Lauritzen and Speed (1980), graphical log-linear models](papers/darroch-lauritzen-speed-1980-log-linear-markov-fields.md)
-- [Dawid (1979), conditional independence](papers/dawid-1979-conditional-independence.md)
-- [Drton (2009), discrete chain graph models](papers/drton-2009-discrete-chain-graph-models.md)
-- [Frydenberg (1990), the chain graph Markov property](papers/frydenberg-1990-chain-graph-markov.md)
 - [Grimmett (1973), random fields](papers/grimmett-1973-random-fields.md)
+- [Besag (1974), spatial interaction](papers/besag-1974-spatial-interaction.md)
+- [Moussouris (1974), Gibbs and Markov fields with constraints](papers/moussouris-1974-gibbs-markov-constraints.md)
+- [Dawid (1979), conditional independence](papers/dawid-1979-conditional-independence.md)
+- [Darroch, Lauritzen and Speed (1980), graphical log-linear models](papers/darroch-lauritzen-speed-1980-log-linear-markov-fields.md)
 - [Kiiveri, Speed and Carlin (1984), recursive causal models](papers/kiiveri-speed-carlin-1984-recursive-causal-models.md)
-- [Lauritzen and Richardson (2002), causal interpretations of chain graphs](papers/lauritzen-richardson-2002-causal-chain-graphs.md)
-- [Lauritzen and Sadeghi (2018), unifying Markov properties for graphical models](papers/lauritzen-sadeghi-2018-unifying-markov.md)
+- [Lauritzen, Speed and Vijayan (1984), decomposable graphs and hypergraphs](papers/lauritzen-speed-vijayan-1984-decomposable-graphs.md)
 - [Lauritzen and Spiegelhalter (1988), local probability computations](papers/lauritzen-spiegelhalter-1988-local-computations.md)
 - [Lauritzen and Wermuth (1989), graphical association models](papers/lauritzen-wermuth-1989-graphical-models.md)
+- [Frydenberg (1990), the chain graph Markov property](papers/frydenberg-1990-chain-graph-markov.md)
 - [Lauritzen, Dawid, Larsen and Leimer (1990), directed Markov fields](papers/lauritzen-et-al-1990-directed-markov-fields.md)
-- [Lauritzen, Speed and Vijayan (1984), decomposable graphs and hypergraphs](papers/lauritzen-speed-vijayan-1984-decomposable-graphs.md)
+- [Boutilier et al. (1996), context-specific independence in Bayesian networks](papers/boutilier-et-al-1996-context-specific-independence.md)
+- [Andersson, Madigan and Perlman (2001), alternative Markov properties for chain graphs](papers/andersson-et-al-2001-amp-chain-graphs.md)
 - [Levitz, Perlman and Madigan (2001), AMP p-separation](papers/levitz-et-al-2001-amp-p-separation.md)
-- [Moussouris (1974), Gibbs and Markov fields with constraints](papers/moussouris-1974-gibbs-markov-constraints.md)
+- [Lauritzen and Richardson (2002), causal interpretations of chain graphs](papers/lauritzen-richardson-2002-causal-chain-graphs.md)
+- [Tian and Pearl (2002), equality constraints on observed distributions](papers/tian-pearl-2002-verma-constraints.md)
 - [Richardson (2003), Markov properties for acyclic directed mixed graphs](papers/richardson-2003-ordered-local-markov.md)
+- [Drton (2009), discrete chain graph models](papers/drton-2009-discrete-chain-graph-models.md)
 - [Richardson (2009), a factorization criterion for acyclic directed mixed graphs](papers/richardson-2009-admg-factorization.md)
 - [Sadeghi and Lauritzen (2014), Markov properties for mixed graphs](papers/sadeghi-lauritzen-2014-mixed-graph-markov.md)
-- [Tian and Pearl (2002), equality constraints on observed distributions](papers/tian-pearl-2002-verma-constraints.md)
+- [Evans (2016), graphs for margins of Bayesian networks](papers/evans-2016-margins-of-bayesian-networks.md)
+- [Lauritzen and Sadeghi (2018), unifying Markov properties for graphical models](papers/lauritzen-sadeghi-2018-unifying-markov.md)
+- [Shpitser, Evans and Richardson (2018), maximal arid projection](papers/shpitser-evans-richardson-2018-maximal-arid.md)
 
 ## Identification
 
+- [Pearl (1995), action and observation exchange](papers/pearl-1995-do-calculus.md)
+- [Tian and Pearl (2003), generalized Q-decomposition](papers/tian-pearl-2003-q-decomposition.md)
+- [Tian (2004), identification of conditional causal effects](papers/tian-2004-conditional-effects.md)
+- [Shpitser and Pearl (2006), conditional interventional identification](papers/shpitser-pearl-2006-conditional-idc.md)
+- [Shpitser and Pearl (2006), joint interventional identification](papers/shpitser-pearl-2006-joint-id.md)
+- [Miao, Geng and Tchetgen Tchetgen (2018), identification with confounder proxies](papers/miao-geng-tchetgen-tchetgen-2018-proxy-identification.md)
+- [Tikka and Karvanen (2018), identification by pruning](papers/tikka-karvanen-2018-pruning.md)
+- [Correa and Bareinboim (2019), statistical transportability](papers/correa-bareinboim-2019-statistical-transportability.md)
+- [Jaber, Zhang and Bareinboim (2019), IDP](papers/jaber-zhang-bareinboim-2019-idp.md)
+- <a name="lee-correa-and-bareinboim-2019-gid-erratum"></a>[Lee, Correa and Bareinboim (2019), gID erratum](papers/lee-correa-bareinboim-2019-gid.md)
+- [Tikka, Hyttinen and Karvanen (2019), context-specific identification](papers/tikka-et-al-2019-context-specific-identification.md)
+- [Forré and Mooij (2020), causal calculus with cycles and selection](papers/forre-mooij-2020-cyclic-causal-calculus.md)
+- [Mooij, Magliacane and Claassen (2020), Joint Causal Inference](papers/mooij-magliacane-claassen-2020-joint-causal-inference.md)
+- [Perković (2020), partial causal ordering of MPDAG buckets](papers/perkovic-2020-partial-causal-order.md)
+- [Jaber et al. (2022), marginal and conditional identification in a PAG](papers/jaber-et-al-2022-marginal-idp.md)
+- <a name="kivva-et-al-2022-example-2"></a>[Kivva et al. (2022), Example 2](papers/kivva-et-al-2022-general-identifiability.md)
+- [Mokhtarian et al. (2022), identification with control-variable CSI](papers/mokhtarian-et-al-2022-control-variable-csi.md)
+- [Richardson et al. (2023), nested Markov properties](papers/richardson-et-al-2023-nested-markov.md)
+- [Shpitser (2023), hedges for the exact query](papers/shpitser-2023-id-failure.md)
 - [Boeken, Zoeter and Mooij (2024), domain-pivot identification](papers/boeken-et-al-2024-domain-pivot.md)
 - [Chen and Darwiche (2026), state-specific identifiability](papers/chen-darwiche-2026-state-specific-identifiability.md)
 - [Duarte and Solus (2026), context-specific trees](papers/duarte-solus-2026-context-specific-trees.md)
-- [Forré and Mooij (2020), causal calculus with cycles and selection](papers/forre-mooij-2020-cyclic-causal-calculus.md)
-- [Jaber et al. (2022), marginal identification in a PAG](papers/jaber-et-al-2022-marginal-idp.md)
-- [Jaber, Zhang and Bareinboim (2019), IDP](papers/jaber-zhang-bareinboim-2019-idp.md)
-- <a name="kivva-et-al-2022-example-2"></a>[Kivva et al. (2022), Example 2](papers/kivva-et-al-2022-general-identifiability.md)
-- <a name="lee-correa-and-bareinboim-2019-gid-erratum"></a>[Lee, Correa and Bareinboim (2019), gID erratum](papers/lee-correa-bareinboim-2019-gid.md)
-- [Miao, Geng and Tchetgen Tchetgen (2018), identification with confounder proxies](papers/miao-geng-tchetgen-tchetgen-2018-proxy-identification.md)
-- [Mokhtarian et al. (2022), identification with control-variable CSI](papers/mokhtarian-et-al-2022-control-variable-csi.md)
-- [Mooij, Magliacane and Claassen (2020), Joint Causal Inference](papers/mooij-magliacane-claassen-2020-joint-causal-inference.md)
-- [Pearl (1995), action and observation exchange](papers/pearl-1995-do-calculus.md)
-- [Perković (2020), partial causal ordering of MPDAG buckets](papers/perkovic-2020-partial-causal-order.md)
-- [Richardson et al. (2023), nested Markov properties](papers/richardson-et-al-2023-nested-markov.md)
-- [Shpitser (2023), hedges for the exact query](papers/shpitser-2023-id-failure.md)
-- [Shpitser and Pearl (2006), conditional interventional identification](papers/shpitser-pearl-2006-conditional-idc.md)
-- [Shpitser and Pearl (2006), joint interventional identification](papers/shpitser-pearl-2006-joint-id.md)
-- [Tian (2004), identification of conditional causal effects](papers/tian-2004-conditional-effects.md)
-- [Tian and Pearl (2003), generalized Q-decomposition](papers/tian-pearl-2003-q-decomposition.md)
-- [Tikka and Karvanen (2018), identification by pruning](papers/tikka-karvanen-2018-pruning.md)
-- [Tikka, Hyttinen and Karvanen (2019), context-specific identification](papers/tikka-et-al-2019-context-specific-identification.md)
 
 ## Linear graphical models
 
-- [Foygel, Draisma and Drton (2012), the half-trek criterion](papers/foygel-et-al-2012-half-trek-criterion.md)
 - [Silva, Scheines, Glymour and Spirtes (2006), linear latent structure](papers/silva-et-al-2006-linear-latent-structure.md)
 - [Sullivant, Talaska and Draisma (2010), trek separation](papers/sullivant-et-al-2010-trek-separation.md)
+- [Drton, Foygel and Sullivant (2011), global identifiability of linear SEMs](papers/drton-foygel-sullivant-2011-global-identifiability.md)
+- [Foygel, Draisma and Drton (2012), the half-trek criterion](papers/foygel-et-al-2012-half-trek-criterion.md)
+- [Van der Zander, Textor and Liśkiewicz (2015), conditional instruments](papers/van-der-zander-textor-liskiewicz-2015-conditional-instruments.md)
 
 ## Missing data
 
-- [de Aguas et al. (2025), recovery under missingness-specific independence](papers/de-aguas-et-al-2025-missingness-specific-recovery.md)
-- [Li, Miao and Tchetgen Tchetgen (2023), mean identification with a shadow variable](papers/li-miao-tchetgen-tchetgen-2023-shadow-variable-mean.md)
-- [Mohan and Pearl (2014), testability with missing data](papers/mohan-pearl-2014-missing-data-testability.md)
-- [Mohan and Pearl (2018), consistent estimation with missing data](papers/mohan-pearl-2018-consistent-estimation-missing-data.md)
-- [Mohan and Pearl (2021), graphical models for processing missing data](papers/mohan-pearl-2021-missing-data-factorization.md)
 - [Mohan, Pearl and Tian (2013), graphical inference with missing data](papers/mohan-et-al-2013-missing-data.md)
+- [Mohan and Pearl (2014), testability with missing data](papers/mohan-pearl-2014-missing-data-testability.md)
+- [Tian (2015), missing at random in graphical models](papers/tian-2015-missing-at-random.md)
+- [Mohan and Pearl (2018), consistent estimation with missing data](papers/mohan-pearl-2018-consistent-estimation-missing-data.md)
+- [Saadati and Tian (2019), adjustment for causal effects with missing data](papers/saadati-tian-2019-m-adjustment.md)
 - [Nabi, Bhattacharya and Shpitser (2020), full-law identification with missing data](papers/nabi-et-al-2020-missing-data-full-law.md)
+- [Mohan and Pearl (2021), graphical models for processing missing data](papers/mohan-pearl-2021-missing-data-factorization.md)
+- [Li, Miao and Tchetgen Tchetgen (2023), mean identification with a shadow variable](papers/li-miao-tchetgen-tchetgen-2023-shadow-variable-mean.md)
+- [de Aguas et al. (2025), recovery under missingness-specific independence](papers/de-aguas-et-al-2025-missingness-specific-recovery.md)
 
 ## Path-specific effects
 
 - [Avin, Shpitser and Pearl (2005), recanting witness](papers/avin-shpitser-pearl-2005-path-specific-effects.md)
-- [Malinsky, Shpitser and Richardson (2019), conditional path-specific effects](papers/malinsky-shpitser-richardson-2019-conditional-path-effects.md)
 - [Shpitser (2013), recanting districts in longitudinal mediation](papers/shpitser-2013-longitudinal-mediation.md)
 - [Shpitser and Tchetgen Tchetgen (2016), a graphical hierarchy of interventions](papers/shpitser-tchetgen-tchetgen-2016-intervention-hierarchy.md)
+- [Malinsky, Shpitser and Richardson (2019), conditional path-specific effects](papers/malinsky-shpitser-richardson-2019-conditional-path-effects.md)
 
 ## Selection recovery
 
-- [Bareinboim and Tian (2015), causal effect recovery from selection bias](papers/bareinboim-tian-2015-selection-recovery.md)
+- [Chen and Pearl (2013), odds-ratio recovery under selection bias](papers/chen-pearl-2013-selection-bias-odds-ratio.md)
 - [Bareinboim, Tian and Pearl (2014), recovery from selection bias](papers/bareinboim-tian-pearl-2014-selection-recovery.md)
+- [Bareinboim and Tian (2015), causal effect recovery from selection bias](papers/bareinboim-tian-2015-selection-recovery.md)
 - [Correa, Tian and Bareinboim (2018), adjustment under confounding and selection](papers/correa-tian-bareinboim-2018-selection-adjustment.md)
 - [Correa, Tian and Bareinboim (2019), causal identification under selection](papers/correa-tian-bareinboim-2019-selection-identification.md)
 

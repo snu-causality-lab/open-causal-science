@@ -12,6 +12,7 @@ DOCS = Path(__file__).resolve().parents[1] / "docs"
 PAPERS = DOCS / "papers"
 INDEX = DOCS / "paper-checks.md"
 METADATA = re.compile(r"<!-- (topic|index-anchor|topic-anchor): (.+) -->")
+PUBLICATION_YEAR = re.compile(r"\((\d{4})(?:, \d{4})*\), ")
 FINDING_LABELS = ("Verified counterexample", "Author correction", "Verified discrepancy")
 FINDING = re.compile(
     r"^> \*\*(.+?)\*\* · \[([^\[\]]+)\]\(#([\w-]+)\) · (.+)$"
@@ -30,6 +31,7 @@ class Finding:
 class Paper:
     slug: str
     title: str
+    year: int
     topic: str
     index_anchors: tuple[str, ...]
     topic_anchors: tuple[str, ...]
@@ -63,6 +65,10 @@ def read_paper(record: Path) -> Paper:
     title_line, _, rest = record.read_text(encoding="utf-8").partition("\n")
     if not title_line.startswith("# ") or not title_line[2:].strip():
         raise ValueError(f"{record.name}: start with a level-one heading")
+    title = title_line[2:].strip()
+    year = PUBLICATION_YEAR.search(title)
+    if year is None:
+        raise ValueError(f"{record.name}: include the publication year in the title")
 
     metadata: dict[str, list[str]] = defaultdict(list)
     for line in rest.lstrip("\n").splitlines():
@@ -76,7 +82,7 @@ def read_paper(record: Path) -> Paper:
 
     if len(metadata["topic"]) != 1:
         raise ValueError(f"{record.name}: expected exactly one topic comment after the title")
-    return Paper(record.stem, title_line[2:].strip(), metadata["topic"][0],
+    return Paper(record.stem, title, int(year[1]), metadata["topic"][0],
                  tuple(metadata["index-anchor"]), tuple(metadata["topic-anchor"]),
                  read_findings(record, rest))
 
@@ -135,7 +141,7 @@ def render_index(papers: list[Paper]) -> str:
         if topic_anchors:
             lines.extend([anchors_html(topic_anchors), ""])
         lines.extend([f"## {topic}", ""])
-        for paper in sorted(group, key=lambda item: (item.title.casefold(), item.slug)):
+        for paper in sorted(group, key=lambda item: (item.year, item.title.casefold(), item.slug)):
             title = escape_link_label(paper.title)
             lines.append(f"- {anchors_html(paper.index_anchors)}[{title}](papers/{paper.slug}.md)")
         lines.append("")

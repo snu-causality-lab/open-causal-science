@@ -10,6 +10,8 @@ Section 3 and Figure 3 describe `FindMinSepInDAG`. Given endpoint sets X and Y, 
 
 `FindMinSepInDAG.find_min_sep_refines_spec` verifies the executable finite worklist, and `FindMinSepInDAG.find_min_sep_correct` gives its correctness directly. [FindMinSepInDAG.lean](../../OpenCausalScience/Papers/VanDerZanderLiskiewicz2020/FindMinSepInDAG.lean)
 
+The record for [van der Zander, Textor and Liśkiewicz (2015)](van-der-zander-textor-liskiewicz-2015-conditional-instruments.md) builds FindNearestSep (Proposition 6.7) from the same search and uses it to find ancestral conditional instruments (Definition 6.6). [§6, Proposition 6.7](https://proceedings.mlr.press/v115/van-der-zander20a/van-der-zander20a.pdf#page=9)
+
 ## Mixed-graph minimal separators
 
 Proposition 5.2 gives the two-sided pruning construction for mixed graphs. CGA materializes the collider augmentation on the anterior set and searches its undirected boundary. Lean checks the anterior and collider worklists, proves the reduction to separation in that augmentation, and verifies both pruning passes. [§5, Proposition 5.2](https://proceedings.mlr.press/v115/van-der-zander20a/van-der-zander20a.pdf#page=7) · [CGA implementation](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/python/src/causal_graph_algorithms/separators.py)
