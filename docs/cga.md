@@ -76,7 +76,7 @@ python tests/compare_lean_mseparation.py /path/to/m-separation.json
 
 The [Boolean implementation](../OpenCausalScience/Graph/MoralizationExecutable.lean) computes the reflexive ancestral set, follows skeleton and co-parent edges, and blocks the conditioned vertices. `Query.dagMoralSeparated_eq_true_iff` proves that its result agrees with the active-path definition. The executable replay enumerates the 64 DAGs on four vertices in one fixed topological order and all pairwise disjoint queries with nonempty endpoint sets.
 
-Use the same OCS checkout and `lake build` as in the preceding example.
+Use the [same OCS checkout and build](#compare-the-m-separation-examples).
 
 ```sh
 lake env lean replay/DSeparation.lean > d-separation.json
@@ -90,45 +90,46 @@ python tests/compare_lean_dseparation.py /path/to/d-separation.json
 
 ## Compare independence maps, ancestral instruments and σ-separation
 
-The exporters evaluate labelled graphs and check the results against
-explicit expectations before printing the JSON fixtures below.
-
-| Fixture | Scope |
+| Fixture | What to compare |
 | --- | --- |
-| [DAG independence maps](../replay/fixtures/nandy-independence-map.json) | [Nandy et al., Theorem 4.1](papers/nandy-hauser-maathuis-2018-arges.md#theorem-41) characterizes failures of `CI(H) ⊆ CI(G)`. Check the Boolean verdict for the supplied `g,h`. A witness must be separated in `h` and connected in `g`. Compare its endpoints up to exchange and its conditioning set by membership. The finite scan checks both chain/collider directions and the descendant-endpoint self-comparison. |
-| [Ancestral instruments](../replay/fixtures/ancestral-instrument.json) | The [van der Zander et al. search specification](papers/van-der-zander-textor-liskiewicz-2015-conditional-instruments.md#nearest-separators-and-ancestral-instrument) uses the 2020 reachability search from the outcome side. Figure 1(B) checks relevance and separation after deleting `X → Y`. Figure 2 compares nearest separators starting from the two endpoints. Compare the returned vertex sets by membership. The linear-SEM covariance implication and running-time bounds remain open. |
-| [σ-separation](../replay/fixtures/sigma-separation.json) | The eleven [Mooij–Claassen Figure 2 queries](papers/mooij-claassen-2020-cyclic-fci.md#figure-2) compare the cyclic graph to two acyclifications. For each verdict, choose the named graph and criterion. `expected_separated: true` means separated. Lean proves the finite σ-open-walk test and the [acyclic equality with ordinary separation](papers/mooij-claassen-2020-cyclic-fci.md#the-acyclic-equality). General acyclification and FCI guarantees remain open. |
+| [DAG independence maps](../replay/fixtures/nandy-independence-map.json) | Check `CI(H) ⊆ CI(G)` with the chain and collider in both roles, and on the descendant-endpoint graph against itself. Match the fixture's witness up to endpoint exchange and conditioning-set order. It must be d-separated in `h` and d-connected in `g`. [Nandy et al., Theorem 4.1](papers/nandy-hauser-maathuis-2018-arges.md#theorem-41) |
+| [Ancestral instruments](../replay/fixtures/ancestral-instrument.json) | Compare vertex sets from the 2020 nearest-separator search. Figure 1(B) starts at the outcome and checks relevance and separation after deleting `X → Y`. Figure 2 starts at the outcome and at the candidate instrument, in turn. The linear-SEM covariance implication and running-time bounds remain open in OCS. [Search specification](papers/van-der-zander-textor-liskiewicz-2015-conditional-instruments.md#nearest-separators-and-ancestral-instrument) |
+| [σ-separation](../replay/fixtures/sigma-separation.json) | Check eleven Figure 2 queries on the cyclic graph and each of two acyclifications, plus the four-vertex collider regression. Each verdict names its graph and criterion, with `expected_separated: true` for separation. Lean proves correctness of the σ-open-walk search and [agreement with ordinary separation under acyclicity](papers/mooij-claassen-2020-cyclic-fci.md#the-acyclic-equality). General acyclification and FCI guarantees remain open in OCS. [Figure 2](papers/mooij-claassen-2020-cyclic-fci.md#figure-2) |
 
-Run these commands from the repository root after `lake build`. Each
-prints one JSON object.
+Use the checked-in JSON for the [CGA comparison](https://github.com/snu-causality-lab/cga/blob/main/docs/reference/GRAPH_OPERATIONS.md#compare-the-lean-graph-replays).
+To compare fresh exports, first run these commands from the OCS root after
+`lake build`. Then pass the output directory to the CGA comparison.
 
 ```sh
-lake env lean replay/NandyIndependenceMap.lean
-lake env lean replay/AncestralInstrument.lean
-lake env lean replay/SigmaSeparation.lean
+fixture_dir=$(mktemp -d)
+lake env lean replay/NandyIndependenceMap.lean > "$fixture_dir/nandy-independence-map.json"
+lake env lean replay/AncestralInstrument.lean > "$fixture_dir/ancestral-instrument.json"
+lake env lean replay/SigmaSeparation.lean > "$fixture_dir/sigma-separation.json"
 ```
 
 ## Compare LWF and AMP chain graphs
 
 [Chain-graph fixtures](../replay/fixtures/chain-graphs.json) use the same
-labelled graph for both interpretations. Each separation row records
-the Frydenberg moralization result and the result of checking simple
-trails with the corrected Levitz Table 2. The four separator rows
-compare the LWF boundary search on the fixed ancestral moral graph with
-exhaustive subset checks on the original graph. Compare the returned
-set with any member of `expected_minimal_separators`. In `lean_result`,
-`[]` is a successful empty separator and `null` indicates failure.
+labelled graph for LWF moral separation and AMP simple-trail checks under
+the corrected Levitz Table 2. Four separator rows compare the LWF boundary
+search on the fixed ancestral moral graph with exhaustive subsets in the
+original graph. Accept any member of `expected_minimal_separators`. In
+`lean_result`, `[]` is a valid empty separator and `null` means failure.
 
 Lean proves [LWF moral reachability](papers/frydenberg-1990-chain-graph-markov.md),
 [AMP interior activation](papers/levitz-et-al-2001-amp-p-separation.md),
 and [minimal boundary search on a fixed undirected graph](../OpenCausalScience/Graph/SeparatorBoundary.lean).
-The whole-trail AMP checker and the LWF reduction to the fixed graph
-are checked here on the fixtures. General correctness of these two
-steps remains open in OCS.
+The AMP whole-trail test and the LWF reduction to the fixed graph have
+fixture checks. Their general correctness remains open in OCS.
+
+To regenerate this fixture, write it to the same output directory.
 
 ```sh
-lake env lean replay/ChainGraphs.lean
+lake env lean replay/ChainGraphs.lean > "$fixture_dir/chain-graphs.json"
 ```
+
+Add `--chain-graphs` to the [CGA comparison](https://github.com/snu-causality-lab/cga/blob/main/docs/reference/GRAPH_OPERATIONS.md#compare-the-lean-graph-replays)
+to include this fixture.
 
 ## Compare dynamic policies and transport
 
