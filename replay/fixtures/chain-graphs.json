@@ -1,0 +1,251 @@
+{
+  "graphs": [
+    {
+      "directed": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "id": "flag",
+      "undirected": [
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "vertices": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "directed": [
+        [
+          "D",
+          "B"
+        ]
+      ],
+      "id": "line_parent",
+      "undirected": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "vertices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "directed": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "D",
+          "C"
+        ]
+      ],
+      "id": "component_collider",
+      "undirected": [
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "vertices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "directed": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "E",
+          "D"
+        ]
+      ],
+      "id": "branched_chain",
+      "undirected": [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "E"
+        ]
+      ],
+      "vertices": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    }
+  ],
+  "separation_queries": [
+    {
+      "conditioned": [],
+      "expected_amp_separated": true,
+      "expected_lwf_separated": false,
+      "graph": "flag",
+      "left": "A",
+      "right": "C"
+    },
+    {
+      "conditioned": [
+        "B"
+      ],
+      "expected_amp_separated": false,
+      "expected_lwf_separated": true,
+      "graph": "flag",
+      "left": "A",
+      "right": "C"
+    },
+    {
+      "conditioned": [
+        "B"
+      ],
+      "expected_amp_separated": false,
+      "expected_lwf_separated": true,
+      "graph": "line_parent",
+      "left": "A",
+      "right": "C"
+    },
+    {
+      "conditioned": [
+        "B",
+        "D"
+      ],
+      "expected_amp_separated": true,
+      "expected_lwf_separated": true,
+      "graph": "line_parent",
+      "left": "A",
+      "right": "C"
+    },
+    {
+      "conditioned": [],
+      "expected_amp_separated": true,
+      "expected_lwf_separated": true,
+      "graph": "component_collider",
+      "left": "A",
+      "right": "D"
+    },
+    {
+      "conditioned": [
+        "B"
+      ],
+      "expected_amp_separated": true,
+      "expected_lwf_separated": false,
+      "graph": "component_collider",
+      "left": "A",
+      "right": "D"
+    },
+    {
+      "conditioned": [
+        "B",
+        "C"
+      ],
+      "expected_amp_separated": false,
+      "expected_lwf_separated": false,
+      "graph": "component_collider",
+      "left": "A",
+      "right": "D"
+    },
+    {
+      "conditioned": [],
+      "expected_amp_separated": true,
+      "expected_lwf_separated": false,
+      "graph": "branched_chain",
+      "left": "A",
+      "right": "D"
+    }
+  ],
+  "separator_queries": [
+    {
+      "allowed": [
+        "B"
+      ],
+      "expected_minimal_separators": [
+        []
+      ],
+      "graph": "component_collider",
+      "lean_result": [],
+      "left": "A",
+      "right": "D"
+    },
+    {
+      "allowed": [
+        "B",
+        "C",
+        "E"
+      ],
+      "expected_minimal_separators": [
+        [
+          "B"
+        ],
+        [
+          "C",
+          "E"
+        ]
+      ],
+      "graph": "branched_chain",
+      "lean_result": [
+        "B"
+      ],
+      "left": "A",
+      "right": "D"
+    },
+    {
+      "allowed": [
+        "C",
+        "E"
+      ],
+      "expected_minimal_separators": [
+        [
+          "C",
+          "E"
+        ]
+      ],
+      "graph": "branched_chain",
+      "lean_result": [
+        "C",
+        "E"
+      ],
+      "left": "A",
+      "right": "D"
+    },
+    {
+      "allowed": [
+        "C"
+      ],
+      "expected_minimal_separators": [],
+      "graph": "branched_chain",
+      "lean_result": null,
+      "left": "A",
+      "right": "D"
+    }
+  ]
+}

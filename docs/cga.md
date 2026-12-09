@@ -104,6 +104,28 @@ lake env lean replay/AncestralInstrument.lean
 lake env lean replay/SigmaSeparation.lean
 ```
 
+## Compare LWF and AMP chain graphs
+
+[Chain-graph fixtures](../replay/fixtures/chain-graphs.json) use the same
+labelled graph for both interpretations. Each separation row records
+the Frydenberg moralization result and the result of checking simple
+trails with the corrected Levitz Table 2. The four separator rows
+compare the LWF boundary search on the fixed ancestral moral graph with
+exhaustive subset checks on the original graph. Compare the returned
+set with any member of `expected_minimal_separators`. In `lean_result`,
+`[]` is a successful empty separator and `null` indicates failure.
+
+Lean proves [LWF moral reachability](papers/frydenberg-1990-chain-graph-markov.md),
+[AMP interior activation](papers/levitz-et-al-2001-amp-p-separation.md),
+and [minimal boundary search on a fixed undirected graph](../OpenCausalScience/Graph/SeparatorBoundary.lean).
+The whole-trail AMP checker and the LWF reduction to the fixed graph
+are checked here on the fixtures. General correctness of these two
+steps remains open in OCS.
+
+```sh
+lake env lean replay/ChainGraphs.lean
+```
+
 ## Compare the mixed-graph arrival search
 
 The exporter enumerates the 64 three-vertex ADMGs in one fixed topological
