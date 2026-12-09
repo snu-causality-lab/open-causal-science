@@ -43,6 +43,23 @@ theorem sum_append (first second : List A) (term : A → Rat) :
     simp only [List.cons_append, sumOver, List.map_cons, List.sum_cons] at ih ⊢
     rw [ih, Rat.add_assoc]
 
+theorem sum_point [DecidableEq A] (values : List A) (picked : A) (mass : Rat)
+    (unique : values.Nodup) :
+    sumOver values (fun a => if a = picked then mass else 0) =
+      if picked ∈ values then mass else 0 := by
+  induction values with
+  | nil => rfl
+  | cons a rest ih =>
+    obtain ⟨absent, distinct⟩ := List.nodup_cons.mp unique
+    change (if a = picked then mass else 0) +
+      sumOver rest (fun b => if b = picked then mass else 0) =
+        if picked ∈ a :: rest then mass else 0
+    rw [ih distinct]
+    by_cases same : a = picked
+    · subst a
+      simp [absent, Rat.add_zero]
+    · simp [same, Ne.symm same, Rat.zero_add]
+
 theorem sum_flatMap (values : List A) (choices : A → List B) (term : B → Rat) :
     sumOver (values.flatMap choices) term =
       sumOver values (fun value => sumOver (choices value) term) := by

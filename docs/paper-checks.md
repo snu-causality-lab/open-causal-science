@@ -173,7 +173,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 
 ## Identification
 
-- [Pearl (1995), action and observation exchange](papers/pearl-1995-do-calculus.md)
+- [Pearl (1995), observation deletion and action–observation exchange](papers/pearl-1995-do-calculus.md)
 - [Tian and Pearl (2003), generalized Q-decomposition](papers/tian-pearl-2003-q-decomposition.md)
 - [Tian (2004), identification of conditional causal effects](papers/tian-2004-conditional-effects.md)
 - [Shpitser and Pearl (2006), conditional interventional identification](papers/shpitser-pearl-2006-conditional-idc.md)

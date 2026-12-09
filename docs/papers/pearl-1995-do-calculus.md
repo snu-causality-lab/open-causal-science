@@ -1,13 +1,34 @@
-# Pearl (1995), action and observation exchange
+# Pearl (1995), observation deletion and action–observation exchange
 
 <!-- topic: Identification -->
 
 [Paper index](../paper-checks.md)
 
-Theorem 4.1, Rule 2, Equation (11) equates the action and observation
-conditionals under a separation condition in the graph with incoming
-arrows into the fixed variables and outgoing arrows from the exchanged
-variables removed. [AISTATS pre-proceedings](https://proceedings.mlr.press/r0/pearl95a.html)
+## Rule 1 in finite DAGs
+
+Theorem 4.1, Rule 1, Equation (10) removes $Z$ from the observations in
+$P(y\mid do(x),z,w)$ when $(Y\perp Z\mid X,W)_{G_{\bar X}}$.
+$G_{\bar X}$ removes incoming arrows at the action variables. Latent
+variables can be represented as vertices of the full DAG.
+[AISTATS pre-proceedings](https://proceedings.mlr.press/r0/pearl95a.html)
+
+[RuleOneKernels.lean](../../OpenCausalScience/Papers/Pearl1995/RuleOneKernels.lean)
+constructs the relevant ancestral margin from normalized finite node
+kernels. Moral separation splits the evidence slice into two coordinate
+sums. `kernelCrossProduct` proves the cellwise independence identity
+and `supported_observation_deletion_for_kernels` divides on supported
+evidence. [InterventionKernels.lean](../../OpenCausalScience/Papers/Pearl1995/InterventionKernels.lean)
+constructs the mutilated DAG's local kernels for fixed action values,
+with point masses at the action vertices. It proves that event masses
+on an untouched ancestral set agree across observational and action
+regimes.
+
+## Rule 2 and action–observation exchange
+
+Theorem 4.1, Rule 2, Equation (11) equates $P(y\mid do(x),do(z),w)$ and
+$P(y\mid do(x),z,w)$ when $(Y\perp Z\mid X,W)_{G_{\bar X,\underline Z}}$.
+This graph removes incoming arrows at $X$ and outgoing arrows at $Z$.
+[AISTATS pre-proceedings](https://proceedings.mlr.press/r0/pearl95a.html)
 
 [RuleTwo.lean](../../OpenCausalScience/Papers/Pearl1995/RuleTwo.lean)
 proves the probability step for a finite response model with a common
@@ -54,6 +75,8 @@ conditioning on nonroots.
 
 ## Arbitrary d-separation in a factorized finite cut regime
 
+This proof of Rule 2 starts from an exact factorization of the joint
+response table on the cut graph.
 [RuleTwoMoralization.lean](../../OpenCausalScience/Papers/Pearl1995/RuleTwoMoralization.lean)
 uses all ancestors of the natural exchange responses, set outcomes, and
 set covariates. A coordinate belongs to a factor if it is the factor's

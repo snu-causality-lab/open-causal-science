@@ -145,8 +145,8 @@ fixture checks S-admissibility with and without adjustment for Z. The
 source trial tables have rows Z and columns Y, each in order [0, 1].
 Both examples use the same target covariate weights. A null
 transported risk marks positive target mass with missing source support.
-The finite proofs specialize the probability calculations to the two
-published graph structures.
+The two paper companions also give the finite general results behind the
+policy reduction and transport.
 
 Run this from the repository root after `lake build`. It checks the
 Lean results and prints one JSON object to compare with the saved fixture.

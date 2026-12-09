@@ -5,14 +5,42 @@
 [Paper index](../paper-checks.md)
 
 Theorem 1 in §4 gives a sufficient condition for identifying a plan's
-effect in a discrete modular causal Bayesian network. The treatment kernels are replaced
-by specified kernels of observed pre-action variables. In the graph
+effect in a discrete modular causal Bayesian network. The treatment
+kernels are replaced by specified kernels of observed pre-action
+variables. In the graph
 $G_\sigma$ of the replacement, let $Z_D$ be the covariate ancestors of $Y$.
 Identification of $Q[Y\cup Z_D]=P_{x,z\setminus z_D}(y,z_D)$ suffices. This
 is the kernel for intervening on all observed vertices outside
 $Y\cup Z_D$. Eqs. (15)–(16) combine it with the policy kernels for the
 retained treatments. [UAI proceedings](https://proceedings.mlr.press/r6/tian08a.html) ·
 [Theorem 1](https://raw.githubusercontent.com/mlresearch/r6/main/assets/tian08a/tian08a.pdf#page=5)
+
+## Theorem 1 for finite kernels
+
+[PolicyReduction.lean](../../OpenCausalScience/Papers/Tian2008/PolicyReduction.lean)
+represents the original DAG with explicit latent vertices. A specified
+plan replaces the action kernels and their incoming arrows. Its
+replacement graph is acyclic, and the policy parents are observed
+pre-action variables in $X\cup Z$ as in Assumption 1. The model uses
+normalized rational kernels on a common finite alphabet and allows
+zero-probability cells.
+
+`Plan.policy_mass_eq_reducedQ` derives Eqs. (15)–(16).
+`Plan.retained_parent` establishes closure under parents in the policy
+graph. The proof then removes the nonancestors by summing each normalized
+sink factor. It factors out the remaining policy product, which reads
+only observed coordinates. `Plan.reducedObserved_iff` names the random
+coordinates of the resulting atomic kernel as $Y\cup Z_D$, and
+`Plan.mem_retainedObservedNonOutcomes` names the outer summation
+coordinates as $X_D\cup Z_D$.
+[Assumption 1 and Eq. (13)](https://raw.githubusercontent.com/mlresearch/r6/main/assets/tian08a/tian08a.pdf#page=4) ·
+[Theorem 1 and Eqs. (15)–(16)](https://raw.githubusercontent.com/mlresearch/r6/main/assets/tian08a/tian08a.pdf#page=5)
+
+`Plan.identified_policy_of_identified_reducedQ` proves sufficiency.
+If two models with the same observed law also have the same reduced
+atomic kernel, the fixed policy induces the same outcome law in both.
+An identification procedure for the reduced atomic kernel supplies
+the premise.
 
 ## Figure 3 and the finite policy formula
 
@@ -37,9 +65,7 @@ probability at each pair in the sum. It represents the observed joint cell
 $P(y,x_1,x_3,z_3)$ as the product of the outcome mechanism and a context
 factor independent of the outcome value. Normalization recovers the
 mechanism as the observed conditional. This proof uses the explicit
-Figure 3 factorization. General policy-graph
-ancestor pruning and identification of the reduced atomic kernel on
-other graphs remain open here. [UAI 2008, Eqs. (37)–(41)](https://raw.githubusercontent.com/mlresearch/r6/main/assets/tian08a/tian08a.pdf#page=7)
+Figure 3 factorization. [UAI 2008, Eqs. (37)–(41)](https://raw.githubusercontent.com/mlresearch/r6/main/assets/tian08a/tian08a.pdf#page=7)
 
 ## Binary model pair
 

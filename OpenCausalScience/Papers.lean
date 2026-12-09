@@ -99,6 +99,8 @@ public import OpenCausalScience.Papers.Meek1995.JoinTreeOrientation
 public import OpenCausalScience.Papers.Meek1995.ChainComponents
 public import OpenCausalScience.Papers.Pearl1995.RuleTwoMoralization
 public import OpenCausalScience.Papers.Pearl1995.AncestralFactorization
+public import OpenCausalScience.Papers.Pearl1995.InterventionKernels
+public import OpenCausalScience.Papers.Pearl1995.RuleOneKernels
 public import OpenCausalScience.Papers.PerkovicEtAl2018.PAGNoncausality
 public import OpenCausalScience.Papers.TianPearl2003.IdentifyFixing
 public import OpenCausalScience.Papers.WangQinZhou2023.CircleChordality
@@ -126,7 +128,9 @@ public import OpenCausalScience.Papers.ZhangSpirtes2005.ReversalCriterion
 public import OpenCausalScience.Papers.ShpitserPearl2006Conditional.Figure1C
 public import OpenCausalScience.Papers.Tian2004.ExactConditionalDecision
 public import OpenCausalScience.Papers.Tian2008.Figure3
+public import OpenCausalScience.Papers.Tian2008.PolicyReduction
 public import OpenCausalScience.Papers.PearlBareinboim2014.Figure4A
+public import OpenCausalScience.Papers.PearlBareinboim2014.Transport
 public import OpenCausalScience.Papers.AvinEtAl2005.Kite
 public import OpenCausalScience.Papers.CorreaLeeBareinboim2021.Figure5
 public import OpenCausalScience.Papers.CorreaLeeBareinboim2021.Figure6
