@@ -36,7 +36,7 @@ The [notation guides](notation/README.md) explain how paper symbols map to CGA k
 
 The [Kivva et al. Example 2 check](papers/kivva-et-al-2022-general-identifiability.md) gives a reference for a generalized-identification regression. Its two models have structural zeros, which distinguishes their comparison from the strict-positive g-identification domain.
 
-The [CGA repository](https://github.com/snu-causality-lab/cga) provides the Python and C implementations. The [v0.2.0a1 tag](https://github.com/snu-causality-lab/cga/tree/v0.2.0a1/tests) includes the singleton m-separation and d-separation replay scripts. The mixed-graph replay below uses the later public source. The two projects build independently.
+The [CGA repository](https://github.com/snu-causality-lab/cga) provides the Python and C implementations. Use the CGA checkout and installation specified for each replay below.
 
 ## Reference results for published algorithms
 
@@ -58,6 +58,8 @@ availability, input restrictions, and release coverage.
 
 ## Compare the m-separation examples
 
+To reproduce the m-separation and DAG comparisons, use [OCS revision `fb922937`](https://github.com/snu-causality-lab/open-causal-science/tree/fb92293741a2aac754c07193eb369d995d28745b) and its pinned Lean toolchain.
+
 After `lake build`, run the exporter to obtain Lean's verdicts for every legal ordered singleton query on the nine four-vertex graphs in Richardson–Spirtes Figure 9 and Ali–Richardson–Spirtes Figures 4 and 6.
 
 ```sh
@@ -74,11 +76,13 @@ python tests/compare_lean_mseparation.py /path/to/m-separation.json
 
 The [Boolean implementation](../OpenCausalScience/Graph/MoralizationExecutable.lean) computes the reflexive ancestral set, follows skeleton and co-parent edges, and blocks the conditioned vertices. `Query.dagMoralSeparated_eq_true_iff` proves that its result agrees with the active-path definition. The executable replay enumerates the 64 DAGs on four vertices in one fixed topological order and all pairwise disjoint queries with nonempty endpoint sets.
 
+Use the same OCS checkout and `lake build` as in the preceding example.
+
 ```sh
 lake env lean replay/DSeparation.lean > d-separation.json
 ```
 
-The [CGA comparison](https://github.com/snu-causality-lab/cga/blob/v0.2.0a1/tests/compare_lean_dseparation.py) calls `d_separated_sets` through the installed Python package. All 7,040 queries agreed. The theorem covers arbitrary finite DAGs in Lean. The replay compares the Python implementation on the four-vertex domain.
+From the CGA v0.2.0a1 checkout with CGA installed, run the [comparison](https://github.com/snu-causality-lab/cga/blob/v0.2.0a1/tests/compare_lean_dseparation.py), which calls `d_separated_sets` through the installed package. All 7,040 queries agreed. The theorem covers arbitrary finite DAGs in Lean. The replay compares the Python implementation on the four-vertex domain.
 
 ```sh
 python tests/compare_lean_dseparation.py /path/to/d-separation.json
@@ -93,7 +97,7 @@ explicit expectations before printing the JSON fixtures below.
 | --- | --- |
 | [DAG independence maps](../replay/fixtures/nandy-independence-map.json) | [Nandy et al., Theorem 4.1](papers/nandy-hauser-maathuis-2018-arges.md#theorem-41) characterizes failures of `CI(H) ⊆ CI(G)`. Check the Boolean verdict for the supplied `g,h`. A witness must be separated in `h` and connected in `g`. Compare its endpoints up to exchange and its conditioning set by membership. The finite scan checks both chain/collider directions and the descendant-endpoint self-comparison. |
 | [Ancestral instruments](../replay/fixtures/ancestral-instrument.json) | The [van der Zander et al. search specification](papers/van-der-zander-textor-liskiewicz-2015-conditional-instruments.md#nearest-separators-and-ancestral-instrument) uses the 2020 reachability search from the outcome side. Figure 1(B) checks relevance and separation after deleting `X → Y`. Figure 2 compares nearest separators starting from the two endpoints. Compare the returned vertex sets by membership. The linear-SEM covariance implication and running-time bounds remain open. |
-| [σ-separation](../replay/fixtures/sigma-separation.json) | The eleven [Mooij–Claassen Figure 2 queries](papers/mooij-claassen-2020-cyclic-fci.md#figure-2) compare the cyclic graph to two acyclifications. For each verdict, choose the named graph and criterion. `expected_separated: true` means separated. The proof covers the finite σ-open-walk test and equality to ordinary separation when directed SCCs are singletons and the query sets are disjoint from one another. General acyclification and FCI guarantees remain open. |
+| [σ-separation](../replay/fixtures/sigma-separation.json) | The eleven [Mooij–Claassen Figure 2 queries](papers/mooij-claassen-2020-cyclic-fci.md#figure-2) compare the cyclic graph to two acyclifications. For each verdict, choose the named graph and criterion. `expected_separated: true` means separated. Lean proves the finite σ-open-walk test and the [acyclic equality with ordinary separation](papers/mooij-claassen-2020-cyclic-fci.md#the-acyclic-equality). General acyclification and FCI guarantees remain open. |
 
 Run these commands from the repository root after `lake build`. Each
 prints one JSON object.
@@ -138,9 +142,9 @@ pairwise disjoint set query with nonempty endpoints on each graph.
 lake env lean replay/MixedSeparation.lean > mixed-separation.json
 ```
 
-From the CGA checkout with the [v0.2.0a1 wheel](https://github.com/snu-causality-lab/cga/releases/tag/v0.2.0a1)
-installed, run the [mixed-graph comparison script](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/tests/compare_lean_mixed_separation.py).
-It compares the Lean output with the public `m_separated_sets` API and with
+Run the [mixed-graph comparison script from CGA source revision `61cc073`](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/tests/compare_lean_mixed_separation.py)
+in a Python environment with the [v0.2.0a1 wheel](https://github.com/snu-causality-lab/cga/releases/tag/v0.2.0a1) installed.
+It compares the Lean output with the wheel's public `m_separated_sets` API and
 an independent oracle that enumerates simple edge-marked paths.
 
 ```sh

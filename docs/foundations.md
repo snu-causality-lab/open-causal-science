@@ -77,9 +77,10 @@ combines pattern-specific identification formulas using their population weights
 ### Feedback and contexts
 
 The [cyclic FCI companion](papers/mooij-claassen-2020-cyclic-fci.md)
-checks the σ-separation walk search, proves agreement with d-separation
-on acyclic directed mixed graphs, and checks the published acyclification
-example. The [Joint Causal Inference companion](papers/mooij-magliacane-claassen-2020-joint-causal-inference.md)
+checks the σ-separation walk search and the published acyclification example.
+Its [acyclic equality theorem](papers/mooij-claassen-2020-cyclic-fci.md#the-acyclic-equality)
+gives the conditions for agreement with ordinary separation.
+The [Joint Causal Inference companion](papers/mooij-magliacane-claassen-2020-joint-causal-inference.md)
 uses that walk criterion for the three-variable LCD graph classification
 and proves the corresponding intervention formula under a finite
 factorization premise. The [domain-pivot companion](papers/boeken-et-al-2024-domain-pivot.md)
