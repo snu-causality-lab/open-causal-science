@@ -4,8 +4,7 @@ public import OpenCausalScience.Papers.LauritzenEtAl1990.CoordinateSummation
 /-! # Eliminating the complement of an ancestral set
 
 Removing omitted vertices in decreasing rank produces a sink order.
-Commutativity of the coordinate sums allows any order with the same
-vertices. This is the marginalization of a normalized recursive product.
+Commutativity gives the same marginal in any order.
 -/
 
 namespace OpenCausalScience.Papers.LauritzenEtAl1990.AncestralElimination
@@ -72,9 +71,8 @@ theorem exists_sinkOrder (G : DAG n) (vertices : List (Fin n))
     intro edge
     simp [closed u v edge (List.mem_filter.mp kept).2] at discarded
 
-/-- Summing the original joint over the omitted vertices leaves the
-product on the ancestral set. The original list can be a sublist of
-vertices and the sum can use any order with the given membership. -/
+/-- Sum out the omitted coordinates of a partial kernel product in any
+order. The retained coordinates must be parent-closed in the DAG. -/
 theorem marginalize_omitted {G : DAG n} {states : List A} (K : Kernels G states)
     (vertices : List (Fin n)) (keep : Fin n → Bool) (unique : vertices.Nodup)
     (closed : ∀ u v, G.edge u v = true → keep v = true → keep u = true)
@@ -88,10 +86,8 @@ theorem marginalize_omitted {G : DAG n} {states : List A} (K : Kernels G states)
   have densities : density K vertices = density K (removed ++ vertices.filter keep) := by
     funext x
     exact productOver_perm _ partition.symm
-  calc
-    _ = marginalize states (density K vertices) removed :=
-      marginalize_perm states _ (omitted.trans perm.symm)
-    _ = _ := by rw [densities, marginalize_sinks K _ _ valid]
+  rw [marginalize_perm states _ (omitted.trans perm.symm), densities,
+    marginalize_sinks K _ _ valid]
 
 end
 end OpenCausalScience.Papers.LauritzenEtAl1990.AncestralElimination

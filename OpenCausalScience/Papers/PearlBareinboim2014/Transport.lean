@@ -26,9 +26,8 @@ variable {Ω S Z Y : Type} [DecidableEq S] [DecidableEq Z] [DecidableEq Y]
 
 local infixr:60 " ∩ₑ " => andEvent
 
-/-- A common finite law in a fixed intervention arm, with readouts for
-the domain, observed stratum, and outcome. Conditioning on the domain
-selects the source or target interventional law. -/
+/-- Conditioning a fixed-arm law on its domain selects the source or
+target interventional law. -/
 structure Arm (Ω S Z Y : Type) where
   law : FiniteLaw Ω
   domain : Ω → S
@@ -47,7 +46,6 @@ def stratumResponse (s : S) (z : Z) (y : Y) : Rat :=
     arm.law.mass (arm.stratum s z)
 
 omit [DecidableEq Z] in
-/-- The target interventional outcome in the fixed arm, averaged over strata. -/
 def response (s : S) (y : Y) : Rat :=
   arm.law.mass (valueEvent arm.domain s ∩ₑ valueEvent arm.outcome y) /
     arm.law.mass (valueEvent arm.domain s)
@@ -99,15 +97,9 @@ theorem sum_stratum_mass (strata : List Z) (unique : strata.Nodup)
     (exhaustive : ∀ a ∈ arm.law.atoms, arm.covariate a ∈ strata) (s : S) :
     sumOver strata (fun z => arm.law.mass (arm.stratum s z)) =
       arm.law.mass (valueEvent arm.domain s) := by
-  have partition := arm.law.mass_sum_value arm.covariate strata unique exhaustive
-    (valueEvent arm.domain s)
-  rw [← partition]
-  apply sum_congr
-  intro z _
-  unfold Arm.stratum
-  rw [and_event_comm]
+  simpa only [stratum, sumOver, and_event_comm (valueEvent arm.domain s)] using
+    arm.law.mass_sum_value arm.covariate strata unique exhaustive (valueEvent arm.domain s)
 
-/-- The distribution of the covariate within a domain in this law. -/
 def covariateWeight (s : S) (z : Z) : Rat :=
   arm.law.mass (arm.stratum s z) / arm.law.mass (valueEvent arm.domain s)
 
@@ -123,9 +115,8 @@ theorem pivot_mean_joint (outcomes : List Y) (unique : outcomes.Nodup)
   unfold joint stratumResponse
   rw [Rat.div_def, Rat.mul_assoc, Rat.mul_assoc, Rat.mul_comm (payoff y)]
 
-/-- The finite weighting step in Corollary 1. The graph supplies stratum
-invariance via Rule 1. The equality below keeps source overlap explicit
-and allows arbitrary payoff functions, including a point indicator. -/
+/-- Corollary 1's weighting step for arbitrary payoffs, with explicit source
+overlap. Rule 1 supplies stratum invariance. -/
 theorem weighted_transport_of_stratum_invariance
     (strata : List Z) (outcomes : List Y)
     (strataUnique : strata.Nodup) (outcomesUnique : outcomes.Nodup)
@@ -163,8 +154,7 @@ theorem weighted_transport_of_stratum_invariance
           pivotMean outcomes payoff (arm.joint target) () z := by
     intro z present src tgt
     rw [pivot] at src tgt
-    rw [arm.pivot_mean_joint outcomes outcomesUnique outcomesComplete,
-      arm.pivot_mean_joint outcomes outcomesUnique outcomesComplete]
+    simp only [arm.pivot_mean_joint outcomes outcomesUnique outcomesComplete]
     apply sum_congr
     intro y _
     rw [invariant z present src tgt y]
@@ -182,17 +172,10 @@ private theorem sum_point_indicator (outcomes : List Y) (unique : outcomes.Nodup
     (mass : Y → Rat) (y : Y) :
     sumOver outcomes (fun value => mass value * pointIndicator y value) =
       if y ∈ outcomes then mass y else 0 := by
-  induction outcomes with
-  | nil => rfl
-  | cons value rest ih =>
-    obtain ⟨absent, restUnique⟩ := List.nodup_cons.mp unique
-    by_cases equal : value = y
-    · subst value
-      simp [sumOver, pointIndicator, absent] at ih ⊢
-      rw [ih restUnique, Rat.add_zero]
-    · have reverse : y ≠ value := Ne.symm equal
-      simp [sumOver, pointIndicator, equal, reverse, Rat.zero_add] at ih ⊢
-      exact ih restUnique
+  rw [← sum_point outcomes y (mass y) unique]
+  apply sum_congr
+  intro value _
+  by_cases equal : value = y <;> simp [pointIndicator, equal, Rat.mul_one, Rat.mul_zero]
 
 theorem point_pivot_mean (outcomes : List Y) (unique : outcomes.Nodup)
     (exhaustive : ∀ a ∈ arm.law.atoms, arm.outcome a ∈ outcomes)
@@ -321,8 +304,7 @@ theorem independent_given (unique : states.Nodup)
     query.outcome query.domain query.outcomeReads query.domainReads
     query.outcomeOutside query.domainOutside separated p q
 
-/-- Supported direct transport in a finite normalized recursive model of
-the explicit latent DAG. Separation implies the stratum equality. -/
+/-- Supported direct transport in the DAG with latent vertices. -/
 theorem stratum_transport (unique : states.Nodup)
     (representation : query.RepresentsEvidence K fixed nonnegative)
     (separated : ¬ Q.DConnection)
@@ -389,9 +371,8 @@ def interventionalArm : Arm (State n A) S Z Y :=
     (intervention_nonnegative K action setting unique validAction nonnegative)
 
 omit [DecidableEq Y] in
-/-- The joint covariate-domain mass and the domain mass are both
-unchanged by the action on a disjoint ancestral set. Their ratio
-is therefore the observational target covariate weight. -/
+/-- On an untouched ancestral set, the joint covariate-domain mass and
+the domain mass agree across regimes. The same holds for their ratio. -/
 theorem atomic_observed_weight_eq
     (keep : Fin n → Bool)
     (ancestral : ∀ u v, G.edge u v = true → keep v = true → keep u = true)
@@ -414,9 +395,8 @@ theorem atomic_observed_weight_eq
   simp only [Arm.covariateWeight, Arm.stratum, interventionalArm, observationalArm, arm]
   rw [joint, domain]
 
-/-- Equation (3.1) with source interventional responses and target
-observational weights, directly from the original normalized kernels
-and their atomic intervention on a selection diagram. -/
+/-- Equation (3.1) combines source interventional responses with target
+observational weights. -/
 theorem atomic_transport_outcome
     (representation : query.RepresentsEvidence
       (interventionKernels K action setting unique validAction) fixed
@@ -443,9 +423,7 @@ theorem atomic_transport_outcome
       arm.response target y := by
   let doK := interventionKernels K action setting unique validAction
   let doNonnegative := intervention_nonnegative K action setting unique validAction nonnegative
-  change (sumOver strata fun z => (query.arm doK fixed doNonnegative).stratumResponse source z y *
-        (query.observationalArm K fixed nonnegative).covariateWeight target z) =
-      (query.arm doK fixed doNonnegative).response target y
+  dsimp only [interventionalArm]
   rw [← query.transport_outcome doK fixed doNonnegative unique representation separated
     strata outcomes strataUnique outcomesUnique strataComplete outcomesComplete
     source target y member targetDomainSupport coverage]

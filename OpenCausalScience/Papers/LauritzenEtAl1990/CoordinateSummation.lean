@@ -1,9 +1,8 @@
 module
 public import OpenCausalScience.Papers.LauritzenEtAl1990.KernelElimination
 
-/-! Finite coordinate reindexing for an ancestral marginal. Sums can be
-reordered and split across the two sides of a conditioned moral graph.
--/
+/-! Coordinate sums can be reordered and split across the two sides of a
+conditioned moral graph. -/
 
 namespace OpenCausalScience.Papers.LauritzenEtAl1990.CoordinateSummation
 
@@ -103,9 +102,9 @@ theorem sumCoordinates_congr (states : List A) (vertices : List (Fin n))
     intro a rest
     apply agree a
     intro w absent
-    have ne : w ≠ v := fun equal => absent (List.mem_cons.mpr (Or.inl equal))
-    have notRest : w ∉ vs := fun mem => absent (List.mem_cons_of_mem _ mem)
-    simpa only [assign, ite_eq_right ne] using rest w notRest
+    obtain ⟨different, notRest⟩ : w ≠ v ∧ w ∉ vs := by
+      simpa only [List.mem_cons, not_or] using absent
+    simpa only [assign, ite_eq_right different] using rest w notRest
 
 theorem sumCoordinates_append (states : List A) (ls rs : List (Fin n))
     (fixed : State n A) (f : State n A → Rat) :
@@ -135,15 +134,6 @@ private theorem assign_splice_left (side : Fin n → Bool) (l r : State n A)
     simp [assign, splice, onSide]
   · simp [assign, splice, same]
 
-private theorem assign_splice_right (side : Fin n → Bool) (l r : State n A)
-    (v : Fin n) (a : A) (onSide : side v = false) :
-    assign (splice side l r) v a = splice side l (assign r v a) := by
-  funext u
-  by_cases same : u = v
-  · subst u
-    simp [assign, splice, onSide]
-  · simp [assign, splice, same]
-
 private theorem sumCoordinates_splice_left (states : List A) (ls : List (Fin n))
     (l r : State n A) (f : State n A → Rat) (side : Fin n → Bool)
     (inLeft : ∀ v ∈ ls, side v = true) :
@@ -157,20 +147,6 @@ private theorem sumCoordinates_splice_left (states : List A) (ls : List (Fin n))
     intro a _
     rw [assign_splice_left side l r v a (inLeft v List.mem_cons_self)]
     exact ih _ (fun w mem => inLeft w (List.mem_cons_of_mem _ mem))
-
-private theorem sumCoordinates_splice_right (states : List A) (rs : List (Fin n))
-    (l r : State n A) (f : State n A → Rat) (side : Fin n → Bool)
-    (inRight : ∀ v ∈ rs, side v = false) :
-    sumCoordinates states rs (splice side l r) f =
-      sumCoordinates states rs r (fun b => f (splice side l b)) := by
-  induction rs generalizing r with
-  | nil => rfl
-  | cons v vs ih =>
-    simp only [sumCoordinates]
-    apply sum_congr
-    intro b _
-    rw [assign_splice_right side l r v b (inRight v List.mem_cons_self)]
-    exact ih _ (fun w mem => inRight w (List.mem_cons_of_mem _ mem))
 
 /-- Split a slice into independent coordinate enumerations on disjoint
 sides. Both enumerations use the same fixed values outside their side. -/
@@ -191,7 +167,12 @@ theorem sumCoordinates_split (states : List A) (ls rs : List (Fin n))
     _ = _ := by
       congr 1
       funext a
-      exact sumCoordinates_splice_right states rs a fixed f side inRight
+      have flip (l r : State n A) : splice (fun v => !side v) l r = splice side r l := by
+        funext v
+        cases h : side v <;> simp [splice, h]
+      simpa only [flip] using
+        sumCoordinates_splice_left states rs fixed a f (fun v => !side v)
+          (fun v mem => Bool.not_eq_true' _ ▸ inRight v mem)
 
 theorem marginalize_mul_fixed (states : List A) (f g : State n A → Rat)
     (vertices : List (Fin n))

@@ -8,20 +8,20 @@
 
 Theorem 4.1, Rule 1, Equation (10) removes $Z$ from the observations in
 $P(y\mid do(x),z,w)$ when $(Y\perp Z\mid X,W)_{G_{\bar X}}$.
-$G_{\bar X}$ removes incoming arrows at the action variables. Latent
-variables can be represented as vertices of the full DAG.
+$G_{\bar X}$ removes incoming arrows at the action vertices. The finite
+DAG can include latent vertices.
 [AISTATS pre-proceedings](https://proceedings.mlr.press/r0/pearl95a.html)
 
 [RuleOneKernels.lean](../../OpenCausalScience/Papers/Pearl1995/RuleOneKernels.lean)
-constructs the relevant ancestral margin from normalized finite node
-kernels. Moral separation splits the evidence slice into two coordinate
-sums. `kernelCrossProduct` proves the cellwise independence identity
-and `supported_observation_deletion_for_kernels` divides on supported
-evidence. [InterventionKernels.lean](../../OpenCausalScience/Papers/Pearl1995/InterventionKernels.lean)
-constructs the mutilated DAG's local kernels for fixed action values,
-with point masses at the action vertices. It proves that event masses
-on an untouched ancestral set agree across observational and action
-regimes.
+derives the ancestral margin from normalized rational node kernels on
+a common finite alphabet. Moral separation splits the conditioned mass
+into two sums. `kernelCrossProduct`
+proves the independence identity and
+`supported_observation_deletion_for_kernels` divides on supported cells.
+
+[InterventionKernels.lean](../../OpenCausalScience/Papers/Pearl1995/InterventionKernels.lean)
+inserts point masses at the action vertices and proves that masses of
+events on an untouched ancestral set agree before and after intervention.
 
 ## Rule 2 and action–observation exchange
 
@@ -75,11 +75,10 @@ conditioning on nonroots.
 
 ## Arbitrary d-separation in a factorized finite cut regime
 
-This proof of Rule 2 starts from an exact factorization of the joint
-response table on the cut graph.
 [RuleTwoMoralization.lean](../../OpenCausalScience/Papers/Pearl1995/RuleTwoMoralization.lean)
-uses all ancestors of the natural exchange responses, set outcomes, and
-set covariates. A coordinate belongs to a factor if it is the factor's
+starts from an exact factorization of the joint response table on the
+cut graph. It uses all ancestors of the natural exchange responses, set
+outcomes, and set covariates. A coordinate belongs to a factor if it is the factor's
 vertex or a parent of that vertex. The unconditioned coordinates of a
 factor form a clique in the ancestral moral graph. Lean places each such
 factor on one side of the separation and splits the conditional mass

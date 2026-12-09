@@ -5,11 +5,9 @@ public import OpenCausalScience.Papers.LauritzenEtAl1990.AncestralElimination
 /-! # Ancestor reduction for dynamic sequential plans
 
 Tian, UAI 2008, §4, Assumption 1, Theorem 1 and Equations (13)–(16).
-The latent vertices remain explicit in the DAG. Policy kernels read only
-the action's value and its observed pre-action inputs. The proof derives
-the ancestral marginal in the manipulated DAG and removes the policy
-product from the sum over latent coordinates. The conditional claim on
-identification compares models with the same observed joint law.
+In the latent-expanded DAG, policy factors use only observed coordinates.
+They factor out of the latent sum after ancestor reduction in the policy
+graph.
 Source: https://proceedings.mlr.press/r6/tian08a.html
 -/
 
@@ -118,23 +116,13 @@ def retainedObservedNonOutcomes : List (Fin n) :=
 theorem mem_retainedObservedNonOutcomes (v : Fin n) :
     v ∈ π.retainedObservedNonOutcomes ↔
       (π.retained v = true ∧ π.action v = true) ∨ (π.retained v = true ∧ π.covariate v = true) := by
-  have explicit : v ∈ π.retainedObservedNonOutcomes ↔
-      (π.outcome v = false ∧ π.retained v = true) ∧ π.latent v = false := by
-    simp [retainedObservedNonOutcomes, retainedNonOutcomes, nonOutcomes]
-    grind
-  rw [explicit]
-  constructor
-  · rintro ⟨⟨noY, kept⟩, observed⟩
-    cases action : π.action v with
-    | false => exact .inr ⟨kept, by simp [covariate, action, noY, observed]⟩
-    | true => exact .inl ⟨kept, rfl⟩
-  · rintro (⟨kept, action⟩ | ⟨kept, cov⟩)
-    · have noY : π.outcome v = false := Bool.eq_false_iff.mpr (fun y =>
-        Bool.false_ne_true ((π.outcomeNotAction v y).symm.trans action))
-      exact ⟨⟨noY, kept⟩, π.actionObserved v action⟩
-    · have parts : (π.action v = false ∧ π.outcome v = false) ∧ π.latent v = false := by
-        simpa only [covariate, Bool.and_eq_true, Bool.not_eq_true'] using cov
-      exact ⟨⟨parts.1.2, kept⟩, parts.2⟩
+  cases action : π.action v
+  · simp [retainedObservedNonOutcomes, retainedNonOutcomes, nonOutcomes, covariate, action,
+      and_comm, and_assoc]
+  · have noY : π.outcome v = false := Bool.eq_false_iff.mpr (fun outcome =>
+      Bool.false_ne_true ((π.outcomeNotAction v outcome).symm.trans action))
+    simp [retainedObservedNonOutcomes, retainedNonOutcomes, nonOutcomes, covariate, action,
+      noY, π.actionObserved v action]
 
 def qNodes : List (Fin n) := (List.finRange n).filter (fun v => π.latent v || π.reducedObserved v)
 
@@ -184,11 +172,11 @@ private theorem remaining_qNodes :
   simp only [List.filter_filter]
   apply List.filter_congr
   intro v _
-  cases retained : π.retained v <;> cases action : π.action v
-  · simp [reducedObserved, retained, action]
-  · simp [reducedObserved, retained, action]
-  · cases latent : π.latent v <;> simp [reducedObserved, retained, action, latent]
-  · simp [reducedObserved, retained, action, π.actionObserved v action]
+  cases retained : π.retained v
+  · simp
+  · cases action : π.action v
+    · simp [reducedObserved, retained, action]
+    · simp [reducedObserved, retained, action, π.actionObserved v action]
 
 private theorem q_product_unaffected (K : Kernels G states) :
     density K π.qNodes = density (π.kernels K) π.qNodes := by
@@ -260,6 +248,7 @@ theorem policy_mass_eq_reducedQ (K : Kernels G states) :
       List.filter_append_perm π.latent π.retainedNonOutcomes
   have eliminate := marginalize_omitted (π.kernels K) (List.finRange n) π.retained
     (List.nodup_finRange _) π.retained_parent π.omittedNodes (List.Perm.refl _)
+  change _ = density (π.kernels K) π.retainedNodes at eliminate
   have combine :
       marginalize states (density (π.kernels K) π.retainedNodes) π.retainedLatents =
         fun x => π.policyWeight x * π.reducedQ K x := by
@@ -268,11 +257,7 @@ theorem policy_mass_eq_reducedQ (K : Kernels G states) :
     funext x
     exact Rat.mul_comm ..
   rw [policyOutcomeMass, ← marginalize_perm states _ outside, marginalize_append,
-    eliminate, ← marginalize_perm states _ inside, marginalize_append]
-  change marginalize states
-    (marginalize states (density (π.kernels K) π.retainedNodes) π.retainedLatents)
-    π.retainedObservedNonOutcomes = _
-  rw [combine]
+    eliminate, ← marginalize_perm states _ inside, marginalize_append, combine]
 
 def observedJoint (K : Kernels G states) : State n A → Rat :=
   marginalize states (density K (List.finRange n)) π.latentNodes

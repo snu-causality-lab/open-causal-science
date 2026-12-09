@@ -2,9 +2,8 @@ module
 public import OpenCausalScience.Papers.HauserBuhlmann2012.InterventionalEquivalence
 public import OpenCausalScience.Papers.LauritzenEtAl1990.FiniteKernelLaw
 
-/-! Atomic interventions on finite local kernels. The intervened
-variables have point-mass kernels on the DAG with incoming arrows
-removed. Events on untouched ancestral coordinates keep their mass. -/
+/-! Point-mass interventions on finite DAG kernels preserve event mass
+on untouched ancestral coordinates. -/
 
 namespace OpenCausalScience.Papers.Pearl1995.InterventionKernels
 
@@ -19,7 +18,6 @@ open Probability.FiniteSummation
 
 variable {n : Nat} {A : Type} [DecidableEq A] {G : DAG n} {states : List A}
 
-/-- Replace the targeted local factors with supported point masses. -/
 def interventionKernels (K : Kernels G states) (target : Fin n → Bool)
     (setting : State n A) (unique : states.Nodup)
     (support : ∀ v, target v = true → setting v ∈ states) :
@@ -50,9 +48,7 @@ theorem intervention_nonnegative (K : Kernels G states) (target : Fin n → Bool
     0 ≤ (interventionKernels K target setting unique support).value v x := by
   change 0 ≤ if target v then (if x v = setting v then 1 else 0) else K.value v x
   split
-  · split
-    · decide
-    · decide
+  · split <;> decide
   · exact nonnegative v x
 
 theorem intervention_density_untargeted (K : Kernels G states) (target : Fin n → Bool)
@@ -103,8 +99,8 @@ private theorem mass_of_ancestral_event (K : Kernels G states) (fixed : State n 
     marginalize_mul_fixed states _ indicator removed unaltered,
     marginalize_omitted K all keep (List.nodup_finRange n) ancestral removed (List.Perm.refl _)]
 
-/-- A point intervention has no effect on a readout of an untouched
-ancestral set. Domain and pretreatment covariates can be read together. -/
+/-- Intervention outside an ancestral set preserves its event masses,
+including joint events on domain and pretreatment covariates. -/
 theorem intervention_ancestral_event_mass (K : Kernels G states) (target : Fin n → Bool)
     (setting fixed : State n A) (unique : states.Nodup)
     (support : ∀ v, target v = true → setting v ∈ states)

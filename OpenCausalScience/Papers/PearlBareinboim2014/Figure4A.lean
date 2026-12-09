@@ -10,11 +10,8 @@ Pearl and Bareinboim, Statistical Science 29(4), 2014, pp. 579–595,
 Equation (3.1), Figure 4(a), Theorem 2 and Corollary 1.
 https://ftp.cs.ucla.edu/pub/stat_ser/r400-reprint.pdf
 
-The graph check retains both confounding arcs before intervention. The
-probability result is for the finite Figure 4(a) factorization. Separate
-latent roots affect `(X,Y)` and `(X,Z)`, only the mechanism for `Z` varies
-by domain, and the `X` mechanism drops out in a source or target trial.
-The unsupported witness concerns inputs with X-only source experiments.
+Separate latent roots affect `(X,Y)` and `(X,Z)`. Only the `Z` mechanism
+varies by domain. The unsupported witness uses X-only source experiments.
 -/
 
 namespace OpenCausalScience.Papers.PearlBareinboim2014.Figure4A
@@ -41,9 +38,8 @@ theorem graph_checks : sAdmissible true = true ∧ sAdmissible false = false := 
 
 theorem no_active_path_with_z :
     ¬ interventionGraph.PathConnected (· == 0) (· == 3) (fun v => v == 2 || v == 1) := by
-  apply (MixedGraph.m_separated_iff_no_path interventionGraph (· == 0) (· == 3)
-    (fun v => v == 2 || v == 1) (by decide) (by decide)).mp
-  exact graph_checks.1
+  exact (MixedGraph.m_separated_iff_no_path interventionGraph (· == 0) (· == 3)
+    (fun v => v == 2 || v == 1) (by decide) (by decide)).mp graph_checks.1
 
 theorem active_path_without_z :
     interventionGraph.PathConnected (· == 0) (· == 3) (· == 2) := by
@@ -77,8 +73,7 @@ def covariateMass (covariate : W → Bool → Rat) (z : Bool) : Rat :=
 def responseMass (x z : Bool) (y : Y) : Rat :=
   sumOver factors.us fun u => factors.uMass u * factors.response x z u y
 
-/-- Joint `(Z,Y)` mass after setting the trial arm `x`, before marginalizing
-either variable. The product uses independence of the latent roots. -/
+/-- Joint `(Z,Y)` mass after setting `X` to `x`, with independent latent roots. -/
 def armJoint (covariate : W → Bool → Rat) (x z : Bool) (y : Y) : Rat :=
   sumOver factors.ws fun w =>
     sumOver factors.us fun u =>
@@ -140,31 +135,26 @@ theorem arm_transport (source target : W → Bool → Rat) (payoff : Y → Rat)
       pivotMean factors.outcomes payoff (armJoint factors source) x z *
         covariateMass factors target z) =
       targetMean [false, true] factors.outcomes payoff (armJoint factors target) x := by
-  have targetMass (arm z : Bool) :
-      pivotMass factors.outcomes (armJoint factors target) arm z =
-        covariateMass factors target z := arm_covariate_mass factors rootNorm rowNorm target arm z
-  have sourceMass (arm z : Bool) :
-      pivotMass factors.outcomes (armJoint factors source) arm z =
-        covariateMass factors source z := arm_covariate_mass factors rootNorm rowNorm source arm z
-  have targetMassFn :
-      pivotMass factors.outcomes (armJoint factors target) = fun _ => covariateMass factors target :=
-    funext fun arm => funext (targetMass arm)
+  have pivot (covariate : W → Bool → Rat) :
+      pivotMass factors.outcomes (armJoint factors covariate) =
+        fun _ => covariateMass factors covariate :=
+    funext fun arm => funext (arm_covariate_mass factors rootNorm rowNorm covariate arm)
   have weighted := transported_mean_eq [false, true] factors.outcomes payoff
     (armJoint factors source) (armJoint factors target) x (fun z _ y _ => nonnegative z y)
-    (by rw [targetMassFn]; intro zero; rw [targetNorm] at zero; contradiction)
+    (by rw [pivot target]; intro zero; rw [targetNorm] at zero; contradiction)
     (by
       intro z _ present
-      rw [sourceMass]
-      rw [targetMass] at present
+      rw [pivot source]
+      rw [pivot target] at present
       exact coverage z present)
     (by
       intro z _ presentSource presentTarget
-      rw [sourceMass] at presentSource
-      rw [targetMass] at presentTarget
+      rw [pivot source] at presentSource
+      rw [pivot target] at presentTarget
       exact arm_stratum_invariance factors rootNorm rowNorm source target payoff x z
         presentSource presentTarget)
   have invOne : (1 : Rat)⁻¹ = 1 := by decide +kernel
-  simpa only [targetMassFn, transportedMean, targetNorm, Rat.div_def, invOne, Rat.mul_one] using weighted
+  simpa only [pivot target, transportedMean, targetNorm, Rat.div_def, invOne, Rat.mul_one] using weighted
 
 end FiniteFactors
 

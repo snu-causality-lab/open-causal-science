@@ -3,11 +3,9 @@ public import OpenCausalScience.Probability.FiniteSummation
 
 /-! # Finite policy reduction for Tian (2008), Figure 3
 
-The policies replace the X1 and X3 mechanisms with g1(Z1) and g3(Z3).
-The normalized X2 replacement can be any kernel of Z2. Figure 3(b)
-removes X2 from the parents of X3, so summing over X2, Z2 and U1
-eliminates their factors from the policy outcome mass. These are the
-reductions in Equations (38)–(41) on this graph.
+Equations (38)–(41). With policies g1(Z1) and g3(Z3), X2 no longer
+feeds X3. Summing normalized factors eliminates X2, Z2 and U1
+even for a stochastic X2 policy on Z2.
 Source: https://proceedings.mlr.press/r6/tian08a.html
 -/
 
@@ -19,8 +17,7 @@ open Probability.FiniteSummation
 
 variable {Z1 X1 Z2 X2 Z3 X3 Y U1 U2 : Type}
 
-/-- State lists and factors that enter Figure 3(b)'s policy law.
-The deterministic replacements at X1 and X3 are passed separately. -/
+/-- Figure 3(b)'s state lists and factors, apart from the policy kernels. -/
 structure Factors (Z1 X1 Z2 X2 Z3 X3 Y U1 U2 : Type) where
   z1States : List Z1
   z2States : List Z2
@@ -77,9 +74,8 @@ theorem policy_mass_eq (g1 : Z1 → X1) (g3 : Z3 → X3) (k2 : Z2 → X2 → Rat
   intro z3 _
   exact Rat.mul_comm _ _
 
-/-- The observational context cancels in P(y | x1, x3, z3) whenever it
-has positive mass. 'context' is the factor of the marginal joint cell
-P(y, x1, x3, z3) that is independent of the value of Y. -/
+/-- Compute the observational conditional from the outcome factor and
+the part of P(y, x1, x3, z3) that does not depend on y. -/
 def outcomeConditional (outcomes : List Y) (context : X1 → X3 → Z3 → Rat)
     (x1 : X1) (x3 : X3) (z3 : Z3) (y : Y) : Rat :=
   (f.outcomeMass x1 x3 z3 y * context x1 x3 z3) /
@@ -90,12 +86,10 @@ theorem outcome_conditional_eq (outcomes : List Y) (context : X1 → X3 → Z3 �
     (normalized : sumOver outcomes (f.outcomeMass x1 x3 z3) = 1)
     (supported : context x1 x3 z3 ≠ 0) :
     f.outcomeConditional outcomes context x1 x3 z3 y = f.outcomeMass x1 x3 z3 y := by
-  rw [outcomeConditional, sum_mul_right, normalized, Rat.one_mul, Rat.div_def, Rat.mul_assoc,
-    Rat.mul_inv_cancel _ supported, Rat.mul_one]
+  rw [outcomeConditional, sum_mul_right, normalized, Rat.one_mul]
+  exact Rat.mul_div_cancel supported
 
-/-- The reduced mass expressed with the supported observational
-conditional. The context factors come from the observed marginal joint
-law P(y, x1, x3, z3). -/
+/-- Equation (41) using the observational conditional on supported cells. -/
 theorem policy_mass_eq_observational_formula (g1 : Z1 → X1) (g3 : Z3 → X3)
     (k2 : Z2 → X2 → Rat) (y : Y) (outcomes : List Y) (context : X1 → X3 → Z3 → Rat)
     (u1Normalized : sumOver f.u1States f.u1Mass = 1)

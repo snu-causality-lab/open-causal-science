@@ -4,11 +4,8 @@ public import OpenCausalScience.Papers.LauritzenEtAl1990.MoralFactorization
 
 /-! # Rule 1 for a finite recursive product
 
-The action DAG describes the postintervention distribution. Sum its
-normalized node kernels over the unconditioned coordinates. The
-nonancestors of the query sets can first be eliminated, and separation
-in the remaining moral graph splits every factor across the evidence.
-No separate ancestral tabulation or Markov premise is required.
+Sum out nonancestors from the normalized kernels of the action DAG.
+Separation in the ancestral moral graph then factors the evidence slice.
 Source: https://proceedings.mlr.press/r0/pearl95a/pearl95a.pdf#page=10
 -/
 

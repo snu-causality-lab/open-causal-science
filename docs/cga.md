@@ -133,23 +133,17 @@ lake env lean replay/ChainGraphs.lean
 ## Compare dynamic policies and transport
 
 [Dynamic-policy and transport fixtures](../replay/fixtures/dynamic-policy-and-transport.json)
-record exact rational strings. The observed joint in the
-[Tian Figure 3](papers/tian-2008-dynamic-plans.md) fixture uses seven-bit
-keys in the order Z1, X1, Z2, X2, Z3, X3, Y. The replay includes
-policy surgery, the retained ancestors, the policy response under
-two choices of the middle action, and the differing atomic cell in
-the two models with identical observed laws.
+store probabilities as exact rational strings. In
+[Tian Figure 3](papers/tian-2008-dynamic-plans.md), `observed_joint` keys
+follow `Z1, X1, Z2, X2, Z3, X3, Y`. In
+[Pearl–Bareinboim Figure 4(a)](papers/pearl-bareinboim-2014-external-validity.md),
+`source_joint` has rows `Z` and columns `Y`, both in order `[0, 1]`.
+A `null` transported risk indicates missing source support in a
+positive-weight target stratum.
 
-The [Pearl–Bareinboim Figure 4(a)](papers/pearl-bareinboim-2014-external-validity.md)
-fixture checks S-admissibility with and without adjustment for Z. The
-source trial tables have rows Z and columns Y, each in order [0, 1].
-Both examples use the same target covariate weights. A null
-transported risk marks positive target mass with missing source support.
-The two paper companions also give the finite general results behind the
-policy reduction and transport.
-
-Run this from the repository root after `lake build`. It checks the
-Lean results and prints one JSON object to compare with the saved fixture.
+Run from the repository root after `lake build`. The command checks both
+fixtures in Lean and prints one JSON object for comparison with the
+saved fixture.
 
 ```sh
 lake env lean replay/DynamicPolicyAndTransport.lean

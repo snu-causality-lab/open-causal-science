@@ -40,9 +40,7 @@ private theorem sumCoordinates_fixed_congr (states : List A) (coords : List (Fin
     (agree : ∀ v, v ∉ coords → x v = y v) :
     sumCoordinates states coords x f = sumCoordinates states coords y f := by
   induction coords generalizing x y with
-  | nil =>
-    simp only [sumCoordinates]
-    exact congrArg f (funext fun v => agree v (by simp))
+  | nil => exact congrArg f (funext fun v => agree v (by simp))
   | cons v vs ih =>
     simp only [sumCoordinates]
     apply sum_congr
@@ -143,10 +141,7 @@ theorem kernel_mass_eq_slice [DecidableEq A]
     _ = _ := by
       apply sumCoordinates_fixed_congr
       intro v outside
-      have mem : condition v = true := by
-        cases h : condition v
-        · exact (outside (by simp [free, h])).elim
-        · rfl
+      have mem : condition v = true := by simpa [free] using outside
       simp [overwrite, given, mem]
 
 end

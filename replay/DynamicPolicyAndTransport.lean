@@ -37,8 +37,9 @@ def fixture : IO Json := do
   unless value == 9/20 && equation41Value true == value &&
       alternatives.all (· == value) && atomic == [3/80, 1/16] do
     throw (IO.userError "Unexpected Tian Figure 3 query values")
-  unless cells.length == 128 && cells.all
-      (fun c => decide (0 < observedCell false c) && observedCell false c == observedCell true c) do
+  unless cells.length == 128 && cells.all (fun c =>
+    let probability := observedCell false c
+    decide (0 < probability) && probability == observedCell true c) do
     throw (IO.userError "Unexpected Tian Figure 3 observational tables")
   return Json.mkObj [
     ("graph", graphJson label graph),
@@ -64,7 +65,6 @@ open OpenCausalScience.Papers.PearlBareinboim2014.Figure4A
 private def label (v : Fin 4) : String := #["S", "Z", "X", "Y"][v.val]'v.isLt
 
 private def arm (supported : Bool) : Json :=
-  let bits := [false, true]
   Json.mkObj [
     ("source_joint", toJson (bits.map fun z => bits.map fun y => rational (sourceArmCell supported true z y))),
     ("transported_risk", toJson ((transportedRisk supported true).map rational))

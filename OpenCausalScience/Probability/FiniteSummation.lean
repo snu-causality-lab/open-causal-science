@@ -51,9 +51,7 @@ theorem sum_point [DecidableEq A] (values : List A) (picked : A) (mass : Rat)
   | nil => rfl
   | cons a rest ih =>
     obtain ⟨absent, distinct⟩ := List.nodup_cons.mp unique
-    change (if a = picked then mass else 0) +
-      sumOver rest (fun b => if b = picked then mass else 0) =
-        if picked ∈ a :: rest then mass else 0
+    simp only [sumOver, List.map_cons, List.sum_cons] at ih ⊢
     rw [ih distinct]
     by_cases same : a = picked
     · subst a

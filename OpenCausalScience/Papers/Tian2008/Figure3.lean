@@ -6,10 +6,9 @@ public import OpenCausalScience.Papers.TianPearl2003.IdentifyReachability
 
 /-! # Figure 3 policy and atomic queries
 
-Tian (2008), Section 5.2, Eqs. (41)–(44). The projected graph
-keeps the bow at X1–Z2. A binary fixture with positive observed
-cells demonstrates Eq. (41) and witnesses the nonidentification of
-the larger joint query in Eq. (42).
+Tian (2008), §5.2, Eqs. (41)–(44). The projection keeps the bow
+at X1–Z2. Two binary models share a positive observed law and the
+policy value in Eq. (41), but disagree on the joint in Eq. (42).
 Source: https://raw.githubusercontent.com/mlresearch/r6/main/assets/tian08a/tian08a.pdf#page=7
 -/
 
@@ -96,9 +95,8 @@ def x3Mass (x2 z3 x3 : Bool) : Rat := bernoulli ((1 + bit x2 + bit z3) / 4) x3
 def outcomeMass (x1 x3 z3 y : Bool) : Rat :=
   bernoulli ((1 + bit x1 + bit x3 + bit z3) / 5) y
 
-/-- Fair, independent U1 and U2, with independent local randomizations
-at the observed vertices. 'actionMass' is the product of the three
-action kernels for the regime being evaluated. -/
+/-- Independent local draws and independent fair U1 and U2.
+Each regime supplies the product of its three action kernels. -/
 def regimeCell (secondModel : Bool) (cell : Cell)
     (actionMass : Bool → Bool → Rat) : Rat :=
   sumOver bits fun u1 => sumOver bits fun u2 =>
