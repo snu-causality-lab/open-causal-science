@@ -16,13 +16,15 @@ noncollider. [UAI 2020 proceedings](https://proceedings.mlr.press/v124/m-mooij20
 The supplement gives the blocking rules for walks, then uses the word
 “paths” in its separation sentence. Its §A.1.1 distinguishes a path by
 having no repeated vertex. The Lean search follows the walk convention.
-This matters with cycles. In the graph with $X\leftrightarrow V$,
-$V\leftrightarrow Y$, and the two directed edges $V\to W$ and $W\to V$,
-the walk $X\leftrightarrow V\to W\to V\leftrightarrow Y$ is open given
-the empty set. The only vertex-simple path between $X$ and $Y$ has a
-collider at $V$ and is blocked. This example explains the convention used
-in the formalization.
+It can revisit a vertex with a different arrival state. In the graph with
+$X\leftrightarrow V$, $V\leftrightarrow Y$, $V\to W$ and $W\to V$,
+the walk $X\leftrightarrow V\to W\to V\leftrightarrow Y$ is blocked
+given the empty set because the second occurrence of $V$ is a collider.
+The Lean theorem proves correctness against the walk criterion.
+Deriving a vertex-simple σ-open path from a σ-open walk is a separate
+statement, given by Proposition 3.3.6 in Forré and Mooij's lecture notes.
 [Supplement, §A.1.1 and Definition 8](https://proceedings.mlr.press/v124/m-mooij20a/m-mooij20a-supp.pdf#page=11)
+· [Forré and Mooij, Proposition 3.3.6](https://staff.fnwi.uva.nl/j.m.mooij/articles/causality_lecture_notes_2025.pdf#page=92)
 
 ## The acyclic equality
 

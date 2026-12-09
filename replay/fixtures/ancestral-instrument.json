@@ -1,0 +1,132 @@
+{
+  "ancestral_instrument": {
+    "allowed_covariates": [
+      "W",
+      "X"
+    ],
+    "directed_edges": [
+      [
+        "W",
+        "Z"
+      ],
+      [
+        "W",
+        "U"
+      ],
+      [
+        "Z",
+        "X"
+      ],
+      [
+        "U",
+        "X"
+      ],
+      [
+        "U",
+        "Y"
+      ],
+      [
+        "X",
+        "Y"
+      ]
+    ],
+    "expected_covariates": [
+      "W"
+    ],
+    "expected_outcome_separated": true,
+    "expected_outcome_separated_without_covariates": false,
+    "expected_treatment_connected": true,
+    "id": "figure-1b",
+    "instrument": "Z",
+    "measured": [
+      "W",
+      "Z",
+      "X",
+      "Y"
+    ],
+    "outcome": "Y",
+    "treatment": "X",
+    "vertices": [
+      "W",
+      "Z",
+      "U",
+      "X",
+      "Y"
+    ]
+  },
+  "nearest_separator": {
+    "allowed_covariates": [
+      "D",
+      "A",
+      "C",
+      "B"
+    ],
+    "directed_edges": [
+      [
+        "U2",
+        "D"
+      ],
+      [
+        "U2",
+        "Y"
+      ],
+      [
+        "D",
+        "A"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "A",
+        "Z"
+      ],
+      [
+        "C",
+        "B"
+      ],
+      [
+        "B",
+        "Z"
+      ],
+      [
+        "B",
+        "U1"
+      ],
+      [
+        "U1",
+        "Y"
+      ]
+    ],
+    "expected_instrument_side": [
+      "A",
+      "B"
+    ],
+    "expected_outcome_side": [
+      "D",
+      "B"
+    ],
+    "id": "figure-2",
+    "instrument": "Z",
+    "measured": [
+      "D",
+      "A",
+      "C",
+      "B",
+      "Z",
+      "Y"
+    ],
+    "outcome": "Y",
+    "vertices": [
+      "U2",
+      "D",
+      "A",
+      "C",
+      "B",
+      "Z",
+      "U1",
+      "Y"
+    ]
+  }
+}

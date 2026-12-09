@@ -1,0 +1,553 @@
+{
+  "graphs": [
+    {
+      "bidirected": [
+        [
+          "X1",
+          "X3"
+        ]
+      ],
+      "directed": [
+        [
+          "X2",
+          "X4"
+        ],
+        [
+          "X3",
+          "X4"
+        ],
+        [
+          "X4",
+          "X6"
+        ],
+        [
+          "X5",
+          "X3"
+        ],
+        [
+          "X6",
+          "X5"
+        ],
+        [
+          "X6",
+          "X7"
+        ],
+        [
+          "X8",
+          "X2"
+        ],
+        [
+          "X9",
+          "X2"
+        ],
+        [
+          "X10",
+          "X1"
+        ]
+      ],
+      "id": "cyclic",
+      "vertices": [
+        "X1",
+        "X2",
+        "X3",
+        "X4",
+        "X5",
+        "X6",
+        "X7",
+        "X8",
+        "X9",
+        "X10"
+      ]
+    },
+    {
+      "bidirected": [
+        [
+          "X1",
+          "X3"
+        ],
+        [
+          "X1",
+          "X4"
+        ],
+        [
+          "X1",
+          "X5"
+        ],
+        [
+          "X1",
+          "X6"
+        ],
+        [
+          "X3",
+          "X4"
+        ],
+        [
+          "X3",
+          "X5"
+        ],
+        [
+          "X3",
+          "X6"
+        ],
+        [
+          "X4",
+          "X5"
+        ],
+        [
+          "X4",
+          "X6"
+        ],
+        [
+          "X5",
+          "X6"
+        ]
+      ],
+      "directed": [
+        [
+          "X2",
+          "X3"
+        ],
+        [
+          "X2",
+          "X4"
+        ],
+        [
+          "X2",
+          "X5"
+        ],
+        [
+          "X2",
+          "X6"
+        ],
+        [
+          "X6",
+          "X7"
+        ],
+        [
+          "X8",
+          "X2"
+        ],
+        [
+          "X9",
+          "X2"
+        ],
+        [
+          "X10",
+          "X1"
+        ]
+      ],
+      "id": "canonical",
+      "vertices": [
+        "X1",
+        "X2",
+        "X3",
+        "X4",
+        "X5",
+        "X6",
+        "X7",
+        "X8",
+        "X9",
+        "X10"
+      ]
+    },
+    {
+      "bidirected": [
+        [
+          "X1",
+          "X3"
+        ],
+        [
+          "X1",
+          "X4"
+        ],
+        [
+          "X1",
+          "X5"
+        ],
+        [
+          "X1",
+          "X6"
+        ]
+      ],
+      "directed": [
+        [
+          "X2",
+          "X3"
+        ],
+        [
+          "X2",
+          "X4"
+        ],
+        [
+          "X2",
+          "X5"
+        ],
+        [
+          "X2",
+          "X6"
+        ],
+        [
+          "X3",
+          "X4"
+        ],
+        [
+          "X3",
+          "X5"
+        ],
+        [
+          "X3",
+          "X6"
+        ],
+        [
+          "X4",
+          "X5"
+        ],
+        [
+          "X4",
+          "X6"
+        ],
+        [
+          "X5",
+          "X6"
+        ],
+        [
+          "X6",
+          "X7"
+        ],
+        [
+          "X8",
+          "X2"
+        ],
+        [
+          "X9",
+          "X2"
+        ],
+        [
+          "X10",
+          "X1"
+        ]
+      ],
+      "id": "alternative",
+      "vertices": [
+        "X1",
+        "X2",
+        "X3",
+        "X4",
+        "X5",
+        "X6",
+        "X7",
+        "X8",
+        "X9",
+        "X10"
+      ]
+    },
+    {
+      "bidirected": [
+        [
+          "X",
+          "V"
+        ],
+        [
+          "V",
+          "Y"
+        ]
+      ],
+      "directed": [
+        [
+          "V",
+          "W"
+        ],
+        [
+          "W",
+          "V"
+        ]
+      ],
+      "id": "scc_collider",
+      "vertices": [
+        "X",
+        "V",
+        "W",
+        "Y"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "given": [],
+      "left": "X8",
+      "right": "X9",
+      "verdicts": [
+        {
+          "criterion": "sigma",
+          "expected_separated": true,
+          "graph": "cyclic"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": true,
+          "graph": "canonical"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": true,
+          "graph": "alternative"
+        }
+      ]
+    },
+    {
+      "given": [
+        "X2"
+      ],
+      "left": "X8",
+      "right": "X9",
+      "verdicts": [
+        {
+          "criterion": "sigma",
+          "expected_separated": false,
+          "graph": "cyclic"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": false,
+          "graph": "canonical"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": false,
+          "graph": "alternative"
+        }
+      ]
+    },
+    {
+      "given": [
+        "X7"
+      ],
+      "left": "X8",
+      "right": "X9",
+      "verdicts": [
+        {
+          "criterion": "sigma",
+          "expected_separated": false,
+          "graph": "cyclic"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": false,
+          "graph": "canonical"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": false,
+          "graph": "alternative"
+        }
+      ]
+    },
+    {
+      "given": [
+        "X2"
+      ],
+      "left": "X8",
+      "right": "X7",
+      "verdicts": [
+        {
+          "criterion": "sigma",
+          "expected_separated": true,
+          "graph": "cyclic"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": true,
+          "graph": "canonical"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": true,
+          "graph": "alternative"
+        }
+      ]
+    },
+    {
+      "given": [
+        "X4"
+      ],
+      "left": "X8",
+      "right": "X7",
+      "verdicts": [
+        {
+          "criterion": "sigma",
+          "expected_separated": false,
+          "graph": "cyclic"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": false,
+          "graph": "canonical"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": false,
+          "graph": "alternative"
+        }
+      ]
+    },
+    {
+      "given": [
+        "X6"
+      ],
+      "left": "X8",
+      "right": "X7",
+      "verdicts": [
+        {
+          "criterion": "sigma",
+          "expected_separated": true,
+          "graph": "cyclic"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": true,
+          "graph": "canonical"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": true,
+          "graph": "alternative"
+        }
+      ]
+    },
+    {
+      "given": [],
+      "left": "X10",
+      "right": "X7",
+      "verdicts": [
+        {
+          "criterion": "sigma",
+          "expected_separated": true,
+          "graph": "cyclic"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": true,
+          "graph": "canonical"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": true,
+          "graph": "alternative"
+        }
+      ]
+    },
+    {
+      "given": [
+        "X1"
+      ],
+      "left": "X10",
+      "right": "X7",
+      "verdicts": [
+        {
+          "criterion": "sigma",
+          "expected_separated": false,
+          "graph": "cyclic"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": false,
+          "graph": "canonical"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": false,
+          "graph": "alternative"
+        }
+      ]
+    },
+    {
+      "given": [],
+      "left": "X1",
+      "right": "X2",
+      "verdicts": [
+        {
+          "criterion": "sigma",
+          "expected_separated": true,
+          "graph": "cyclic"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": true,
+          "graph": "canonical"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": true,
+          "graph": "alternative"
+        }
+      ]
+    },
+    {
+      "given": [
+        "X3"
+      ],
+      "left": "X1",
+      "right": "X2",
+      "verdicts": [
+        {
+          "criterion": "sigma",
+          "expected_separated": false,
+          "graph": "cyclic"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": false,
+          "graph": "canonical"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": false,
+          "graph": "alternative"
+        }
+      ]
+    },
+    {
+      "given": [
+        "X3",
+        "X4",
+        "X5"
+      ],
+      "left": "X1",
+      "right": "X6",
+      "verdicts": [
+        {
+          "criterion": "sigma",
+          "expected_separated": false,
+          "graph": "cyclic"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": false,
+          "graph": "canonical"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": false,
+          "graph": "alternative"
+        },
+        {
+          "criterion": "m",
+          "expected_separated": true,
+          "graph": "cyclic"
+        }
+      ]
+    },
+    {
+      "given": [],
+      "left": "X",
+      "right": "Y",
+      "verdicts": [
+        {
+          "criterion": "sigma",
+          "expected_separated": true,
+          "graph": "scc_collider"
+        }
+      ]
+    }
+  ]
+}

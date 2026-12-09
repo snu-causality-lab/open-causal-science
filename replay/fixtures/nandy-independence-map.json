@@ -1,0 +1,175 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "is_independence_map": false,
+        "witness": {
+          "conditioned": [],
+          "source": "X",
+          "target": "Y"
+        }
+      },
+      "g": {
+        "edges": [
+          [
+            "X",
+            "M"
+          ],
+          [
+            "M",
+            "Y"
+          ],
+          [
+            "M",
+            "D"
+          ]
+        ],
+        "vertices": [
+          "X",
+          "Y",
+          "M",
+          "D"
+        ]
+      },
+      "h": {
+        "edges": [
+          [
+            "X",
+            "M"
+          ],
+          [
+            "Y",
+            "M"
+          ],
+          [
+            "M",
+            "D"
+          ]
+        ],
+        "vertices": [
+          "X",
+          "Y",
+          "M",
+          "D"
+        ]
+      },
+      "id": "chain_collider"
+    },
+    {
+      "expected": {
+        "is_independence_map": false,
+        "witness": {
+          "conditioned": [
+            "M"
+          ],
+          "source": "X",
+          "target": "Y"
+        }
+      },
+      "g": {
+        "edges": [
+          [
+            "X",
+            "M"
+          ],
+          [
+            "Y",
+            "M"
+          ],
+          [
+            "M",
+            "D"
+          ]
+        ],
+        "vertices": [
+          "X",
+          "Y",
+          "M",
+          "D"
+        ]
+      },
+      "h": {
+        "edges": [
+          [
+            "X",
+            "M"
+          ],
+          [
+            "M",
+            "Y"
+          ],
+          [
+            "M",
+            "D"
+          ]
+        ],
+        "vertices": [
+          "X",
+          "Y",
+          "M",
+          "D"
+        ]
+      },
+      "id": "collider_chain"
+    },
+    {
+      "expected": {
+        "is_independence_map": true,
+        "witness": null
+      },
+      "g": {
+        "edges": [
+          [
+            "X1",
+            "X2"
+          ],
+          [
+            "X3",
+            "X2"
+          ],
+          [
+            "X3",
+            "X4"
+          ],
+          [
+            "X4",
+            "X1"
+          ]
+        ],
+        "vertices": [
+          "X1",
+          "X2",
+          "X3",
+          "X4"
+        ]
+      },
+      "h": {
+        "edges": [
+          [
+            "X1",
+            "X2"
+          ],
+          [
+            "X3",
+            "X2"
+          ],
+          [
+            "X3",
+            "X4"
+          ],
+          [
+            "X4",
+            "X1"
+          ]
+        ],
+        "vertices": [
+          "X1",
+          "X2",
+          "X3",
+          "X4"
+        ]
+      },
+      "id": "descendant_endpoint_self"
+    }
+  ]
+}

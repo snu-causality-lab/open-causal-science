@@ -84,6 +84,26 @@ The [CGA comparison](https://github.com/snu-causality-lab/cga/blob/v0.2.0a1/test
 python tests/compare_lean_dseparation.py /path/to/d-separation.json
 ```
 
+## Compare independence maps, ancestral instruments and σ-separation
+
+The exporters evaluate labelled graphs and check the results against
+explicit expectations before printing the JSON fixtures below.
+
+| Fixture | Scope |
+| --- | --- |
+| [DAG independence maps](../replay/fixtures/nandy-independence-map.json) | [Nandy et al., Theorem 4.1](papers/nandy-hauser-maathuis-2018-arges.md#theorem-41) characterizes failures of `CI(H) ⊆ CI(G)`. Check the Boolean verdict for the supplied `g,h`. A witness must be separated in `h` and connected in `g`. Compare its endpoints up to exchange and its conditioning set by membership. The finite scan checks both chain/collider directions and the descendant-endpoint self-comparison. |
+| [Ancestral instruments](../replay/fixtures/ancestral-instrument.json) | The [van der Zander et al. search specification](papers/van-der-zander-textor-liskiewicz-2015-conditional-instruments.md#nearest-separators-and-ancestral-instrument) uses the 2020 reachability search from the outcome side. Figure 1(B) checks relevance and separation after deleting `X → Y`. Figure 2 compares nearest separators starting from the two endpoints. Compare the returned vertex sets by membership. The linear-SEM covariance implication and running-time bounds remain open. |
+| [σ-separation](../replay/fixtures/sigma-separation.json) | The eleven [Mooij–Claassen Figure 2 queries](papers/mooij-claassen-2020-cyclic-fci.md#figure-2) compare the cyclic graph to two acyclifications. For each verdict, choose the named graph and criterion. `expected_separated: true` means separated. The proof covers the finite σ-open-walk test and equality to ordinary separation when directed SCCs are singletons and the query sets are disjoint from one another. General acyclification and FCI guarantees remain open. |
+
+Run these commands from the repository root after `lake build`. Each
+prints one JSON object.
+
+```sh
+lake env lean replay/NandyIndependenceMap.lean
+lake env lean replay/AncestralInstrument.lean
+lake env lean replay/SigmaSeparation.lean
+```
+
 ## Compare the mixed-graph arrival search
 
 The exporter enumerates the 64 three-vertex ADMGs in one fixed topological
