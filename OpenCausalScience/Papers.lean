@@ -21,6 +21,7 @@ public import OpenCausalScience.Papers.KimEtAl2026.BayesBall
 public import OpenCausalScience.Papers.KimEtAl2026.BayesBallCorrectness
 public import OpenCausalScience.Papers.KimLee2026DFPC.DeductiveCache
 public import OpenCausalScience.Papers.KimLee2026DFPC.QueryHistory
+public import OpenCausalScience.Papers.CareyEtAl2024.Counterexamples
 public import OpenCausalScience.Papers.KwonEtAl2025.AggregateReward
 public import OpenCausalScience.Papers.KwonEtAl2025.FixedPlanCounterexample
 public import OpenCausalScience.Papers.LeeBareinboim2019.RestorationCounterexample

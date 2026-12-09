@@ -10,6 +10,10 @@ We develop these formalizations to reuse results from the causal graph literatur
 
 | Published statement | Finding |
 | --- | --- |
+| [Carey, Lee and Evans (2024) · Lemma 13](papers/carey-lee-evans-2024-value-of-information.md#lemma-13) | **Verified counterexample** · At the first differing bit, a prescribed zero table can prevent any extension from realizing the target transcript. |
+| [Carey, Lee and Evans (2024) · Lemma 21](papers/carey-lee-evans-2024-value-of-information.md#lemma-21) | **Verified counterexample** · A copying policy attains the maximum expected utility under the printed condition for nonoptimality. |
+| [Carey, Lee and Evans (2024) · Lemma 26](papers/carey-lee-evans-2024-value-of-information.md#lemma-26) | **Verified counterexample** · A six-vertex graph meets the stated conditions and has neither permitted information-path endpoint. |
+| [Carey, Lee and Evans (2024) · Supplement Theorem LB-2](papers/carey-lee-evans-2024-value-of-information.md#supplement-theorem-lb-2) | **Verified counterexample** · The printed independence condition with an empty exogenous tuple permits deletion that lowers the optimum. |
 | [Correa and Bareinboim (2019) · Lemma 4](papers/correa-bareinboim-2019-statistical-transportability.md#lemma-4-on-a-chain) | **Verified counterexample** · On the chain `K → Z → X` with `C = W = {X}`, the lemma's condition holds for `H = {Z}` and for `H = ∅`, but in both cases `Q[X ‖ H]` differs from `∑_{w∖c} P(w) = P(x)` at some parent value. |
 | [Correa, Tian and Bareinboim (2018) · Definition 8(b), literal wording](papers/correa-tian-bareinboim-2018-selection-adjustment.md#proper-paths-with-joint-treatment) | **Verified counterexample** · For joint treatments, requiring all noncausal paths to be blocked can reject a valid pair. Definition 9 checks proper paths. |
 | [Correa, Tian and Bareinboim (2019) · Theorem 2, necessity](papers/correa-tian-bareinboim-2019-selection-identification.md#where-the-selected-only-rc-procedure-stops) | **Verified counterexample** · RC stops on a six-vertex graph where adjustment using the selected sample recovers the same effect. |
@@ -36,6 +40,9 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Van der Zander, Liśkiewicz and Textor (2019, 2023) · Lemma 2, step 4 complexity](papers/van-der-zander-et-al-2019-ancestral-graphs.md#step-4-complexity) | **Author correction** · The corrigendum revises the bound for the explicit parent-pair loop. Its check count can grow cubically. |
 | [Akbari, Etesami and Kiyavash (2025) · Definition 5 and Algorithm 1](papers/akbari-et-al-2025-optimal-experiment-design.md#hedge-hull-with-no-proper-hedge) | **Verified discrepancy** · The algorithm returns the target when the union of proper hedges is empty. |
 | [Boeken, Zoeter and Mooij (2024) · Appendix B, proof of Proposition 11](papers/boeken-et-al-2024-domain-pivot.md#appendix-b-xor-models) | **Verified discrepancy** · The displayed XOR equations assign the target means to the two models in the reverse order from the text. |
+| [Carey, Lee and Evans (2024) · Definition 16 and Appendix C](papers/carey-lee-evans-2024-value-of-information.md#definition-16-and-appendix-c) | **Verified discrepancy** · The printed size bound alone leaves room for an injective packing of fork tables into complete response signatures. |
+| [Carey, Lee and Evans (2024) · Lemma 23, proof in Appendix B.7](papers/carey-lee-evans-2024-value-of-information.md#lemma-23) | **Verified discrepancy** · The middle fork leg can pass through the last control-path parent. |
+| [Carey, Lee and Evans (2024) · Figure 11 and the policy on p. 21](papers/carey-lee-evans-2024-value-of-information.md#figure-11) | **Verified discrepancy** · The displayed utility reads a nonparent, and the blue payoff depends on the source value under the stated reading. |
 | [Chen and Pearl (2013) · Figure 9(c)](papers/chen-pearl-2013-selection-bias-odds-ratio.md#figures) | **Verified discrepancy** · The text describes Figure 9 as free of resilient paths, but Figure 9(c) contains the Type 2 path `X → Y ← W₃ → W₂ → S`. The paper's Theorem 1 therefore rules out Equation 1 for this diagram. |
 | [Chickering (2002) · Figure 2, Step 8, eligible parents](papers/chickering-2002-greedy-equivalence-search.md#eligible-parents-in-step-8) | **Verified discrepancy** · The parent choice for inserting an arrow into `Y` must exclude `Y` itself. |
 | [Ghassami, Salehkaleybar, Kiyavash and Bareinboim (2018) · Lemma 1, inequality direction](papers/ghassami-et-al-2018-budgeted-experiment-design.md#the-printed-inequality) | **Verified discrepancy** · The main text reverses the inequality. Supplementary Appendix B proves the increasing direction. |
@@ -67,6 +74,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 
 - <a name="lee-and-bareinboim-2018-structural-causal-bandits"></a>[Lee and Bareinboim (2018), structural causal bandits](papers/lee-bareinboim-2018-structural-causal-bandits.md)
 - [Lee and Bareinboim (2019), structural causal bandits with non-manipulable variables](papers/lee-bareinboim-2019-scb-non-manipulable.md)
+- [Carey, Lee and Evans (2024), value of information in insoluble decision problems](papers/carey-lee-evans-2024-value-of-information.md)
 - [Park and Lee (2026), counterfactual structural causal bandits](papers/park-lee-2026-ctf-scb.md)
 - [Park and Lee (2026), transportability for structural causal bandits](papers/park-lee-2026-scb-transportability.md)
 
