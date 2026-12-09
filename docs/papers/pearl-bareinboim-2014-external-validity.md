@@ -1,0 +1,57 @@
+# Pearl and Bareinboim (2014), external validity
+
+<!-- topic: Identification -->
+
+[Paper index](../paper-checks.md)
+
+*External Validity: From Do-Calculus to Transportability Across Populations*
+appeared in *Statistical Science* 29(4), pp. 579–595. Theorem 2 derives
+equality of the interventional outcome distribution within strata when
+$Y\perp S\mid X,Z$ in $D_{\bar X}$. Corollary 1 uses an observed pretreatment
+$Z$ satisfying this criterion to transport the marginal outcome by
+Eq. (3.1), $\sum_z P_s(y\mid do(x),z) P_t(z)$.
+[Eq. (3.1)](https://ftp.cs.ucla.edu/pub/stat_ser/r400-reprint.pdf#page=7) ·
+[Figure 4(a)](https://ftp.cs.ucla.edu/pub/stat_ser/r400-reprint.pdf#page=9) ·
+[Theorem 2 and Corollary 1](https://ftp.cs.ucla.edu/pub/stat_ser/r400-reprint.pdf#page=11)
+
+## S-admissibility in Figure 4(a)
+
+[Figure4A.lean](../../OpenCausalScience/Papers/PearlBareinboim2014/Figure4A.lean)
+represents $S\to Z$, $Z\to X$, $Z\to Y$, and $X\to Y$, with latent common causes
+for $X,Z$ and $X,Y$. The mixed graph preserves both bows. The intervention
+removes $Z\to X$ and the two bidirected edges incident to $X$.
+`no_active_path_with_z` proves separation given $X,Z$ in the resulting graph.
+`active_path_without_z` proves connection given $X$ alone.
+
+## Finite factorization and source support
+
+The finite Figure 4(a) model has independent latent roots $U,W$ associated
+with $X,Y$ and $X,Z$, respectively. Only the $Z$ kernel changes between
+domains. After intervention on $X$, `arm_joint_factor` separates the
+interventional joint cell into the domain-specific $Z$ marginal and
+the response obtained by summing out $U$ with the shared outcome kernel.
+`arm_stratum_invariance` cancels the covariate marginal on strata supported
+by both domains. `arm_transport` then applies
+[`BoekenEtAl2024.DomainPivot.transported_mean_eq`](../../OpenCausalScience/Papers/BoekenEtAl2024/DomainPivot.lean)
+using the target marginal as weights. Its source-support premise requires
+a source experimental stratum wherever the target marginal is positive.
+With an outcome indicator as payoff, this specializes to Eq. (3.1).
+
+The supported binary fixture gives source responses $(5/12,3/4)$ under
+$do(X=1)$ and target weights $(1/4,3/4)$. The resulting target risk is $2/3$.
+`observed_target_weight` recovers these weights from the observed target law.
+
+The unsupported binary fixture keeps the same graph and target weights
+while the source has no $Z=1$ units. `missing_source_support` checks that
+the weighting function returns no value. `witness_observed_eq` and
+`witness_source_arms_eq` establish that two models agree on every
+observational cell in both domains and on both source $X$-arm tables.
+`witness_target_differs` gives their different target risks $2/3$ and
+$5/12$ under $do(X=1)$. These inputs permit interventions on $X$ in the
+source. Source interventions that set $Z$ as well can distinguish the models.
+
+The probabilistic proof uses the displayed finite latent factorization.
+The general implication from selection diagram separation to stratum
+invariance through do-calculus Rule 1 is outside this companion's scope.
+
+[Lean replay and JSON fixture](../cga.md#compare-dynamic-policies-and-transport)

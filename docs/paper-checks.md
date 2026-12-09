@@ -178,6 +178,8 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Tian (2004), identification of conditional causal effects](papers/tian-2004-conditional-effects.md)
 - [Shpitser and Pearl (2006), conditional interventional identification](papers/shpitser-pearl-2006-conditional-idc.md)
 - [Shpitser and Pearl (2006), joint interventional identification](papers/shpitser-pearl-2006-joint-id.md)
+- [Tian (2008), identifying dynamic sequential plans](papers/tian-2008-dynamic-plans.md)
+- [Pearl and Bareinboim (2014), external validity](papers/pearl-bareinboim-2014-external-validity.md)
 - [Miao, Geng and Tchetgen Tchetgen (2018), identification with confounder proxies](papers/miao-geng-tchetgen-tchetgen-2018-proxy-identification.md)
 - [Tikka and Karvanen (2018), identification by pruning](papers/tikka-karvanen-2018-pruning.md)
 - [Correa and Bareinboim (2019), statistical transportability](papers/correa-bareinboim-2019-statistical-transportability.md)

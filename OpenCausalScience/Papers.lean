@@ -125,6 +125,8 @@ public import OpenCausalScience.Papers.ZhangSpirtes2005.MarkChangeMarkedGraph
 public import OpenCausalScience.Papers.ZhangSpirtes2005.ReversalCriterion
 public import OpenCausalScience.Papers.ShpitserPearl2006Conditional.Figure1C
 public import OpenCausalScience.Papers.Tian2004.ExactConditionalDecision
+public import OpenCausalScience.Papers.Tian2008.Figure3
+public import OpenCausalScience.Papers.PearlBareinboim2014.Figure4A
 public import OpenCausalScience.Papers.AvinEtAl2005.Kite
 public import OpenCausalScience.Papers.CorreaLeeBareinboim2021.Figure5
 public import OpenCausalScience.Papers.CorreaLeeBareinboim2021.Figure6
