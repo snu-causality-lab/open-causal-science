@@ -87,6 +87,8 @@ We develop these formalizations to reuse results from the causal graph literatur
 ## Causal machine learning
 
 - [Cho, Hwang and Lee (2025), PEER Pressure](papers/cho-et-al-2025-peer-pressure.md)
+- [Ham et al. (2026), post-treatment variables in causal foundation models](papers/ham-et-al-2026-cfm-post-treatment.md)
+- [Ham et al. (2026), query misspecification in causal foundation models](papers/ham-et-al-2026-cfm-query-misspecification.md)
 - [Kim, Oh and Lee (2026), length bias in RLHF](papers/kim-oh-lee-2026-rlhf-length-bias.md)
 
 ## Counterfactual fairness
