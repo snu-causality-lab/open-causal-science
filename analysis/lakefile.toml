@@ -29,6 +29,10 @@ globs = [
   "OpenCausalScienceAnalysis.Identification.CanonicalDomainReduction",
   "OpenCausalScienceAnalysis.Identification.FiniteProxyIdentification",
   "OpenCausalScienceAnalysis.Identification.TianKernelOperations",
+  "OpenCausalScienceAnalysis.Papers.ChoeEtAl2026.EventTimeRD",
+  "OpenCausalScienceAnalysis.Papers.ChoEtAl2025.PEERPressure",
+  "OpenCausalScienceAnalysis.Papers.KimOhLee2026.RLHFLengthBias",
+  "OpenCausalScienceAnalysis.Papers.KwakEtAl2024.StateConditionedMCTS",
   "OpenCausalScienceAnalysis.Uncertainty.ConformalShapley",
 ]
 

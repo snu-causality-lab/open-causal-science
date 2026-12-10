@@ -14,6 +14,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Carey, Lee and Evans (2024) · Lemma 21](papers/carey-lee-evans-2024-value-of-information.md#lemma-21) | **Verified counterexample** · A copying policy attains the maximum expected utility under the printed condition for nonoptimality. |
 | [Carey, Lee and Evans (2024) · Lemma 26](papers/carey-lee-evans-2024-value-of-information.md#lemma-26) | **Verified counterexample** · A six-vertex graph meets the stated conditions and has neither permitted information-path endpoint. |
 | [Carey, Lee and Evans (2024) · Supplement Theorem LB-2](papers/carey-lee-evans-2024-value-of-information.md#supplement-theorem-lb-2) | **Verified counterexample** · The printed independence condition with an empty exogenous tuple permits deletion that lowers the optimum. |
+| [Cho, Hwang and Lee (2025) · Barlow Twins and mutual-information ordering](papers/cho-et-al-2025-peer-pressure.md#barlow-twins-and-mutual-information) | **Verified counterexample** · A decrease in the population decorrelation loss can accompany a decrease in Gaussian mutual information. |
 | [Correa and Bareinboim (2019) · Lemma 4](papers/correa-bareinboim-2019-statistical-transportability.md#lemma-4-on-a-chain) | **Verified counterexample** · On the chain `K → Z → X` with `C = W = {X}`, the lemma's condition holds for `H = {Z}` and for `H = ∅`, but in both cases `Q[X ‖ H]` differs from `∑_{w∖c} P(w) = P(x)` at some parent value. |
 | [Correa, Tian and Bareinboim (2018) · Definition 8(b), literal wording](papers/correa-tian-bareinboim-2018-selection-adjustment.md#proper-paths-with-joint-treatment) | **Verified counterexample** · For joint treatments, requiring all noncausal paths to be blocked can reject a valid pair. Definition 9 checks proper paths. |
 | [Correa, Tian and Bareinboim (2019) · Theorem 2, necessity](papers/correa-tian-bareinboim-2019-selection-identification.md#where-the-selected-only-rc-procedure-stops) | **Verified counterexample** · RC stops on a six-vertex graph where adjustment using the selected sample recovers the same effect. |
@@ -21,6 +22,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Elahi, Akbari, Etesami, Kiyavash and Thiran (2024) · Lemma 2, eligibility of adjustment variables](papers/elahi-et-al-2024-fast-proxy-experiment-design.md#a-treatment-descendant-in-the-adjustment-set) | **Verified counterexample** · A zero-cost observational cut can adjust for a treatment descendant and give the wrong response, even with interventions restricted to vertices outside the target ancestor set. |
 | [Jeong, Tian and Bareinboim (2022) · Lemma 4, directed blocking implies d-separation](papers/jeong-tian-bareinboim-2022-front-door.md#lemma-4-counterexample) | **Verified counterexample** · A set that intersects every directed path can activate a collider in the causal-path graph. |
 | [Karlsson et al. (2026) · Lemma 1 with covariate-dependent assignment](papers/karlsson-et-al-2026-qr-learner.md#lemma-1-and-covariate-dependent-assignment) | **Verified counterexample** · A stratified randomized trial gives variance 3/4 for Lemma 1’s epsilon and a printed upper bound of 3/5. |
+| [Kwak et al. (2024) · Extension beyond behavior support](papers/kwak-et-al-2024-state-conditioned-mcts.md#behavior-support) | **Verified counterexample** · Support-restricted CSI can hold even though uniformly completing the dropped action coordinate lowers successor reward. |
 | [Lee and Honavar (2016) · Section 4.1.1, six-label bound](papers/lee-honavar-2016-rpcd.md#the-original-construction) | **Verified counterexample** · A 13-item skeleton has an unshielded triple that needs twelve middle-path labels from either endpoint. |
 | [Mokhtarian et al. (2022) · Theorem 1, necessity](papers/mokhtarian-et-al-2022-control-variable-csi.md#when-one-context-graph-is-insufficient) | **Verified counterexample** · Independent roots and a shared outcome mechanism let one context identify the overall effect when a different context graph alone cannot. |
 | [Park and Lee (2026) · Proposition 1, no-conflict test](papers/park-lee-2026-ctf-scb.md#the-proceedings-statements) | **Verified counterexample** · The test can reject an action with a realizable reward. |
@@ -45,9 +47,12 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Carey, Lee and Evans (2024) · Figure 11 and the policy on p. 21](papers/carey-lee-evans-2024-value-of-information.md#figure-11) | **Verified discrepancy** · The displayed utility reads a nonparent, and the blue payoff depends on the source value under the stated reading. |
 | [Chen and Pearl (2013) · Figure 9(c)](papers/chen-pearl-2013-selection-bias-odds-ratio.md#figures) | **Verified discrepancy** · The text describes Figure 9 as free of resilient paths, but Figure 9(c) contains the Type 2 path `X → Y ← W₃ → W₂ → S`. The paper's Theorem 1 therefore rules out Equation 1 for this diagram. |
 | [Chickering (2002) · Figure 2, Step 8, eligible parents](papers/chickering-2002-greedy-equivalence-search.md#eligible-parents-in-step-8) | **Verified discrepancy** · The parent choice for inserting an arrow into `Y` must exclude `Y` itself. |
+| [Cho, Hwang and Lee (2025) · Encoder inputs in Eq. (2) and §4.3](papers/cho-et-al-2025-peer-pressure.md#encoder-inputs) | **Verified discrepancy** · The original and augmented inputs exchange encoders, and the two assignments can induce different feature laws. |
+| [Choe et al. (2026) · Appendix S8, Proposition 1](papers/choe-et-al-2026-event-time-rd.md#appendix-s8-proposition-1-and-lemma-1) | **Verified discrepancy** · The displayed equalities of one-sided potential-outcome mean limits leave their values at the cutoff unrestricted. |
 | [Ghassami, Salehkaleybar, Kiyavash and Bareinboim (2018) · Lemma 1, inequality direction](papers/ghassami-et-al-2018-budgeted-experiment-design.md#the-printed-inequality) | **Verified discrepancy** · The main text reverses the inequality. Supplementary Appendix B proves the increasing direction. |
 | [Hauser and Bühlmann (2014) · Binary coloring construction](papers/hauser-buhlmann-2014-active-learning.md#sufficiency-and-the-binary-coloring-construction) | **Verified discrepancy** · For ω(G) = 4 the largest color has three binary digits, not ⌈log₂ ω(G)⌉ = 2; the two lowest digits still give valid targets. |
 | [Karlsson et al. (2026) · §4.2 and Appendix A.2](papers/karlsson-et-al-2026-qr-learner.md#pseudo-risk-decomposition) | **Verified discrepancy** · The displayed cross term has the opposite sign. |
+| [Kim, Oh and Lee (2026) · Signed inequality in arXiv v1 Appendix E](papers/kim-oh-lee-2026-rlhf-length-bias.md#signed-inequality-in-appendix-e) | **Verified discrepancy** · Under exact length invariance, imposing the inequality on both orders of a content pair forces their scores to agree. |
 | [Kivva et al. (2022) · Example 2, two probabilities](papers/kivva-et-al-2022-general-identifiability.md#the-two-printed-probabilities) | **Verified discrepancy** · The printed probabilities are twice the exact cell masses. The two models still disagree on the target. |
 | [Lam, Andrews and Ramsey (2022) · Supplement Lemma B.8(c), edge count in the proof](papers/lam-et-al-2022-grasp.md#edge-count-in-lemma-b8c) | **Verified discrepancy** · The covered reversal preserves the original DAG’s arrow count. Figure 2 shows that the reinduced DAG can be sparser. |
 | [Lee and Honavar (2016) · Appendix, maximal pivots and the proof of Lemma 5](papers/lee-honavar-2016-rcd-light.md#the-appendix-corrections) | **Verified discrepancy** · The printed maximal-pivot bound reverses its first right-hand argument, and the printed unequal-pivot index uses an absolute difference. |
@@ -75,8 +80,14 @@ We develop these formalizations to reuse results from the causal graph literatur
 - <a name="lee-and-bareinboim-2018-structural-causal-bandits"></a>[Lee and Bareinboim (2018), structural causal bandits](papers/lee-bareinboim-2018-structural-causal-bandits.md)
 - [Lee and Bareinboim (2019), structural causal bandits with non-manipulable variables](papers/lee-bareinboim-2019-scb-non-manipulable.md)
 - [Carey, Lee and Evans (2024), value of information in insoluble decision problems](papers/carey-lee-evans-2024-value-of-information.md)
+- [Kwak et al. (2024), MCTS with state-conditioned action abstraction](papers/kwak-et-al-2024-state-conditioned-mcts.md)
 - [Park and Lee (2026), counterfactual structural causal bandits](papers/park-lee-2026-ctf-scb.md)
 - [Park and Lee (2026), transportability for structural causal bandits](papers/park-lee-2026-scb-transportability.md)
+
+## Causal machine learning
+
+- [Cho, Hwang and Lee (2025), PEER Pressure](papers/cho-et-al-2025-peer-pressure.md)
+- [Kim, Oh and Lee (2026), length bias in RLHF](papers/kim-oh-lee-2026-rlhf-length-bias.md)
 
 ## Counterfactual fairness
 
@@ -244,6 +255,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 ## Treatment effect estimation
 
 - [Arno et al. (2026), Rank-Learner](papers/arno-et-al-2026-rank-learner.md)
+- [Choe et al. (2026), event-time regression discontinuity and the LATT](papers/choe-et-al-2026-event-time-rd.md)
 - [Karlsson et al. (2026), the QR-learner](papers/karlsson-et-al-2026-qr-learner.md)
 
 ## Uncertainty quantification
