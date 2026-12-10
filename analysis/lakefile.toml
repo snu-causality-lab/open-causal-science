@@ -36,6 +36,7 @@ globs = [
   "OpenCausalScienceAnalysis.Papers.HamEtAl2026CFMWorkshops.CFMTrainingSurface",
   "OpenCausalScienceAnalysis.Papers.KimOhLee2026.RLHFLengthBias",
   "OpenCausalScienceAnalysis.Papers.KwakEtAl2024.StateConditionedMCTS",
+  "OpenCausalScienceAnalysis.Papers.LeeHonavar2017KRCIT.RelationalKernelCI",
   "OpenCausalScienceAnalysis.Uncertainty.ConformalShapley",
 ]
 

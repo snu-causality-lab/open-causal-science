@@ -24,6 +24,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Karlsson et al. (2026) · Lemma 1 with covariate-dependent assignment](papers/karlsson-et-al-2026-qr-learner.md#lemma-1-and-covariate-dependent-assignment) | **Verified counterexample** · A stratified randomized trial gives variance 3/4 for Lemma 1’s epsilon and a printed upper bound of 3/5. |
 | [Kwak et al. (2024) · Extension beyond behavior support](papers/kwak-et-al-2024-state-conditioned-mcts.md#behavior-support) | **Verified counterexample** · Support-restricted CSI can hold even though uniformly completing the dropped action coordinate lowers successor reward. |
 | [Lee and Honavar (2016) · Section 4.1.1, six-label bound](papers/lee-honavar-2016-rpcd.md#the-original-construction) | **Verified counterexample** · A 13-item skeleton has an unshielded triple that needs twelve middle-path labels from either endpoint. |
+| [Lee and Honavar (2017) · Section 4.3, Conditions 4 and 5](papers/lee-honavar-2017-krcit.md#section-43-conditions-4-and-5) | **Verified counterexample** · Three identically distributed rows can satisfy the stated pairwise independence conditions and fail to be jointly independent. |
 | [Mokhtarian et al. (2022) · Theorem 1, necessity](papers/mokhtarian-et-al-2022-control-variable-csi.md#when-one-context-graph-is-insufficient) | **Verified counterexample** · Independent roots and a shared outcome mechanism let one context identify the overall effect when a different context graph alone cannot. |
 | [Park and Lee (2026) · Proposition 1, no-conflict test](papers/park-lee-2026-ctf-scb.md#the-proceedings-statements) | **Verified counterexample** · The test can reject an action with a realizable reward. |
 | [Park and Lee (2026) · Proposition 2, equivalent specifications](papers/park-lee-2026-ctf-scb.md#the-proceedings-statements) | **Verified counterexample** · Distinct possibly optimal specifications can be equivalent. |
@@ -117,6 +118,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Colombo and Maathuis (2014), order-independent PC](papers/colombo-maathuis-2014-order-independent-pc.md)
 - [Lee and Honavar (2016), RCD-Light](papers/lee-honavar-2016-rcd-light.md)
 - [Lee and Honavar (2016), relational causal discovery under path semantics](papers/lee-honavar-2016-rpcd.md)
+- [Lee and Honavar (2017), a kernel conditional independence test for relational data](papers/lee-honavar-2017-krcit.md)
 - [Nandy, Hauser and Maathuis (2018), independence maps for ARGES](papers/nandy-hauser-maathuis-2018-arges.md)
 - [Raskutti and Uhler (2018), sparsest permutations](papers/raskutti-uhler-2018-sparsest-permutations.md)
 - [Kocaoglu, Jaber, Shanmugam and Bareinboim (2019), controlled soft interventions](papers/kocaoglu-et-al-2019-controlled-soft-interventions.md)
