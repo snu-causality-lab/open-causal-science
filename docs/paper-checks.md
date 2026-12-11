@@ -25,6 +25,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Kwak et al. (2024) · Extension beyond behavior support](papers/kwak-et-al-2024-state-conditioned-mcts.md#behavior-support) | **Verified counterexample** · Support-restricted CSI can hold even though uniformly completing the dropped action coordinate lowers successor reward. |
 | [Lee and Honavar (2016) · Section 4.1.1, six-label bound](papers/lee-honavar-2016-rpcd.md#the-original-construction) | **Verified counterexample** · A 13-item skeleton has an unshielded triple that needs twelve middle-path labels from either endpoint. |
 | [Lee and Honavar (2017) · Section 4.3, Conditions 4 and 5](papers/lee-honavar-2017-krcit.md#section-43-conditions-4-and-5) | **Verified counterexample** · Three identically distributed rows can satisfy the stated pairwise independence conditions and fail to be jointly independent. |
+| [Lindgren et al. (2018) · Theorem 11](papers/lindgren-et-al-2018-sparse-intervention-design.md#counterexample-to-the-printed-factor) | **Verified counterexample** · With 37 vertices and target size three, Algorithm 2 uses two targets while the optimum is one and the printed factor is $73/37$. |
 | [Mokhtarian et al. (2022) · Theorem 1, necessity](papers/mokhtarian-et-al-2022-control-variable-csi.md#when-one-context-graph-is-insufficient) | **Verified counterexample** · Independent roots and a shared outcome mechanism let one context identify the overall effect when a different context graph alone cannot. |
 | [Park and Lee (2026) · Proposition 1, no-conflict test](papers/park-lee-2026-ctf-scb.md#the-proceedings-statements) | **Verified counterexample** · The test can reject an action with a realizable reward. |
 | [Park and Lee (2026) · Proposition 2, equivalent specifications](papers/park-lee-2026-ctf-scb.md#the-proceedings-statements) | **Verified counterexample** · Distinct possibly optimal specifications can be equivalent. |
@@ -51,7 +52,10 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Cho, Hwang and Lee (2025) · Encoder inputs in Eq. (2) and §4.3](papers/cho-et-al-2025-peer-pressure.md#encoder-inputs) | **Verified discrepancy** · The original and augmented inputs exchange encoders, and the two assignments can induce different feature laws. |
 | [Choe et al. (2026) · Appendix S8, Proposition 1](papers/choe-et-al-2026-event-time-rd.md#appendix-s8-proposition-1-and-lemma-1) | **Verified discrepancy** · The displayed equalities of one-sided potential-outcome mean limits leave their values at the cutoff unrestricted. |
 | [Ghassami, Salehkaleybar, Kiyavash and Bareinboim (2018) · Lemma 1, inequality direction](papers/ghassami-et-al-2018-budgeted-experiment-design.md#the-printed-inequality) | **Verified discrepancy** · The main text reverses the inequality. Supplementary Appendix B proves the increasing direction. |
+| [Hauser and Bühlmann (2014) · Figure 3(c), second score row](papers/hauser-buhlmann-2014-active-learning.md#optsingle-and-figure-3) | **Verified discrepancy** · The printed row overcounts remaining lines by one for every candidate vertex. |
 | [Hauser and Bühlmann (2014) · Binary coloring construction](papers/hauser-buhlmann-2014-active-learning.md#sufficiency-and-the-binary-coloring-construction) | **Verified discrepancy** · For ω(G) = 4 the largest color has three binary digits, not ⌈log₂ ω(G)⌉ = 2; the two lowest digits still give valid targets. |
+| [He and Geng (2008) · Table 5](papers/he-geng-2008-active-learning.md#figure-3-and-tables-36) | **Verified discrepancy** · The listed sizes give natural-log entropy about 1.3580 for targeting vertex 4, compared with the printed 1.3480. |
+| [He and Geng (2008) · Table 7](papers/he-geng-2008-active-learning.md#the-tree-component-and-table-7) | **Verified discrepancy** · The tree formula preceding the table omits the outcome in which the target itself is the root. |
 | [Karlsson et al. (2026) · §4.2 and Appendix A.2](papers/karlsson-et-al-2026-qr-learner.md#pseudo-risk-decomposition) | **Verified discrepancy** · The displayed cross term has the opposite sign. |
 | [Kim, Oh and Lee (2026) · Signed inequality in arXiv v1 Appendix E](papers/kim-oh-lee-2026-rlhf-length-bias.md#signed-inequality-in-appendix-e) | **Verified discrepancy** · Under exact length invariance, imposing the inequality on both orders of a content pair forces their scores to agree. |
 | [Kivva et al. (2022) · Example 2, two probabilities](papers/kivva-et-al-2022-general-identifiability.md#the-two-printed-probabilities) | **Verified discrepancy** · The printed probabilities are twice the exact cell masses. The two models still disagree on the target. |
@@ -136,12 +140,15 @@ We develop these formalizations to reuse results from the causal graph literatur
 
 ## Experimental design
 
+- [He and Geng (2008), active learning with intervention experiments](papers/he-geng-2008-active-learning.md)
 - [Hauser and Bühlmann (2012), interventional Markov equivalence](papers/hauser-buhlmann-2012-interventional-equivalence.md)
 - [Hyttinen, Eberhardt and Hoyer (2013), experiment selection for causal discovery](papers/hyttinen-eberhardt-hoyer-2013-experiment-selection.md)
 - [Hauser and Bühlmann (2014), two optimal strategies for active learning](papers/hauser-buhlmann-2014-active-learning.md)
 - [Kocaoglu, Dimakis and Vishwanath (2017), cost-optimal learning of causal graphs](papers/kocaoglu-et-al-2017-cost-optimal-graph-learning.md)
 - [Kocaoglu, Shanmugam and Bareinboim (2017), experimental design with latent variables](papers/kocaoglu-et-al-2017-latent-experimental-design.md)
 - [Ghassami, Salehkaleybar, Kiyavash and Bareinboim (2018), budgeted experiment design](papers/ghassami-et-al-2018-budgeted-experiment-design.md)
+- [Lindgren et al. (2018), sparse intervention design](papers/lindgren-et-al-2018-sparse-intervention-design.md)
+- [Choo, Shiragur and Bhattacharyya (2022), verification of causal DAGs](papers/choo-shiragur-bhattacharyya-2022-dag-verification.md)
 - [Elahi, Akbari, Etesami, Kiyavash and Thiran (2024), fast proxy experiment design](papers/elahi-et-al-2024-fast-proxy-experiment-design.md)
 - [Akbari, Etesami and Kiyavash (2025), optimal experiment design](papers/akbari-et-al-2025-optimal-experiment-design.md)
 

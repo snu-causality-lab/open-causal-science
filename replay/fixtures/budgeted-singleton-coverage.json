@@ -1,0 +1,117 @@
+{
+    "denominator": 3,
+    "edges": [
+        [
+            0,
+            1
+        ],
+        [
+            1,
+            2
+        ]
+    ],
+    "expected": [
+        {
+            "numerator": 0,
+            "per_root_counts": [
+                0,
+                0,
+                0
+            ],
+            "targets": []
+        },
+        {
+            "numerator": 4,
+            "per_root_counts": [
+                2,
+                1,
+                1
+            ],
+            "targets": [
+                0
+            ]
+        },
+        {
+            "numerator": 6,
+            "per_root_counts": [
+                2,
+                2,
+                2
+            ],
+            "targets": [
+                1
+            ]
+        },
+        {
+            "numerator": 6,
+            "per_root_counts": [
+                2,
+                2,
+                2
+            ],
+            "targets": [
+                0,
+                1
+            ]
+        },
+        {
+            "numerator": 4,
+            "per_root_counts": [
+                1,
+                1,
+                2
+            ],
+            "targets": [
+                2
+            ]
+        },
+        {
+            "numerator": 6,
+            "per_root_counts": [
+                2,
+                2,
+                2
+            ],
+            "targets": [
+                0,
+                2
+            ]
+        },
+        {
+            "numerator": 6,
+            "per_root_counts": [
+                2,
+                2,
+                2
+            ],
+            "targets": [
+                1,
+                2
+            ]
+        },
+        {
+            "numerator": 6,
+            "per_root_counts": [
+                2,
+                2,
+                2
+            ],
+            "targets": [
+                0,
+                1,
+                2
+            ]
+        }
+    ],
+    "id": "ghassami-et-al-2018-3-path",
+    "truth_roots": [
+        0,
+        1,
+        2
+    ],
+    "vertices": [
+        0,
+        1,
+        2
+    ]
+}

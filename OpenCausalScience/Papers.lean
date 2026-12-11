@@ -367,3 +367,11 @@ public import OpenCausalScience.Papers.VanDerZanderEtAl2015.Examples
 public import OpenCausalScience.Papers.FoygelEtAl2012.HalfTrekCriterion
 public import OpenCausalScience.Papers.FoygelEtAl2012.MaxFlow
 public import OpenCausalScience.Papers.FoygelEtAl2012.Examples
+public import OpenCausalScience.Papers.HeGeng2008.SingletonPartitions
+public import OpenCausalScience.Papers.HauserBuhlmann2014.OptSingle
+public import OpenCausalScience.Papers.HauserBuhlmann2014.Figure3
+public import OpenCausalScience.Papers.ChooEtAl2022.AtomicVerification
+public import OpenCausalScience.Papers.ChooEtAl2022.WeightedStar
+public import OpenCausalScience.Papers.GhassamiEtAl2018.SingletonCoverage
+public import OpenCausalScience.Papers.WienobstEtAl2023.InterventionalComponentProduct
+public import OpenCausalScience.Papers.LindgrenEtAl2018.SparseDesign

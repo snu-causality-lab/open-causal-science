@@ -1,0 +1,76 @@
+{
+    "algorithm_2": {
+        "color_class_sizes": [
+            1,
+            1
+        ],
+        "count": 2,
+        "minimum_cover": [
+            0,
+            1
+        ],
+        "targets": [
+            [
+                0
+            ],
+            [
+                1
+            ]
+        ]
+    },
+    "edges": [
+        [
+            0,
+            1
+        ],
+        [
+            0,
+            2
+        ],
+        [
+            0,
+            3
+        ],
+        [
+            1,
+            4
+        ],
+        [
+            1,
+            5
+        ]
+    ],
+    "max_degree": 3,
+    "nonisolated_vertices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    "optimum": {
+        "count": 1,
+        "targets": [
+            [
+                0,
+                4,
+                5
+            ]
+        ]
+    },
+    "printed_theorem_11": {
+        "bound_holds": false,
+        "factor_denominator": 37,
+        "factor_numerator": 73
+    },
+    "support_based_bounds": {
+        "ceiling_plus_rounding_count": 2,
+        "factor_denominator": 6,
+        "factor_using_color_count_numerator": 18,
+        "factor_using_max_degree_numerator": 42,
+        "floor_count": 2
+    },
+    "target_limit": 3,
+    "vertex_count": 37
+}

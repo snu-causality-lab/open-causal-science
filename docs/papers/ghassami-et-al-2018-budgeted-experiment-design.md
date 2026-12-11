@@ -40,6 +40,37 @@ has exactly the two displayed candidate edge functions.
 experiment, which gives means 0 and 1 over the two true DAGs.
 `printed_inequality_fails` records the resulting counterexample.
 
-The general proof uses feasible DAGs. Connecting this semantic count
-to the paper's Meek algorithm and verifying the union identity in
-Lemma 2 and submodularity in Theorem 1 remain separate.
+## Singleton union and diminishing returns
+
+Lemma 2 states that the extra orientations found with the singleton
+experiments indexed by $I_1 \cup I_2$ equal the union of orientations found
+with those indexed by $I_1$ and those indexed by $I_2$. Each selected
+vertex is randomized in its own experiment, with an observational regime.
+[Eq. (1), §2](https://proceedings.mlr.press/v80/ghassami18a/ghassami18a.pdf#page=3) ·
+[Lemma 2 and Theorem 1, §3](https://proceedings.mlr.press/v80/ghassami18a/ghassami18a.pdf#page=4) ·
+[Supplementary Appendix C](https://proceedings.mlr.press/v80/ghassami18a/ghassami18a-supp.pdf#page=1)
+
+[SingletonCoverage.lean](../../OpenCausalScience/Papers/GhassamiEtAl2018/SingletonCoverage.lean)
+expresses this union pointwise as a Boolean disjunction. Monotonicity
+proves that every edge resolved by either list is resolved by the union
+(`resolved_union_included`). Given the full identity, `direction_count_diminishing_returns_of_union`
+proves diminishing returns for one true DAG.
+`direction_count_sum_diminishing_returns_of_union` sums the inequalities over
+the class. Equation (1)'s common positive denominator gives the corresponding
+inequality for the uniform mean on a nonempty observational class.
+
+For the path 0 — 1 — 2, the three possible true DAGs orient the edges away
+from roots 0, 1, and 2. `path_union` verifies the identity for all 64 ordered
+pairs of target sets, each true DAG, and each ordered vertex pair using
+the exact cut-signature count. The singleton scores by true root are
+`[2,1,1]`, `[2,2,2]`, and `[1,1,2]` when targeting 0, 1, and 2,
+respectively. The uniform means are $4/3, 2, 4/3$; the empty design
+scores 0 and every pair of targets scores 2. `path_numerators` checks
+every numerator with denominator 3. `path_diminishing_returns` checks
+the marginal inequality for all nested target sets and additional vertices.
+[Replay](../../replay/BudgetedSingletonCoverage.lean) ·
+[Machine-readable results](../../replay/fixtures/budgeted-singleton-coverage.json)
+
+The reverse inclusion in Lemma 2 for general graphs and equality with the
+paper's Meek closure remain open. The Lean implication from the union identity to
+submodularity does not depend on a Meek implementation.

@@ -56,6 +56,19 @@ availability, input restrictions, and release coverage.
 | `enumerate_tian_constraints` | Finite-factor equalities in Figure 1(a) and the district extraction in Figure 3. | The recursive generator in §4.2. [Tian–Pearl](papers/tian-pearl-2002-verma-constraints.md) |
 | `orient_fci_skeleton` | Individual R0–R10 soundness, finite saturation for sound endpoint actions, and preservation of unshielded colliders under the stated completion rules. | Correspondence to CGA's R0–R10 scanner and full invariant-mark completeness. [Zhang](papers/zhang-2008-fci-orientation-rules.md) |
 
+## Active causal discovery fixtures
+
+The fixtures give the expected outputs for perfect graphical interventions under each paper's stated assumptions. Build OCS, then run the named Lean exporter in `replay/` with `lake env lean`.
+
+| Result | Fixture and proof scope |
+| --- | --- |
+| He–Geng singleton outcomes | `HeGengSingleton.lean` gives DAG blocks, maxima, and exact entropy inputs for Figures 1–4 and Tables 3–7. [Paper record](papers/he-geng-2008-active-learning.md) · [JSON](../replay/fixtures/he-geng-singleton.json) |
+| Hauser–Bühlmann OptSingle | `OptSingleFigure3.lean` gives minimax remaining line counts and the targets for Figure 3. The paper record identifies the middle-row discrepancy and distinguishes OptUnb's clique objective. [Paper record](papers/hauser-buhlmann-2014-active-learning.md) · [JSON](../replay/fixtures/opt-single-figure3.json) |
+| Choo et al. atomic DAG verification | `ActiveVerificationAndComponentProduct.lean` gives the four-vertex star and cardinality, weight, and affine-weight optima. The general graphical proof connects full verification and minimum vertex cover. [Paper record](papers/choo-shiragur-bhattacharyya-2022-dag-verification.md) · [JSON](../replay/fixtures/active-verification-and-component-product.json) |
+| Ghassami et al. singleton coverage | `BudgetedSingletonCoverage.lean` gives the exact Eq. (1) numerators for a three-vertex path. The general submodularity proof uses the singleton union identity as a premise. [Paper record](papers/ghassami-et-al-2018-budgeted-experiment-design.md) · [JSON](../replay/fixtures/budgeted-singleton-coverage.json) |
+| Wienöbst et al. interventional component count | `ActiveVerificationAndComponentProduct.lean` gives the blocks of two and four DAGs on a path plus a separate edge and reproduces their component products. [Paper record](papers/wienobst-et-al-2023-clique-picking.md) · [JSON](../replay/fixtures/active-verification-and-component-product.json) |
+| Lindgren et al. sparse designs | `LindgrenSparseDesign.lean` gives Algorithm 2's two targets, the exact one-target optimum, and the failure of the printed $73/37$ factor. The general count bounds use the nonisolated support. [Paper record](papers/lindgren-et-al-2018-sparse-intervention-design.md) · [JSON](../replay/fixtures/lindgren-sparse-design.json) |
+
 ## Compare the m-separation examples
 
 To reproduce the m-separation and DAG comparisons, use [OCS revision `fb922937`](https://github.com/snu-causality-lab/open-causal-science/tree/fb92293741a2aac754c07193eb369d995d28745b) and its pinned Lean toolchain.
