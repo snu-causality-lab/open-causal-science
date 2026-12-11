@@ -1,0 +1,60 @@
+{
+    "cases": [
+        {
+            "has_unresolved_clique": true,
+            "id": "ordinary_round",
+            "round_index": 0,
+            "rounds": 2,
+            "targets": [
+                "A",
+                "B",
+                "C"
+            ]
+        },
+        {
+            "has_unresolved_clique": true,
+            "id": "final_round_with_unresolved_clique",
+            "round_index": 1,
+            "rounds": 2,
+            "targets": [
+                "A",
+                "B",
+                "C"
+            ]
+        },
+        {
+            "has_unresolved_clique": false,
+            "id": "final_round_with_no_lines",
+            "round_index": 1,
+            "rounds": 2,
+            "targets": []
+        },
+        {
+            "has_unresolved_clique": false,
+            "id": "invalid_round_index",
+            "round_index": 1,
+            "rounds": 1,
+            "targets": null
+        }
+    ],
+    "clique_edges": [
+        [
+            "A",
+            "B"
+        ],
+        [
+            "A",
+            "C"
+        ],
+        [
+            "B",
+            "C"
+        ]
+    ],
+    "target_semantics": "separate_singletons",
+    "vertices": [
+        "A",
+        "B",
+        "C"
+    ]
+}

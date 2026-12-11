@@ -1,0 +1,129 @@
+{
+    "budget": 2,
+    "dag_count": 6,
+    "final_block_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+    ],
+    "mass_denominator": 6,
+    "max_target_size": 2,
+    "rounds": [
+        {
+            "candidates": [
+                {
+                    "block_counts": [
+                        1,
+                        1,
+                        2,
+                        2
+                    ],
+                    "entropy_key": 16,
+                    "target": [
+                        "A",
+                        "B"
+                    ]
+                },
+                {
+                    "block_counts": [
+                        1,
+                        1,
+                        2,
+                        2
+                    ],
+                    "entropy_key": 16,
+                    "target": [
+                        "A"
+                    ]
+                },
+                {
+                    "block_counts": [
+                        1,
+                        1,
+                        2,
+                        2
+                    ],
+                    "entropy_key": 16,
+                    "target": [
+                        "C"
+                    ]
+                }
+            ],
+            "selected_before": [],
+            "winner": [
+                "A",
+                "B"
+            ]
+        },
+        {
+            "candidates": [
+                {
+                    "block_counts": [
+                        1,
+                        1,
+                        1,
+                        1,
+                        1,
+                        1
+                    ],
+                    "entropy_key": 1,
+                    "target": [
+                        "A"
+                    ]
+                },
+                {
+                    "block_counts": [
+                        1,
+                        1,
+                        2,
+                        2
+                    ],
+                    "entropy_key": 16,
+                    "target": [
+                        "C"
+                    ]
+                }
+            ],
+            "selected_before": [
+                [
+                    "A",
+                    "B"
+                ]
+            ],
+            "winner": [
+                "A"
+            ]
+        }
+    ],
+    "selected": [
+        [
+            "A",
+            "B"
+        ],
+        [
+            "A"
+        ]
+    ],
+    "undirected": [
+        [
+            "A",
+            "B"
+        ],
+        [
+            "A",
+            "C"
+        ],
+        [
+            "B",
+            "C"
+        ]
+    ],
+    "vertices": [
+        "A",
+        "B",
+        "C"
+    ]
+}

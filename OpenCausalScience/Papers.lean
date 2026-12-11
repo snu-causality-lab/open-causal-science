@@ -375,3 +375,8 @@ public import OpenCausalScience.Papers.ChooEtAl2022.WeightedStar
 public import OpenCausalScience.Papers.GhassamiEtAl2018.SingletonCoverage
 public import OpenCausalScience.Papers.WienobstEtAl2023.InterventionalComponentProduct
 public import OpenCausalScience.Papers.LindgrenEtAl2018.SparseDesign
+public import OpenCausalScience.Papers.SussexEtAl2021.BatchEntropy
+public import OpenCausalScience.Papers.ChooShiragur2023RAdaptivity.SingleCliqueRound
+public import OpenCausalScience.Papers.KocaogluEtAl2017Latent.AdjacentTests
+public import OpenCausalScience.Papers.AddankiEtAl2020.StrongSeparation
+public import OpenCausalScience.Papers.AddankiEtAl2020.PColliders

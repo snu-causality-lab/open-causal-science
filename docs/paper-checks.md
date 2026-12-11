@@ -148,7 +148,10 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Kocaoglu, Shanmugam and Bareinboim (2017), experimental design with latent variables](papers/kocaoglu-et-al-2017-latent-experimental-design.md)
 - [Ghassami, Salehkaleybar, Kiyavash and Bareinboim (2018), budgeted experiment design](papers/ghassami-et-al-2018-budgeted-experiment-design.md)
 - [Lindgren et al. (2018), sparse intervention design](papers/lindgren-et-al-2018-sparse-intervention-design.md)
+- [Addanki et al. (2020), intervention incidence and p-colliders](papers/addanki-et-al-2020-cost-aware-latent-design.md)
+- [Sussex, Uhler and Krause (2021), batch entropy for causal discovery](papers/sussex-et-al-2021-batch-entropy.md)
 - [Choo, Shiragur and Bhattacharyya (2022), verification of causal DAGs](papers/choo-shiragur-bhattacharyya-2022-dag-verification.md)
+- [Choo and Shiragur (2023), $r$-adaptive causal discovery](papers/choo-shiragur-2023-r-adaptive-search.md)
 - [Elahi, Akbari, Etesami, Kiyavash and Thiran (2024), fast proxy experiment design](papers/elahi-et-al-2024-fast-proxy-experiment-design.md)
 - [Akbari, Etesami and Kiyavash (2025), optimal experiment design](papers/akbari-et-al-2025-optimal-experiment-design.md)
 

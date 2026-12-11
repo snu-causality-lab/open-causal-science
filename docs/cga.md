@@ -60,6 +60,8 @@ availability, input restrictions, and release coverage.
 
 The fixtures give the expected outputs for perfect graphical interventions under each paper's stated assumptions. Build OCS, then run the named Lean exporter in `replay/` with `lake env lean`.
 
+The [follow-up proof scope](active-discovery-followup.md) records the remaining CGA graph contracts, reusable Lean results, and proof obligations.
+
 | Result | Fixture and proof scope |
 | --- | --- |
 | He–Geng singleton outcomes | `HeGengSingleton.lean` gives DAG blocks, maxima, and exact entropy inputs for Figures 1–4 and Tables 3–7. [Paper record](papers/he-geng-2008-active-learning.md) · [JSON](../replay/fixtures/he-geng-singleton.json) |
