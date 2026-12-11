@@ -60,6 +60,7 @@ corresponds to roots in the branch entered from that parent.
 The table includes the root singleton in every denominator of four.
 The preceding formula sums only over branches, so its list of masses
 needs this additional term to match the table.
+[Tree entropy formula, p. 2536](https://www.jmlr.org/papers/volume9/he08a/he08a.pdf#page=14)
 
 `figure2_tree_is_exact_enumeration`, `tree_keys_match_cut_skeletons`,
 `table7_outcomes`, and `table7_target_root_singletons` check the

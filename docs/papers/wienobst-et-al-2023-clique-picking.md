@@ -49,12 +49,12 @@ count of permutations avoiding forbidden prefixes.
 ## Interventional component product
 
 For a valid $\mathcal I$-essential graph under a conservative target
-family, Proposition 4 gives a chordal undirected component decomposition.
-Each DAG is assembled from independent acyclic moral orientations of
-the components and the fixed arrows. The product formula preceding
-Theorem 5 multiplies the numbers of such orientations. Theorem 5 also
-states the polynomial counting time and linear sampling time after
-preprocessing. [Proposition 4](https://www.jmlr.org/papers/volume24/22-0495/22-0495.pdf#page=8) · [Theorem 5](https://www.jmlr.org/papers/volume24/22-0495/22-0495.pdf#page=9)
+family, Proposition 4 cites Hauser and Bühlmann (2012) for the chordal
+undirected component decomposition. Each DAG is assembled from independent
+acyclic moral orientations of the components and the fixed arrows. The
+product formula preceding Theorem 5 multiplies the numbers of such
+orientations. Theorem 5 states polynomial-time counting and linear-time
+uniform sampling after preprocessing. [Proposition 4](https://www.jmlr.org/papers/volume24/22-0495/22-0495.pdf#page=8) · [Theorem 5](https://www.jmlr.org/papers/volume24/22-0495/22-0495.pdf#page=9)
 
 [InterventionalComponentProduct.lean](../../OpenCausalScience/Papers/WienobstEtAl2023/InterventionalComponentProduct.lean)
 proves the product count for distinct DAG extensions given the

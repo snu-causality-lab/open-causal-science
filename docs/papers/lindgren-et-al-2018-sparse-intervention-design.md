@@ -55,9 +55,10 @@ $$
  m\le\left(1+\frac{k(\Delta+1)(\chi-1)}{n_+}\right)\mathrm{OPT}
  \le\left(1+\frac{k(\Delta+1)\Delta}{n_+}\right)\mathrm{OPT}.
 $$
-The last inequality uses $\chi\le\Delta+1$. An edgeless graph needs zero
-targets. These are separate bounds derived from the cover and rounding
-arguments. The finite example attains the additive and floor-count bounds.
+The last inequality uses $\chi\le\Delta+1$. It recovers the printed factor
+when every vertex is nonisolated, since $n_+=n$ in that case. An edgeless
+graph needs zero targets. The finite example attains the additive and
+floor-count bounds.
 
 ## Lean scope and replay
 
@@ -68,9 +69,10 @@ proves `cover_size_le_target_capacity`,
 `block_count_le_ceiling_add`, `block_count_le_opt_add`,
 `support_ratio_bound`, and `support_max_degree_ratio_bound`. The ratio
 theorems use the support inequality as a hypothesis and clear the
-denominator. The module checks the graph and target counts on this fixture. Minimum-cover and optimal-coloring
-implementations, their running times, and Corollary 12 are outside this
-formalization. [Graph-separating design and universal identification](kocaoglu-et-al-2017-cost-optimal-graph-learning.md)
+denominator. The maximum-degree version also assumes the coloring bound.
+The module checks the elimination order and target counts for this fixture.
+Minimum-cover and optimal-coloring implementations, their running times,
+and Corollary 12 are outside this formalization. [Graph-separating design and universal identification](kocaoglu-et-al-2017-cost-optimal-graph-learning.md)
 
 ```sh
 lake build OpenCausalScience.Papers.LindgrenEtAl2018.SparseDesign

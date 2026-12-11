@@ -9,9 +9,11 @@ equivalence class. An ideal intervention identifies the orientation of
 each edge with exactly one endpoint targeted. Theorem 9 characterizes
 verification by cuts of the proposed DAG's covered edges that are still
 undirected. Theorem 11 minimizes the number of singleton interventions
-by a minimum vertex cover, and Theorem 13 uses a minimum-weight cover
-with atomic vertex cost $\alpha w(v)+\beta$ from Eq. (1).
-[NeurIPS 2022, §3.1, DOI 10.52202/068431-0929](https://proceedings.neurips.cc/paper_files/paper/2022/hash/5340b0c0b76dc0115f5cc91c20c1251d-Abstract-Conference.html)
+by a minimum vertex cover. Theorem 13 states polynomial-time optimization
+of Eq. (1), with $\alpha,\beta\ge 0$. Its proof uses a minimum-weight
+cover with atomic vertex cost $\alpha w(v)+\beta$.
+[NeurIPS 2022, §3.1](https://proceedings.neurips.cc/paper_files/paper/2022/file/5340b0c0b76dc0115f5cc91c20c1251d-Paper-Conference.pdf#page=6) ·
+[Eq. (1) and Theorem 13](https://proceedings.neurips.cc/paper_files/paper/2022/file/5340b0c0b76dc0115f5cc91c20c1251d-Paper-Conference.pdf#page=7)
 
 ## Covered edges and verification
 
