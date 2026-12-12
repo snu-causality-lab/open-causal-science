@@ -1,0 +1,257 @@
+{
+    "source": "R-86 (May 2022), Algorithms 1\u20132 and Figures 4(b\u2013c), 5(a)",
+    "graphs": {
+        "figure_5a": {
+            "visible_directed": [
+                [
+                    "E",
+                    "Y"
+                ],
+                [
+                    "F",
+                    "Y"
+                ]
+            ],
+            "vertices": [
+                "A",
+                "B",
+                "C",
+                "E",
+                "F",
+                "G",
+                "Y"
+            ],
+            "edges": [
+                [
+                    "A",
+                    "circle",
+                    "B",
+                    "circle"
+                ],
+                [
+                    "B",
+                    "circle",
+                    "E",
+                    "arrow"
+                ],
+                [
+                    "B",
+                    "circle",
+                    "F",
+                    "arrow"
+                ],
+                [
+                    "B",
+                    "tail",
+                    "Y",
+                    "arrow"
+                ],
+                [
+                    "C",
+                    "circle",
+                    "E",
+                    "arrow"
+                ],
+                [
+                    "E",
+                    "arrow",
+                    "F",
+                    "circle"
+                ],
+                [
+                    "E",
+                    "arrow",
+                    "G",
+                    "circle"
+                ],
+                [
+                    "E",
+                    "tail",
+                    "Y",
+                    "arrow"
+                ],
+                [
+                    "F",
+                    "arrow",
+                    "G",
+                    "circle"
+                ],
+                [
+                    "F",
+                    "tail",
+                    "Y",
+                    "arrow"
+                ]
+            ]
+        },
+        "figure_4b": {
+            "visible_directed": [
+                [
+                    "Z",
+                    "Y"
+                ]
+            ],
+            "vertices": [
+                "W",
+                "T",
+                "X",
+                "Z",
+                "Y"
+            ],
+            "edges": [
+                [
+                    "W",
+                    "circle",
+                    "X",
+                    "arrow"
+                ],
+                [
+                    "W",
+                    "circle",
+                    "Z",
+                    "arrow"
+                ],
+                [
+                    "W",
+                    "tail",
+                    "Y",
+                    "arrow"
+                ],
+                [
+                    "T",
+                    "circle",
+                    "X",
+                    "arrow"
+                ],
+                [
+                    "T",
+                    "circle",
+                    "Z",
+                    "arrow"
+                ],
+                [
+                    "X",
+                    "circle",
+                    "Z",
+                    "circle"
+                ],
+                [
+                    "Z",
+                    "tail",
+                    "Y",
+                    "arrow"
+                ]
+            ]
+        }
+    },
+    "figure_4c_model_pair": {
+        "reduced_joint": [
+            {
+                "numerator": 1,
+                "denominator": 4
+            },
+            {
+                "numerator": 3,
+                "denominator": 16
+            }
+        ],
+        "conditional": [
+            {
+                "numerator": 1,
+                "denominator": 2
+            },
+            {
+                "numerator": 3,
+                "denominator": 8
+            }
+        ],
+        "assignment": {
+            "Z": 0,
+            "Y": 1,
+            "X": 0
+        }
+    },
+    "cases": [
+        {
+            "stage": "action_exchange",
+            "query": {
+                "outcomes": [
+                    "Y"
+                ],
+                "interventions": [
+                    "X"
+                ],
+                "conditioned_on": [
+                    "Z"
+                ]
+            },
+            "graph": "figure_4b",
+            "definite_connecting_path": [
+                "X",
+                "W",
+                "Y"
+            ],
+            "blocked_exchange": [
+                "X"
+            ]
+        },
+        {
+            "stage": "normalization",
+            "singleton_a_exchangeable": true,
+            "query": {
+                "outcomes": [
+                    "Y"
+                ],
+                "interventions": [
+                    "A",
+                    "F"
+                ],
+                "conditioned_on": [
+                    "B",
+                    "E"
+                ]
+            },
+            "observation_to_action": [
+                "E"
+            ],
+            "graph": "figure_5a",
+            "evidence_bucket_retained": true,
+            "action_to_observation": [
+                "A"
+            ]
+        },
+        {
+            "terminal_target_vertices": [
+                "C",
+                "E",
+                "F",
+                "G"
+            ],
+            "terminal_kernel_vertices": [
+                "A",
+                "B",
+                "C",
+                "E",
+                "F",
+                "G"
+            ],
+            "stage": "marginal_idp",
+            "reduced_joint_targets": [
+                "C",
+                "Y"
+            ],
+            "query": {
+                "outcomes": [
+                    "Y"
+                ],
+                "interventions": [
+                    "B"
+                ],
+                "conditioned_on": [
+                    "C"
+                ]
+            },
+            "graph": "figure_5a"
+        }
+    ]
+}

@@ -1922,6 +1922,7 @@ open OpenCausalScience.Papers.VermaPearl1990.ExecutableQuery
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure5.phase_two_blocking_edge
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure5.phase_three
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure5.phase_three_denominators
+#print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure5.alternate_query_idp_failure_frame
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure5.example4_conditional_effect
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure4C.visibility_labels
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure4C.cidp_fails_at_line_seven
@@ -2312,3 +2313,29 @@ open OpenCausalScience.Papers.VermaPearl1990.ExecutableQuery
 #print axioms OpenCausalScience.Papers.YvernesEtAl2025.RuleThreeMonotonicity.mutilate_edge_subgraph
 #print axioms OpenCausalScience.Papers.YvernesEtAl2025.RuleThreeMonotonicity.rule_three_edge_subgraph
 #print axioms OpenCausalScience.Papers.YvernesEtAl2025.RuleThreeMonotonicity.rule_three_walk_connected_mono
+
+#print axioms OpenCausalScience.Papers.RibeiroEtAl2024.AnchorFCI.target_arrowhead_of_nonancestry
+#print axioms OpenCausalScience.Papers.RibeiroEtAl2024.AnchorFCI.ancestral_conditioning_allowed
+#print axioms OpenCausalScience.Papers.RibeiroEtAl2024.AnchorFCI.majority_equivalences
+#print axioms OpenCausalScience.Papers.RibeiroEtAl2024.AnchorFCI.no_votes_contrast
+#print axioms OpenCausalScience.Papers.RibeiroEtAl2024.AnchorFCI.Figure1.cross_edges_and_nonancestry
+#print axioms OpenCausalScience.Papers.RibeiroEtAl2024.AnchorFCI.Figure1.exact_oracle_votes
+#print axioms OpenCausalScience.Papers.RibeiroEtAl2024.AnchorFCI.Figure1.exact_oracle_anchor_pairs
+#print axioms OpenCausalScience.Papers.RibeiroEtAl2024.AnchorFCI.repeated_separator_contrast
+
+#print axioms OpenCausalScience.Papers.RibeiroHeider2026.CompatibilityScore.frechet_bounds_conjunction
+#print axioms OpenCausalScience.Papers.RibeiroHeider2026.CompatibilityScore.condition_on_certain_common
+#print axioms OpenCausalScience.Papers.RibeiroHeider2026.CompatibilityScore.comparison_score_empty
+#print axioms OpenCausalScience.Papers.RibeiroHeider2026.CompatibilityScore.example_one_order_zero
+#print axioms OpenCausalScience.Papers.RibeiroHeider2026.CompatibilityScore.example_one_order_one
+#print axioms OpenCausalScience.Papers.RibeiroHeider2026.CompatibilityScore.example_one_order_two
+#print axioms OpenCausalScience.Papers.RibeiroHeider2026.CompatibilityScore.figure_one_straightforward
+
+#print axioms OpenCausalScience.Papers.DaSilvaEtAl2026.ExpertFeedback.response_mass_normalized
+#print axioms OpenCausalScience.Papers.DaSilvaEtAl2026.ExpertFeedback.likelihood_eq_counts
+#print axioms OpenCausalScience.Papers.DaSilvaEtAl2026.ExpertFeedback.posterior_normalized
+#print axioms OpenCausalScience.Papers.DaSilvaEtAl2026.ExpertFeedback.prior_predictive_normalized
+#print axioms OpenCausalScience.Papers.DaSilvaEtAl2026.ExpertFeedback.conflicting_feedback_example
+#print axioms OpenCausalScience.Papers.DaSilvaEtAl2026.ExpertFeedback.no_edge_feedback_example
+#print axioms OpenCausalScience.Papers.DaSilvaEtAl2026.ExpertFeedback.four_graph_example
+#print axioms OpenCausalScience.Papers.DaSilvaEtAl2026.ExpertFeedback.next_answer_example

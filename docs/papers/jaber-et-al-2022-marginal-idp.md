@@ -77,6 +77,27 @@ separation test. Visibility labels come from the drawing and are kept in
 manipulated and induced subgraphs.
 [R-86, Definitions 3 and 5 and Proposition 2](https://causalai.net/r86.pdf#page=5)
 
+## Author implementation and finite comparison
+
+The author-maintained PAGId package follows both bucket-exchange phases
+and normalizes the joint returned by marginal IDP. Its `Rule2` applies
+the upper manipulation first. Its lower manipulation calls `pcalg`
+to assess visibility on that intermediate graph and deletes visible
+outgoing arrows. It leaves the invisible directed edges in place.
+The R-86 test used here and in CGA keeps the original PAG's visibility
+labels and turns invisible outgoing arrows into bidirected edges.
+The source implementations therefore use different marked graphs.
+[PAGId, CIDP](https://github.com/adele/PAGId/blob/9e81dc214dcad8cc2629ac9212b92f907f6247a0/R/CIDP.R#L59-L112) · [PAGId, Rule 2 and graph surgery](https://github.com/adele/PAGId/blob/9e81dc214dcad8cc2629ac9212b92f907f6247a0/R/PAGCalculus.R#L35-L91) · [R-86, §2](https://causalai.net/r86.pdf#page=3)
+
+On Figure 4(b), the pinned PAGId Rule 2 function returns false and
+its path search returns `X,W,Y`. In Figure 5's final exchange test,
+the direct connection between `B` and `Y` blocks the exchange in
+both marked graphs. The
+[Lean fixture](../../replay/fixtures/cidp-figures.json), exported by
+`lake env lean replay/CidpFigures.lean`, records the original endpoints,
+both directions of successful exchange, and the evidence for each
+type of stop.
+
 ## Example 4 on Figure 5
 
 [Figure5.lean](../../OpenCausalScience/Papers/JaberEtAl2022/Figure5.lean)
@@ -116,6 +137,15 @@ simplified output `P_{e,f}(y, a, b) = P(y | b, e, f) P(a, b)` for both
 outcome values. The theorem derives the positivity of the intermediate
 conditioning cells. The graph traces above are checked on the figure. The
 simplified IDP output is a premise.
+
+A separate query on the same topology, `P_b(y | c)`, reaches line 10
+with both sets unchanged. In `alternate_query_idp_failure_frame`,
+the region of `C` in the ancestors of `{C,Y}` leads to a recursive
+target `{C,E,F,G}`. After removing `Y`, the kernel vertex set is
+`{A,B,C,E,F,G}`. Proposition 2 cannot remove `{A,B}` and every
+singleton region in the target is the whole target. This checks the
+terminal frame of that marginal call. CGA reports it as an unresolved
+conditional query. [R-86, Algorithms 1 and 2](https://causalai.net/r86.pdf#page=7)
 
 ## Figure 4(b–c) and the exact reduced joint
 

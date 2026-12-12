@@ -1,0 +1,144 @@
+{
+    "figure_1a": {
+        "anchors": [
+            "G1",
+            "G2",
+            "G3"
+        ],
+        "bidirected": [
+            [
+                "B",
+                "D"
+            ],
+            [
+                "B",
+                "E"
+            ],
+            [
+                "C",
+                "E"
+            ]
+        ],
+        "directed": [
+            [
+                "G1",
+                "A"
+            ],
+            [
+                "G2",
+                "D"
+            ],
+            [
+                "G3",
+                "B"
+            ],
+            [
+                "A",
+                "C"
+            ],
+            [
+                "B",
+                "C"
+            ]
+        ],
+        "expected": {
+            "prescribed_marks": [
+                [
+                    "G1",
+                    "circle",
+                    "A",
+                    "arrow"
+                ],
+                [
+                    "G2",
+                    "circle",
+                    "D",
+                    "arrow"
+                ],
+                [
+                    "G3",
+                    "circle",
+                    "B",
+                    "arrow"
+                ]
+            ],
+            "votes": [
+                {
+                    "distinct": {
+                        "classification": "noncollider",
+                        "inside": 4,
+                        "outside": 0
+                    },
+                    "triple": [
+                        "G1",
+                        "A",
+                        "C"
+                    ]
+                },
+                {
+                    "distinct": {
+                        "classification": "collider",
+                        "inside": 0,
+                        "outside": 8
+                    },
+                    "triple": [
+                        "G2",
+                        "D",
+                        "B"
+                    ]
+                },
+                {
+                    "distinct": {
+                        "classification": "noncollider",
+                        "inside": 2,
+                        "outside": 0
+                    },
+                    "triple": [
+                        "G3",
+                        "B",
+                        "C"
+                    ]
+                }
+            ]
+        },
+        "targets": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+        ]
+    },
+    "id": "ribeiro-et-al-2024-anchor-fci",
+    "majority_examples": {
+        "no_votes": {
+            "distinct": "ambiguous",
+            "pcalg": "collider"
+        },
+        "repeated_separator": {
+            "center": 0,
+            "distinct": {
+                "classification": "noncollider",
+                "inside": 2,
+                "outside": 1
+            },
+            "ordered_accepted_sets": [
+                [],
+                [
+                    0,
+                    1
+                ],
+                [],
+                [
+                    0,
+                    2
+                ]
+            ],
+            "pcalg": {
+                "classification": "ambiguous",
+                "inside": 2,
+                "outside": 2
+            }
+        }
+    }
+}

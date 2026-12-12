@@ -63,10 +63,20 @@ availability, input restrictions, and release coverage.
 | `project_cluster_dag`, Anand et al. (AAAI 2023), Definition 1 | Quotient edges have cross-block witnesses of the same type. Figure 1(b)–(d) checks both admissible partitions and the directed cycle in (d). The companion records the difference between the printed (d) and the computed quotient. [C-DAG companion](papers/anand-et-al-2023-cluster-dags.md) |
 | `learn_cloc`, Anand et al. (NeurIPS 2025), Algorithms 2–3 | The finite checks compare observed CI contrasts with the paper's R0 and R5 premises and replay Figure 4(a). The R5 distinction is between a triplet-local connection mark and the procedure that assigns it from a global CI contrast. [CLOC companion](papers/anand-et-al-2025-cloc.md) |
 | `learn_lccloc`, Anand et al. (2026), author report R-149 | Different inclusion-minimal separators can give different unshielded annotations. The R1 example compares the post-R0 CI-skeleton proposal with micro-ancestry. The path-based αC-MAG arc remains open. [LC-CLOC companion](papers/anand-et-al-2026-lccloc.md) |
+| `check_cyclic_cluster_do_rule`, Yvernes et al. (NeurIPS 2025), Theorems 2–3 | Fixed cuts and the micro-ancestry-dependent Rule 3 cut preserve marked-edge inclusion and active walks. The topological-order saturation argument uses these facts. Lean checks the edge-inclusion step. [Cyclic C-DAG companion](papers/yvernes-et-al-2025-cyclic-cluster-dags.md) |
 
 The finite separation checks expand each cluster to all of its members.
 Each companion gives its build command, source version, and CGA regression path.
 The Lean checks specify the graph facts exercised by the regressions.
+
+## Conditional identification and expert-assisted discovery
+
+| CGA operation | Lean reference and finite comparison |
+| --- | --- |
+| `identify_pag_conditional_effect` | R-86 Rule 2 exchange and normalization under the stated support and independence premises. Figure 4(b) gives a line 7 path, Figure 5(a) gives both exchanges, and a separate Figure 5(a) query gives a line 10 failure frame. The Appendix E record gives the remaining exact-query obligations. [CIDP](papers/jaber-et-al-2022-marginal-idp.md) · [Fixture](../replay/fixtures/cidp-figures.json) |
+| `anchor_fci_graph_stage` | Non-ancestry gives the target-side arrowhead on a directed/bidirected adjacency. Figure 1(A) checks oracle votes and the three selected cross-group marks. The record gives the vote-count and skeleton conventions of CGA and the authors' RFCI wrapper. [AnchorFCI](papers/ribeiro-et-al-2024-anchor-fci.md) · [Fixture](../replay/fixtures/anchor-fci.json) |
+| `score_dc_fci_pag`, `rank_dc_fci_candidates` | Fréchet bounds for a finite conjunction and score examples with supplied posteriors. Conditioning on common hypotheses requires conditional marginals or the certainty premise. The examples distinguish CGA's upper-bound ranking from the official R tie-break tuple. [dcFCI](papers/ribeiro-heider-2026-dcfci.md) · [Fixture](../replay/fixtures/dcfci-compatibility.json) |
+| `ancestral_relation_posterior`, `rank_ancestral_expert_queries` | Fixed-accuracy report likelihoods, posterior normalization, and prior-predictive weights for the expected-entropy calculation. The fixture gives the exact weights and updated posterior rows used for the finite ranking. [AGFN](papers/da-silva-et-al-2026-agfn.md) · [Fixture](../replay/fixtures/expert-feedback.json) |
 
 ## Active causal discovery fixtures
 

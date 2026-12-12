@@ -139,6 +139,32 @@ theorem phase_three_denominators :
       (pag.induced [.a, .b, .g, .y]).denominatorConditioning [.g] = [.a, .b, .y] := by
   decide +kernel
 
+/-- The region of a singleton in the induced graph, R-86 Definition 6. -/
+def region (current : List Vertex) (v : Vertex) : List Vertex :=
+  let graph := pag.induced current
+  graph.bucket (graph.pcComponent [v])
+
+/-- On the topology of Figure 5(a), the separate query `P_b(y | c)`
+passes the bucket-straddling phase and retains `C` in the evidence.
+For the resulting joint, Algorithm 1 splits off a region
+`{C,E,F,G}`. Its call removes `Y` and then cannot remove the remaining
+bucket `{A,B}` or split the target by regions. -/
+theorem alternate_query_idp_failure_frame :
+    let jointAncestors := [.c, .e, .f, .g, .y]
+    let terminalTarget := [.c, .e, .f, .g]
+    let terminalKernel := [.a, .b, .c, .e, .f, .g]
+    (pag.induced (vertices.filter (· != .b))).possibleAncestors [.y, .c] = jointAncestors ∧
+      vertices.all (fun v => !straddles jointAncestors v) = true ∧
+      pag.ruleTwoApplies [.b] [.c] [.y] [] = false ∧
+      pag.bucket [.a] = [.a, .b] ∧ pag.bucket [.y] = [.y] ∧
+      pag.admissible [.a, .b] = false ∧
+      region jointAncestors .c = terminalTarget ∧
+      pag.admissible [.y] = true ∧
+      (pag.induced terminalKernel).bucket [.a] = [.a, .b] ∧
+      (pag.induced terminalKernel).admissible [.a, .b] = false ∧
+      terminalTarget.all (fun v => region terminalTarget v == terminalTarget) = true := by
+  decide +kernel
+
 variable {n : Nat} {Ω : Type}
 
 /-- No interventions. -/

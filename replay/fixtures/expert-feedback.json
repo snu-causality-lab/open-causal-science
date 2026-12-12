@@ -1,0 +1,108 @@
+{
+  "active_query": {
+    "accuracy": "7/10",
+    "answer_weights": [
+      "1/10",
+      "11/50",
+      "29/50",
+      "1/10"
+    ],
+    "posterior_by_answer": [
+      [
+        "0/1",
+        "7/11",
+        "4/11",
+        "0/1"
+      ],
+      [
+        "0/1",
+        "49/53",
+        "4/53",
+        "0/1"
+      ],
+      [
+        "0/1",
+        "1/5",
+        "4/5",
+        "0/1"
+      ],
+      [
+        "0/1",
+        "7/11",
+        "4/11",
+        "0/1"
+      ]
+    ],
+    "prior": [
+      "0/1",
+      "1/5",
+      "4/5",
+      "0/1"
+    ],
+    "reports": [
+      "forward"
+    ]
+  },
+  "conflicting_feedback": {
+    "accuracy": "3/4",
+    "posterior": [
+      "1/92",
+      "81/92",
+      "9/92",
+      "1/92"
+    ],
+    "prior": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    "reports": [
+      "forward",
+      "forward",
+      "reverse"
+    ]
+  },
+  "four_graph_weights": {
+    "accuracy": "7/10",
+    "posterior": [
+      "1/4",
+      "7/16",
+      "1/8",
+      "3/16"
+    ],
+    "prior": [
+      "2/5",
+      "1/10",
+      "1/5",
+      "3/10"
+    ],
+    "reports": [
+      "forward"
+    ]
+  },
+  "labels": [
+    "none",
+    "forward",
+    "reverse",
+    "bidirected"
+  ],
+  "no_edge_feedback": {
+    "accuracy": "7/10",
+    "posterior": [
+      "7/16",
+      "1/8",
+      "3/16",
+      "1/4"
+    ],
+    "prior": [
+      "1/10",
+      "1/5",
+      "3/10",
+      "2/5"
+    ],
+    "reports": [
+      "none"
+    ]
+  }
+}

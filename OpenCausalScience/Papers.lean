@@ -392,3 +392,6 @@ public import OpenCausalScience.Papers.AnandEtAl2023.ClusterQuotient
 public import OpenCausalScience.Papers.AnandEtAl2025.OrientationExamples
 public import OpenCausalScience.Papers.AnandEtAl2026.SeparatorsAndR1
 public import OpenCausalScience.Papers.YvernesEtAl2025.RuleThreeMonotonicity
+public import OpenCausalScience.Papers.RibeiroEtAl2024.AnchorFCI
+public import OpenCausalScience.Papers.RibeiroHeider2026.CompatibilityScore
+public import OpenCausalScience.Papers.DaSilvaEtAl2026.ExpertFeedback

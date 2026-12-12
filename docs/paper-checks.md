@@ -141,11 +141,14 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Andrews et al. (2023), BOSS and grow–shrink trees](papers/andrews-et-al-2023-boss.md)
 - [Wang, Qin and Zhou (2023), local background knowledge](papers/wang-qin-zhou-2023-local-background-knowledge.md)
 - <a name="kim-hwang-and-lee-2024-deduce-dep-correction"></a>[Kim, Hwang and Lee (2024), DEDUCE-DEP correction](papers/kim-hwang-lee-2024-deduce-dep.md)
+- [Ribeiro et al. (2024), AnchorFCI](papers/ribeiro-et-al-2024-anchor-fci.md)
 - [Anand et al. (2025), orientation in CLOC](papers/anand-et-al-2025-cloc.md)
 - [Dai et al. (2025), when selection meets intervention](papers/dai-et-al-2025-selection-intervention.md)
 - [Schubert, Claassen and Magliacane (2025), Sequential Non-Ancestor Pruning](papers/schubert-claassen-magliacane-2025-snap.md)
 - [Anand et al. (2026), causal discovery over clusters with latent confounding](papers/anand-et-al-2026-lccloc.md)
+- [da Silva et al. (2026), expert feedback for ancestral graphs](papers/da-silva-et-al-2026-agfn.md)
 - [Park et al. (2026), Breaking Bad](papers/park-et-al-2026-component-parent-deletion.md)
+- [Ribeiro and Heider (2026), dcFCI compatibility scores](papers/ribeiro-heider-2026-dcfci.md)
 
 ## Experimental design
 
