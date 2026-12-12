@@ -25,19 +25,21 @@ mutually reachable distinct vertices. [Definition 1, p. 12174](https://faculty.s
 
 ## Figure 1
 
-The input is the mixed graph in Figure 1(a). The figure caption and Remark 2
-fix the block membership. In panel (c), $W=\{S,B\}$, $Z=\{A,C\}$, and $D$
-remains a singleton. The identification paragraph on p. 12177 repeats
-$Z=\{A,B,C,D\}$ from panel (b), which would assign $B$ to both $W$ and $Z$.
+The input in Figure 1(a) has directed edges $D\to X\to S\to Y$,
+$A\to C$, $A\to Y$, $B\to C$, and $C\to Y$. Its bidirected edges
+are $D\leftrightarrow C$, $B\leftrightarrow X$, and $C\leftrightarrow Y$.
+The caption and Remark 2 set the partitions below. The identification
+discussion on p. 12177 repeats panel (b)'s $Z$ for panel (c), which would
+assign $B$ to two blocks.
 [Figure 1 and caption](https://faculty.sites.iastate.edu/jtian/files/inline-files/aaai-23.pdf#page=3) ·
 [Remark 2](https://faculty.sites.iastate.edu/jtian/files/inline-files/aaai-23.pdf#page=4) ·
 [Identification discussion](https://faculty.sites.iastate.edu/jtian/files/inline-files/aaai-23.pdf#page=6)
 
-| Panel | Exact directed quotient | Exact bidirected quotient |
-|---|---|---|
-| (b) | X→S, S→Y, Z→X, Z→Y | X↔Z, Y↔Z |
-| (c) | D→X, X→W, W→Y, W→Z, Z→Y | D↔Z, X↔W, Y↔Z |
-| (d), caption partition | X→W, W→Y, W→Z, Z→X, Z→Y | X↔W, Y↔Z |
+| Panel | Non-singleton blocks | Directed quotient | Bidirected quotient |
+|---|---|---|---|
+| (b) | $Z=\{A,B,C,D\}$ | X→S, S→Y, Z→X, Z→Y | X↔Z, Y↔Z |
+| (c) | $W=\{S,B\}$, $Z=\{A,C\}$ | D→X, X→W, W→Y, W→Z, Z→Y | D↔Z, X↔W, Y↔Z |
+| (d) | $W=\{S,B\}$, $Z=\{A,C,D\}$ | X→W, W→Y, W→Z, Z→X, Z→Y | X↔W, Y↔Z |
 
 `figure1b_quotient` and `figure1c_quotient` compute the edge types and
 check admissibility. `figure1d_quotient_and_cycle` verifies the cycle
@@ -48,13 +50,16 @@ $W$. The bidirected $D\leftrightarrow C$ is internal to $Z$ in this
 partition. The extra dashed edge has no bearing on the directed cycle.
 
 `figure1b_separation` checks that $S$ and $Z$ are connected marginally
-and separated given $X$. The paper calls these graph queries d-separation;
-Lean uses its ordinary mixed-graph separation checker. CGA's Figure 1
-regression also calls its identification API. The general transfer of
+and separated given $X$. The paper uses d-separation for
+these queries. Lean applies its mixed-graph separation checker. The Causal
+Graph Algorithms (CGA) regression in `tests/python/test_cluster_dag.py`
+also calls the identification API. The general transfer of
 separation across compatible micrographs, the front-door effect formula
 in panel (b), and nonidentification in panel (c) have separate proof
 obligations here. [Theorem 1](https://faculty.sites.iastate.edu/jtian/files/inline-files/aaai-23.pdf#page=5) ·
 [Theorem 6 and the Figure 1 discussion](https://faculty.sites.iastate.edu/jtian/files/inline-files/aaai-23.pdf#page=6)
+
+From the Open Causal Science repository root, run
 
 ```sh
 lake build OpenCausalScience.Papers.AnandEtAl2023.ClusterQuotient

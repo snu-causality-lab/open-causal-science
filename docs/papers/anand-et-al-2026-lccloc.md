@@ -8,7 +8,9 @@ The Lean checks follow the authors' May 2026 technical report R-149,
 *Causal Discovery over Clusters of Variables in Non-Markovian Systems*.
 The NeurIPS manuscript uses the title *Causal Discovery over Clusters of
 Variables with Latent Confounding*. Its Definition 2.1, AR2–AR3 and
-main-text R1 use the same premises considered here.
+main-text R1 use the same premises considered here. R-149 runs R0–R8
+in one closure step. The conference manuscript saturates R0 before
+R1–R8.
 [Report R-149](https://causalai.net/r149.pdf) ·
 [NeurIPS manuscript](https://openreview.net/forum?id=SoPlIu3TgX)
 
@@ -22,10 +24,12 @@ nonempty blocks and an acyclic directed quotient, as required by Definition 2.2.
 ## Minimal separators and independence arcs
 
 Definition 2.1 labels an unshielded triplet using a minimal separator
-for its outer blocks. AR2 gives a marginally-connecting arc when the
-middle block is in that separator. AR3 gives a never-connecting arc
-when the middle block is absent and adding it leaves the endpoints
-separated. Algorithm 1 stores the first separator it finds.
+for its outer blocks. A separator containing the middle block gives a
+marginally-connecting arc. If the middle block is absent and adding it
+preserves separation, Definition 2.1 gives a never-connecting arc.
+AR2 checks membership, and AR3 labels the triplets left unmarked after
+AR1 and AR2. Algorithm 1 stores the first separator it finds and leaves
+the search order unspecified.
 [Definition 2.1](https://causalai.net/r149.pdf#page=3) ·
 [AR1–AR3](https://causalai.net/r149.pdf#page=7) ·
 [Algorithm 1](https://causalai.net/r149.pdf#page=9)
@@ -39,10 +43,14 @@ separated. Algorithm 1 stores the first separator it finds.
   The separators minimal by inclusion are $\{D\}$ and $\{B,F\}$.
   They again disagree. The one-block minimum alone misses the disagreement.
 
-The label is determined once a separator has been fixed. CGA reports
-the disagreement and leaves the arc unset.
+Causal Graph Algorithms (CGA) reports both classifications and leaves
+the arc unset. The regressions are in `tests/python/test_cluster_lccloc.py`.
 
-## R1 after a singleton R0
+## R1 on the CI skeleton after R0
+
+The example supplies the observable inputs to R1 after singleton R0.
+The proposed $Z\to Y$ conflicts with micro-ancestry. The path-based
+arc and other marks of the completed αC-MAG need separate checks.
 
 Main-text R1 takes $X\;*\!\to Z\;\circ\!-\!*\;Y$, nonadjacent
 $X,Y$, and a marginally-connecting arc on $X,Z,Y$. It concludes
@@ -67,23 +75,20 @@ on the CI skeleton after R0.
 $Z,K,Y$. The path through $v$ has a collider and the path through $u$
 has an interior ancestor of $y$. `r1_no_xy_collider_walk` rules out
 a collider-only micro-walk from $x$ to $y$.
-`r1_ancestry_obstruction` proves neither singleton $z,y$ is ancestral
-to the other. The proposed $Z\to Y$ direction would disagree with
-the micrograph's ancestry.
+`r1_ancestry_obstruction` proves that neither singleton $z,y$ is ancestral
+to the other.
 [Definitions 3.1 and 3.3](https://causalai.net/r149.pdf#page=5)
 
-Definition 3.3, step 3(b)(ii), assigns arcs for newly induced adjacencies
-using restricted paths and marginal or middle-conditioned separation.
-Algorithm 1 uses a global separator. The path-based arc needs a separate
-check before treating the working R1 premise as an arc of an αC-MAG.
-
-The local bidirected reading $Z\leftrightarrow Y$ must be reconciled
-with the projected $Z\to K\to Y$ under Definition 3.4's ancestrality and
-the separation marks in Appendix B.2. In particular, an extended path
-through $W$ needs separate analysis. The checked result is at the
-CI-skeleton stage and leaves the full annotated construction open.
-CGA leaves the edge unoriented.
-[Definitions 3.3–3.4](https://causalai.net/r149.pdf#page=5) ·
+Definition 3.3, step 3(b)(ii), assigns arcs for newly induced
+adjacencies using restricted paths. In this graph the unconditionally
+open $x\to k_1\to y$ path bypasses $Z$, while conditioning on $Z$
+opens $x\leftrightarrow z\leftarrow w\to y$. The path-based arc uses
+a different conditioning contrast from the global separator. The local
+bidirected reading $Z\leftrightarrow Y$ must also be reconciled with
+$Z\to K\to Y$ using Definition 3.4 and the separation marks. CGA
+leaves the R1 edge unoriented.
+[Definition 3.3](https://causalai.net/r149.pdf#page=5) ·
+[Definition 3.4](https://causalai.net/r149.pdf#page=6) ·
 [Appendix B.2](https://causalai.net/r149.pdf#page=15)
 
 The separation, equivalence and full algorithmic soundness theorems
@@ -92,6 +97,8 @@ completeness.
 [Theorem 2.4](https://causalai.net/r149.pdf#page=5) ·
 [Theorem 3.8](https://causalai.net/r149.pdf#page=6) ·
 [Theorem 4.4](https://causalai.net/r149.pdf#page=9)
+
+From the Open Causal Science repository root, run
 
 ```sh
 lake build OpenCausalScience.Papers.AnandEtAl2026.SeparatorsAndR1

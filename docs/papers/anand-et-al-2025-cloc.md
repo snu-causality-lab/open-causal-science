@@ -5,7 +5,7 @@
 [Paper index](../paper-checks.md)
 
 > **Verified discrepancy** · [R0 and Algorithm 2](#r0-and-algorithm-2) · Adding the middle block can open an external collider while the middle block points to an endpoint.
-> **Verified discrepancy** · [R5 and Algorithm 3](#r5-and-algorithm-3) · The global CI query can produce a connection mark whose block is not a child of the middle block, as required by Definition 6.
+> **Verified discrepancy** · [Algorithm 3 connection marks](#r5-and-algorithm-3) · The global CI query can add a block that fails Definition 6's child requirement.
 
 Tara Anand, Adèle Ribeiro, Jin Tian, George Hripcsak, and Elias Bareinboim,
 *Causal Discovery over Clusters of Variables in Markovian Systems*,
@@ -25,11 +25,10 @@ all three examples.
 
 In the published micrograph, $Z_3\to Y_1$ supplies the quotient edge
 $Z\to Y$. Both $Z_1$ and $Z_3$ point into $Z_2$, which points to $W_1$.
-The checks compute separation of $X,Y$ given nothing and given the whole
-$Z$ block. Conditioning on $W$ opens the collider at $Z_2$. Conditioning
-on the singleton $R$ also connects $X,Y$, through the separate collider
-at $R_1$. These are the contrasts used by the caption's R0 and R5
-applications. CGA's Figure 4(a) regression uses the same micrograph.
+Lean finds $X,Y$ separated both marginally and given $Z$. Conditioning
+on $W$ opens the collider at $Z_2$. Conditioning on singleton $R$ opens
+the separate collider at $R_1$. The Causal Graph Algorithms (CGA) tests
+in `tests/python/test_cluster_cloc.py` include the same micrograph.
 [Figure 4 and caption](https://proceedings.neurips.cc/paper_files/paper/2025/file/7d998ff3e6ecce821986c9dd876be9bc-Paper-Conference.pdf#page=8)
 
 ## R0 and Algorithm 2
@@ -43,28 +42,27 @@ Lemma 1 and Appendix B justify the orientation by inferring a micro-path
 through the middle block from the CI contrast.
 [Definition 2](https://proceedings.neurips.cc/paper_files/paper/2025/file/7d998ff3e6ecce821986c9dd876be9bc-Paper-Conference.pdf#page=4) ·
 [R0 and Algorithm 2](https://proceedings.neurips.cc/paper_files/paper/2025/file/7d998ff3e6ecce821986c9dd876be9bc-Paper-Conference.pdf#page=9) ·
-[Appendix B, Lemma 1](https://proceedings.neurips.cc/paper_files/paper/2025/file/7d998ff3e6ecce821986c9dd876be9bc-Paper-Conference.pdf#page=14)
+[Appendix B, Lemma 1](https://proceedings.neurips.cc/paper_files/paper/2025/file/7d998ff3e6ecce821986c9dd876be9bc-Paper-Conference.pdf#page=13)
 
 The finite witness uses $Z=\{z_1,z_2,z_3,z_4\}$ and singleton blocks
 $X,F,C,Y$. Its arrows are $x\to c$, $f\to c$, $f\to y$, $c\to z_1$,
 $z_2\to y$, $x\to z_3$, and $f\to z_4$. The triple is unshielded,
 the empty set separates its endpoints, and conditioning on $Z$ opens
-$x\to c\leftarrow f\to y$ via the descendant $z_1$ of $c$.
-The quotient has $Z\to Y$, the reverse of the R0 proposal $Y\to Z$.
-This checks the literal global CI premise with the empty set as the
-selected separator. Requiring a path-local activation would change that
-premise. A theorem for the full marked representation, including its
-faithfulness definition, remains separate from these checks.
+$x\to c\leftarrow f\to y$ via $c\to z_1$. No simple $X$–$Y$ path can
+pass through $Z$ because its microvertices are leaves. The quotient has
+$Z\to Y$, opposite the proposal $Y\to Z$ from the empty separator.
+This checks Algorithm 2's global test. The path-local inference in
+Lemma 1 and faithfulness to the full αC-DAG require separate justification.
 
 ## R5 and Algorithm 3
 
-R5 uses a never-connecting or conditionally-connecting arc, a free
-$Z-W$ edge, and no $X-W$ or $Y-W$ adjacency. Its connection mark contains
-$W$. Definition 6 requires child clusters of $Z$ with a collider witness
-on a corresponding micro-path. Algorithm 3, lines 8–14, learns a mark
-from dependence given $S\cup D$ for a nonempty subset $D$ of the
-undirected neighbors. The observed dependence can be caused by a
-different path.
+With the empty separator selected, the example produces an Algorithm 3
+candidate whose mark fails Definition 6. R5 requires an undirected
+$Z-W$, absent $X-W$ and $Y-W$ adjacencies, and a never-connecting or
+conditionally-connecting arc marked by a set containing $W$.
+Definition 6 requires child blocks of $Z$ and a collider witness on a
+path through the triplet. Algorithm 3, lines 8–14, assigns a mark
+from dependence given $S\cup D$ for nonempty subsets of undirected neighbors.
 [Definition 6](https://proceedings.neurips.cc/paper_files/paper/2025/file/7d998ff3e6ecce821986c9dd876be9bc-Paper-Conference.pdf#page=6) ·
 [Algorithm 3](https://proceedings.neurips.cc/paper_files/paper/2025/file/7d998ff3e6ecce821986c9dd876be9bc-Paper-Conference.pdf#page=9) ·
 [R5 and Appendix B](https://proceedings.neurips.cc/paper_files/paper/2025/file/7d998ff3e6ecce821986c9dd876be9bc-Paper-Conference.pdf#page=17)
@@ -72,18 +70,21 @@ different path.
 Take singleton blocks $X,Y,H$, $W=\{w_1,w_2\}$ and
 $Z=\{z_1,z_2,z_3\}$. The arrows are $x\to h$, $y\to h$, $h\to w_1$,
 $w_2\to z_3$, $x\to z_1$, and $y\to z_2$.
-Lean checks that $X,Y$ are separated both marginally and given $Z$,
-that $\{H\}$ is the unique smallest separator of $W$ from each endpoint,
-and that conditioning on $W$ connects $X,Y$. The other unshielded triple
-containing $Z-W$ has endpoints $H,Z$ and a unique smallest separator
-$\{X,Y\}$. Adding the middle block preserves separation in all three
-triples containing $Z-W$. Here $D=\{W\}$ triggers Algorithm 3 via the
-collider at $h$. The quotient has $W\to Z$ and no edge out of $Z$, so the learned
-mark lacks Definition 6's child-cluster premise. This isolates the
-problem in learning the mark from that query. The logical orientation
-premise with a genuine Definition 6 mark and completeness of the full
-procedure are outside the finite check.
+Both $\varnothing$ and $\{Z\}$ separate $X,Y$. With $S=\varnothing$,
+the arc is never-connecting, and conditioning on $D=\{W\}$ opens
+$x\to h\leftarrow y$ through $h\to w_1$. The quotient has $W\to Z$
+with no outgoing edge from $Z$. With $S=\{Z\}$, the arc is marginally
+connecting and Algorithm 3 skips the arc.
 
-CGA records orientation candidates and applies additional guards.
-These examples check the graph facts used by its regressions. Verification
-of its search, guards, and the orientation closure of CLOC remains separate.
+For the unshielded triples containing $Z-W$, the unique smallest
+separators for $(X,W)$, $(Y,W)$, and $(H,Z)$ are $\{H\}$, $\{H\}$,
+and $\{X,Y\}$, respectively. Adding each triple's middle block
+preserves separation. These checks show that the unshielded R0 tests
+leave $Z-W$ undirected. The full orientation closure and R5 with a
+genuine Definition 6 mark are separate proof obligations.
+
+From the Open Causal Science repository root, run
+
+```sh
+lake build OpenCausalScience.Papers.AnandEtAl2025.OrientationExamples
+```

@@ -62,10 +62,11 @@ availability, input restrictions, and release coverage.
 | --- | --- |
 | `project_cluster_dag`, Anand et al. (AAAI 2023), Definition 1 | Quotient edges have cross-block witnesses of the same type. Figure 1(b)–(d) checks both admissible partitions and the directed cycle in (d). The companion records the difference between the printed (d) and the computed quotient. [C-DAG companion](papers/anand-et-al-2023-cluster-dags.md) |
 | `learn_cloc`, Anand et al. (NeurIPS 2025), Algorithms 2–3 | The finite checks compare observed CI contrasts with the paper's R0 and R5 premises and replay Figure 4(a). The R5 distinction is between a triplet-local connection mark and the procedure that assigns it from a global CI contrast. [CLOC companion](papers/anand-et-al-2025-cloc.md) |
-| `learn_lccloc`, Anand et al. (2026), author report R-149 | Different inclusion-minimal separators can give different unshielded annotations. The R1 example relates the requested orientation to actual directed ancestry between the underlying variables. [LC-CLOC companion](papers/anand-et-al-2026-lccloc.md) |
+| `learn_lccloc`, Anand et al. (2026), author report R-149 | Different inclusion-minimal separators can give different unshielded annotations. The R1 example compares the post-R0 CI-skeleton proposal with micro-ancestry. The path-based αC-MAG arc remains open. [LC-CLOC companion](papers/anand-et-al-2026-lccloc.md) |
 
 The finite separation checks expand each cluster to all of its members.
-Each companion gives the proof scope and the version of the printed rules.
+Each companion gives its build command, source version, and CGA regression path.
+The Lean checks specify the graph facts exercised by the regressions.
 
 ## Active causal discovery fixtures
 
