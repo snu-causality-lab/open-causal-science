@@ -243,6 +243,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Richardson et al. (2023), nested Markov properties](papers/richardson-et-al-2023-nested-markov.md)
 - [Shpitser (2023), hedges for the exact query](papers/shpitser-2023-id-failure.md)
 - [Boeken, Zoeter and Mooij (2024), domain-pivot identification](papers/boeken-et-al-2024-domain-pivot.md)
+- [Yvernes et al. (2025), causal calculus for cyclic Cluster-DAGs](papers/yvernes-et-al-2025-cyclic-cluster-dags.md)
 - [Chen and Darwiche (2026), state-specific identifiability](papers/chen-darwiche-2026-state-specific-identifiability.md)
 - [Duarte and Solus (2026), context-specific trees](papers/duarte-solus-2026-context-specific-trees.md)
 

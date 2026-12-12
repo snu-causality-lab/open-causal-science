@@ -91,6 +91,14 @@ theorem phase_two :
       pag.ruleTwoApplies [.f] [.a, .b] [.y] [.e] = false := by
   decide +kernel
 
+/-- Retaining an evidence bucket at line 8 does not mean each member
+fails its singleton Rule 2 test. This Figure 5 query succeeds at line 10. -/
+theorem retained_bucket_and_exchangeable_member :
+    pag.bucket [.a] = [.a, .b] ∧
+      pag.ruleTwoApplies [.e, .f] [.a, .b] [.y] [] = false ∧
+      pag.ruleTwoApplies [.e, .f] [.a] [.y] [.b] = true := by
+  decide +kernel
+
 /-- The failed test for `{A, B}` in `P_{\overline{E,F}\,\underline{A,B}}`.
 The invisible edge `B → Y` has become `B ↔ Y`, which connects `B` and `Y`
 given `{E, F}`, and `B` and `E` are not adjacent. The text prints the graph

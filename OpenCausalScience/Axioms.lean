@@ -1914,15 +1914,18 @@ open OpenCausalScience.Papers.VermaPearl1990.ExecutableQuery
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.CidpExchange.SCM.rule_two_exchange
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.CidpExchange.normalize_kernel_product
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.CidpExchange.exchanges_then_normalize
+#print axioms OpenCausalScience.Papers.JaberEtAl2022.CidpReducedJoint.root_reaches_reduced_joint
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure5.visibility_labels
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure5.phase_one
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure5.phase_two
+#print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure5.retained_bucket_and_exchangeable_member
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure5.phase_two_blocking_edge
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure5.phase_three
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure5.phase_three_denominators
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure5.example4_conditional_effect
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure4C.visibility_labels
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure4C.cidp_fails_at_line_seven
+#print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure4C.case_two_b_same_bucket_endpoint
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure4C.rule_two_blocked
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure4C.reduced_joint_trace
 #print axioms OpenCausalScience.Papers.JaberEtAl2022.Figure4C.hedge_for_reduced_joint
@@ -2304,3 +2307,8 @@ open OpenCausalScience.Papers.VermaPearl1990.ExecutableQuery
 #print axioms OpenCausalScience.Papers.AnandEtAl2026.SeparatorsAndR1.r1_no_xy_collider_walk
 #print axioms OpenCausalScience.Papers.AnandEtAl2026.SeparatorsAndR1.r1_primitive_inducing_path_witness
 #print axioms OpenCausalScience.Papers.AnandEtAl2026.SeparatorsAndR1.r1_ancestry_obstruction
+
+#print axioms OpenCausalScience.Papers.YvernesEtAl2025.RuleThreeMonotonicity.walk_connected_mono
+#print axioms OpenCausalScience.Papers.YvernesEtAl2025.RuleThreeMonotonicity.mutilate_edge_subgraph
+#print axioms OpenCausalScience.Papers.YvernesEtAl2025.RuleThreeMonotonicity.rule_three_edge_subgraph
+#print axioms OpenCausalScience.Papers.YvernesEtAl2025.RuleThreeMonotonicity.rule_three_walk_connected_mono

@@ -349,6 +349,7 @@ public import OpenCausalScience.Papers.CorreaBareinboim2019.Example3
 public import OpenCausalScience.Papers.CorreaBareinboim2019.Lemma4
 public import OpenCausalScience.Papers.JaberEtAl2022.PagCalculus
 public import OpenCausalScience.Papers.JaberEtAl2022.CidpExchange
+public import OpenCausalScience.Papers.JaberEtAl2022.CidpReducedJoint
 public import OpenCausalScience.Papers.JaberEtAl2022.Figure5
 public import OpenCausalScience.Papers.JaberEtAl2022.Figure4C
 public import OpenCausalScience.Papers.ClaassenHeskes2011.MinimalIndependence
@@ -390,3 +391,4 @@ public import OpenCausalScience.Papers.SharifianEtAl2025.MatchingInterventions
 public import OpenCausalScience.Papers.AnandEtAl2023.ClusterQuotient
 public import OpenCausalScience.Papers.AnandEtAl2025.OrientationExamples
 public import OpenCausalScience.Papers.AnandEtAl2026.SeparatorsAndR1
+public import OpenCausalScience.Papers.YvernesEtAl2025.RuleThreeMonotonicity

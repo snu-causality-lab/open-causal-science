@@ -72,6 +72,16 @@ theorem cidp_fails_at_line_seven :
       pag.ruleTwoApplies [] [.x] [.y] [.z] = false := by
   decide +kernel
 
+/-- Appendix E, Proposition 6, Case (2b) chooses a next vertex beyond the
+last vertex in the treatment bucket on a route to evidence. On `X ◦–◦ Z`
+the only evidence endpoint is itself in that bucket. The failure path
+from Figure 4(b) is into `X`. -/
+theorem case_two_b_same_bucket_endpoint :
+    pag.arrowAt .x .w = true ∧
+      pag.bucket [.x] = [.x, .z] ∧
+      pag.mark .x .z = some .circle ∧ pag.mark .z .x = some .circle := by
+  decide +kernel
+
 abbrev w : Fin 5 := 0
 abbrev t : Fin 5 := 1
 abbrev x : Fin 5 := 2

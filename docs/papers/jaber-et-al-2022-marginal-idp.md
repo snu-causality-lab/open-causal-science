@@ -156,17 +156,80 @@ and proving that `G` belongs to the class represented by `P₂` remain open.
 The [exact-query hedge record](shpitser-2023-id-failure.md) gives the
 corrected criterion for joint ID.
 
-## What remains open for CIDP
+## Appendix E and exact reduced joints
 
-The checks cover the Rule 2 and normalization algebra and the two
-figures. Several general steps remain open:
+Proposition 6 treats line 7, when the Rule 2 test for moving a bucket's
+treated vertices into the evidence fails. Proposition 7 treats line 10, when
+marginal IDP fails after the bucket exchanges. Both invoke R-86 Theorem 5,
+which permits a hedge for a strict subquery. [R-86, Theorem 5](https://causalai.net/r86.pdf#page=13) · [Appendix E](https://causalai.net/r86.pdf#page=23)
 
-- Theorem 1's soundness, from separation in the manipulated PAG to the
-  cellwise independences in every represented model;
-- the soundness of Algorithm 1 for the reduced joint, beyond the bucket
-  quotient above;
-- the general soundness and the completeness of Algorithm 2 (Theorem 4).
+For the query at either failure point, fix the constructed causal diagram
+and let $W\subseteq Z$ be the maximal Rule 2 exchange set in that diagram.
+Fixed-graph IDC asks whether the joint with actions $X\cup W$ and targets
+$Y\cup(Z\setminus W)$ is identified. The larger forest must meet the
+full action set, the smaller forest must avoid it, and each root must
+reach the target in the graph induced after deleting the full action set.
+Shpitser's Figure 1 shows why a hedge under a subset of the actions does
+not suffice. [IDC, Corollary 1 and Theorem 6](https://ftp.cs.ucla.edu/pub/stat_ser/r329-uai.pdf#page=5) · [Exact-query hedge criterion](shpitser-2023-id-failure.md)
 
-Appendix E's Propositions 6–7 invoke the conditional hedge criterion in
-R-86 Theorem 5, which allows strict subqueries. These checks do not
-use that criterion to decide any failure. [R-86, Appendix E](https://causalai.net/r86.pdf#page=23)
+### Proposition 6, failure at line 7
+
+In Case (1a), the proper active path has no colliders, so its interior
+avoids all of $X\cup Z$. The directed subsequence from Lemma 9 preserves
+this avoidance. With the bow from Lemma 10, the two-vertex forest and
+its singleton root give a hedge for the exact joint, for every
+$W\subseteq Z$. [CidpReducedJoint.lean](../../OpenCausalScience/Papers/JaberEtAl2022/CidpReducedJoint.lean)
+proves `root_reaches_reduced_joint`, the directed-suffix calculation
+after deleting $X\cup W$. The bow construction and the realization of the
+path in a compatible diagram are premises of this application.
+[R-86, p. 23](https://causalai.net/r86.pdf#page=23)
+
+The same calculation can use a retained evidence vertex as the endpoint.
+In Case (1b), using the first evidence vertex on the collider's activation
+path requires showing that this vertex survives the diagram's Rule 2
+exchanges. The suffix must be checked in the graph with the incoming
+arrows at $X$ and the outgoing arrows at that evidence vertex deleted,
+and with the endpoint omitted from the conditioning set.
+[R-86, pp. 23–24](https://causalai.net/r86.pdf#page=23)
+
+Case (2a) prints a possible-ancestor condition for $X^*\in X$ in an
+induced graph that excludes $X$. In Case (2b) the construction chooses a
+vertex $D$ just after the last vertex of the treatment bucket on the
+path to $Z^*$. This choice has no value when the path ends in that
+bucket. `Figure4C.case_two_b_same_bucket_endpoint` checks the geometry
+in Figure 4(b): the failure path enters $X$ and the circle edge
+$X\mathbin{\circ-\circ}Z$ reaches the only evidence vertex inside
+$\{X,Z\}$. The existing [Figure 4(c) witness](#figure-4bc-and-the-exact-reduced-joint)
+handles this concrete case through a compatible diagram supplied by the
+source. [R-86, p. 24](https://causalai.net/r86.pdf#page=24)
+
+### Proposition 7, failure at line 10
+
+The bow of Case (1a) has a proper path from $X$ to $Y$ for the sets
+$X$ and $Y\cup Z$ in the source’s definition of proper. Its suffix supplies the same exact ancestry as in
+Proposition 6, Case (1a). Cases (1b–c) require the chosen evidence
+endpoint to remain after the fixed-graph exchanges. Line 8 itself
+tests a whole evidence bucket. In Figure 5 the bucket $\{A,B\}$ is
+retained while the singleton test for $A$ succeeds given $B$ and the
+actions $\{E,F\}$. Lean checks both tests in
+`Figure5.retained_bucket_and_exchangeable_member`. Figure 5 succeeds
+at line 10 and illustrates only the distinction between the two tests.
+[R-86, Figure 5 and pp. 24–25](https://causalai.net/r86.pdf#page=24)
+
+In Cases (2a–c), a P-hedge for the input to marginal IDP precedes the
+additional exchanges in the chosen causal diagram. Keeping the selected
+root-reachable targets in the reduced joint addresses ancestry when the
+realized paths avoid the exchanged vertices. The smaller forest must
+also avoid every exchanged vertex, or a replacement forest must be
+constructed. Case (2a)'s back-door path argument uses collider
+descendants in $Z$. Its separation test conditions on
+$X\cup(Z\setminus\{Z'\})$, so a collider that only reaches the omitted
+$Z'$ needs another activation argument. The exact-query transfer in
+these cases remains open in this review.
+[R-86, pp. 25–26](https://causalai.net/r86.pdf#page=25) · [Marginal IDP, ICML 2019](https://proceedings.mlr.press/v97/jaber19a/jaber19a.pdf#page=8)
+
+The Lean checks cover the Rule 2 exchange and normalization algebra,
+the two figures, and the surviving suffix. Separation-to-independence
+for arbitrary manipulated PAGs, soundness of Algorithm 1 for the
+reduced joint, and the general soundness and completeness of Algorithm 2
+remain outside these checks.
