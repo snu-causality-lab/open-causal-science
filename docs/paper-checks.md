@@ -34,6 +34,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Shpitser and Pearl (2006) · UAI Corollary 2 with empty conditioning](papers/shpitser-pearl-2006-conditional-idc.md#later-hedge-criterion) | **Verified counterexample** · With empty conditioning, the corollary inherits the refuted arbitrary-subquery hedge condition. |
 | [Witte et al. (2020) · Figure 2B, adjustment claim](papers/witte-et-al-2020-efficient-adjustment.md#figure-2b) | **Verified counterexample** · The drawn graph admits no valid adjustment set for the stated treatment and outcome. |
 | [Chickering (2002) · Appendix C, potential sinks](papers/chickering-2002-greedy-equivalence-search.md#potential-sink-condition) | **Author correction** · The erratum replaces the clique test on neighbors and parents with adjacency requirements for the undirected neighbors. |
+| [Eberhardt, Glymour and Scheines (2005) · Theorem 3.7](papers/eberhardt-et-al-2005-experiment-counts.md#bounded-interventions) | **Author correction** · The author's erratum withdraws the worst-case necessity claim for bounded intervention sets. |
 | [Jung, Park and Lee (2024) · Definition 7, forbidden descendants](papers/jung-park-lee-2024-sequential-adjustment.md#the-stagewise-forbidden-set) | **Author correction** · The revised stagewise graph admits an adjustment on the example chain that the published definition excludes. |
 | [Kim, Hwang and Lee (2024) · Algorithm 3, conditioning-set size](papers/kim-hwang-lee-2024-deduce-dep.md#marginal-independence-in-algorithm-3) | **Author correction** · The revision starts the PC loop at size zero, so marginal independence can remove an edge. |
 | [Lee and Bareinboim (2018) · Theorem 9, enumeration proof](papers/lee-bareinboim-2018-structural-causal-bandits.md#the-enumeration-proof) | **Author correction** · The revised proof treats nested and excluded territories in the enumeration and keeps the theorem’s conclusion. |
@@ -63,6 +64,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Lee and Honavar (2016) · Appendix, maximal pivots and the proof of Lemma 5](papers/lee-honavar-2016-rcd-light.md#the-appendix-corrections) | **Verified discrepancy** · The printed maximal-pivot bound reverses its first right-hand argument, and the printed unequal-pivot index uses an absolute difference. |
 | [Mohan and Pearl (2018) · Example 2, conditional independence](papers/mohan-pearl-2018-consistent-estimation-missing-data.md#conditioning-on-the-response-collider) | **Verified discrepancy** · The stated independence conditions on a collider in Figure 1(b). The same page gives the separation needed for the response ratio. |
 | [Pearl and Paz (2014) · Figure 1 caption, journal p. 79](papers/pearl-paz-2014-confounding-equivalence.md#figure-1) | **Verified discrepancy** · The pair in the caption, `T = {V₁, W₂}` and `Z = {V₂, W₂}`, satisfies Theorem 1's conditions. The pair in the text uses `Z = {V₂, W₁}` and fails them. |
+| [Sharifian, Salehkaleybar and Kiyavash (2025) · §4.2, bipartite edge rule](papers/sharifian-et-al-2025-matching-intervention-design.md#matching-support) | **Verified discrepancy** · The printed entry test uses $W_{\mathrm{ICA}}$. The nonzero-diagonal requirement and Appendix A.4 use $I-W_{\mathrm{ICA}}$. |
 | [Van der Zander, Textor and Liśkiewicz (2015) · Section 3 example](papers/van-der-zander-textor-liskiewicz-2015-conditional-instruments.md#graph-examples) | **Verified discrepancy** · The text says that $Z_1$ and $X$ are initially independent, but the DAG has $Z_1 \to X$; the marginally independent pair is $Z_2$ and $X$. |
 | [Witte et al. (2020) · Figure 2F, projected arrows](papers/witte-et-al-2020-efficient-adjustment.md#figure-2f) | **Verified discrepancy** · The printed projection contains two extra arrows. The panel’s adjustment conclusion still follows. |
 
@@ -78,6 +80,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Henckel, Perković and Maathuis (2022), the O-set in a DAG](papers/henckel-et-al-2022-dag-o-set.md)
 - <a name="jeong-tian-and-bareinboim-2022-lemma-4"></a>[Jeong, Tian and Bareinboim (2022), Lemma 4](papers/jeong-tian-bareinboim-2022-front-door.md)
 - [Smucler, Sapienza and Rotnitzky (2022), adjustment efficiency graph](papers/smucler-et-al-2022-adjustment-efficiency-graph.md)
+- [Henckel, Würtzen and Weichwald (2024), parent adjustment identification distance](papers/henckel-et-al-2024-adjustment-identification-distance.md)
 - <a name="jung-park-and-lee-2024-sequential-adjustment-correction"></a>[Jung, Park and Lee (2024), sequential adjustment correction](papers/jung-park-lee-2024-sequential-adjustment.md)
 
 ## Causal decision making
@@ -135,15 +138,18 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Andrews et al. (2023), BOSS and grow–shrink trees](papers/andrews-et-al-2023-boss.md)
 - [Wang, Qin and Zhou (2023), local background knowledge](papers/wang-qin-zhou-2023-local-background-knowledge.md)
 - <a name="kim-hwang-and-lee-2024-deduce-dep-correction"></a>[Kim, Hwang and Lee (2024), DEDUCE-DEP correction](papers/kim-hwang-lee-2024-deduce-dep.md)
+- [Dai et al. (2025), when selection meets intervention](papers/dai-et-al-2025-selection-intervention.md)
 - [Schubert, Claassen and Magliacane (2025), Sequential Non-Ancestor Pruning](papers/schubert-claassen-magliacane-2025-snap.md)
 - [Park et al. (2026), Breaking Bad](papers/park-et-al-2026-component-parent-deletion.md)
 
 ## Experimental design
 
+- [Eberhardt, Glymour and Scheines (2005), experiments for pair tests](papers/eberhardt-et-al-2005-experiment-counts.md)
 - [He and Geng (2008), active learning with intervention experiments](papers/he-geng-2008-active-learning.md)
 - [Hauser and Bühlmann (2012), interventional Markov equivalence](papers/hauser-buhlmann-2012-interventional-equivalence.md)
 - [Hyttinen, Eberhardt and Hoyer (2013), experiment selection for causal discovery](papers/hyttinen-eberhardt-hoyer-2013-experiment-selection.md)
 - [Hauser and Bühlmann (2014), two optimal strategies for active learning](papers/hauser-buhlmann-2014-active-learning.md)
+- [Hu, Li and Vetta (2014), randomized experimental design for causal graph discovery](papers/hu-li-vetta-2014-randomized-experimental-design.md)
 - [Kocaoglu, Dimakis and Vishwanath (2017), cost-optimal learning of causal graphs](papers/kocaoglu-et-al-2017-cost-optimal-graph-learning.md)
 - [Kocaoglu, Shanmugam and Bareinboim (2017), experimental design with latent variables](papers/kocaoglu-et-al-2017-latent-experimental-design.md)
 - [Ghassami, Salehkaleybar, Kiyavash and Bareinboim (2018), budgeted experiment design](papers/ghassami-et-al-2018-budgeted-experiment-design.md)
@@ -154,6 +160,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Choo and Shiragur (2023), $r$-adaptive causal discovery](papers/choo-shiragur-2023-r-adaptive-search.md)
 - [Elahi, Akbari, Etesami, Kiyavash and Thiran (2024), fast proxy experiment design](papers/elahi-et-al-2024-fast-proxy-experiment-design.md)
 - [Akbari, Etesami and Kiyavash (2025), optimal experiment design](papers/akbari-et-al-2025-optimal-experiment-design.md)
+- [Sharifian, Salehkaleybar and Kiyavash (2025), matching-based intervention design](papers/sharifian-et-al-2025-matching-intervention-design.md)
 
 ## Graph equivalence
 

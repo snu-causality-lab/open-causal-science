@@ -380,3 +380,8 @@ public import OpenCausalScience.Papers.ChooShiragur2023RAdaptivity.SingleCliqueR
 public import OpenCausalScience.Papers.KocaogluEtAl2017Latent.AdjacentTests
 public import OpenCausalScience.Papers.AddankiEtAl2020.StrongSeparation
 public import OpenCausalScience.Papers.AddankiEtAl2020.PColliders
+public import OpenCausalScience.Papers.EberhardtEtAl2005.PairTests
+public import OpenCausalScience.Papers.HuLiVetta2014.SingleExperimentRuns
+public import OpenCausalScience.Papers.DaiEtAl2025.ClinicalProjection
+public import OpenCausalScience.Papers.HenckelEtAl2024.ParentAID
+public import OpenCausalScience.Papers.SharifianEtAl2025.MatchingInterventions
