@@ -186,6 +186,27 @@ an independent oracle that enumerates simple edge-marked paths.
 python tests/compare_lean_mixed_separation.py /path/to/mixed-separation.json
 ```
 
+## Compare path queries and LLC direct effects
+
+The [fixture](../replay/fixtures/path-queries-and-llc.json) gives
+two versions of the shortcut answer in
+[Bello and Honorio's Figure 2](papers/bello-honorio-2018-interventional-path-queries.md#three-vertex-path-queries).
+Both yield the three-vertex chain. The
+[LLC feedback example](papers/hyttinen-eberhardt-hoyer-2012-llc-direct-effects.md#rational-feedback-example)
+supplies three canonical singleton experiments and checks six exact
+direct coefficients, including two zeroes. The fixture encodes each
+effect and coefficient as a source label, a destination label, and a
+rational string.
+
+With CGA in the Python environment, run from the OCS root after
+`lake build`.
+
+```sh
+fixture_dir=$(mktemp -d)
+lake env lean replay/PathQueriesAndLLC.lean > "$fixture_dir/path-queries-and-llc.json"
+python replay/compare_cga_path_queries_and_llc.py "$fixture_dir/path-queries-and-llc.json"
+```
+
 ## Compare constrained minimal m-separators
 
 The [mixed-graph implementation](../OpenCausalScience/Graph/MixedSeparators.lean)

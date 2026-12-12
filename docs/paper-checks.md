@@ -142,10 +142,12 @@ We develop these formalizations to reuse results from the causal graph literatur
 
 - [He and Geng (2008), active learning with intervention experiments](papers/he-geng-2008-active-learning.md)
 - [Hauser and Bühlmann (2012), interventional Markov equivalence](papers/hauser-buhlmann-2012-interventional-equivalence.md)
+- [Hyttinen, Eberhardt and Hoyer (2012), LLC direct effects](papers/hyttinen-eberhardt-hoyer-2012-llc-direct-effects.md)
 - [Hyttinen, Eberhardt and Hoyer (2013), experiment selection for causal discovery](papers/hyttinen-eberhardt-hoyer-2013-experiment-selection.md)
 - [Hauser and Bühlmann (2014), two optimal strategies for active learning](papers/hauser-buhlmann-2014-active-learning.md)
 - [Kocaoglu, Dimakis and Vishwanath (2017), cost-optimal learning of causal graphs](papers/kocaoglu-et-al-2017-cost-optimal-graph-learning.md)
 - [Kocaoglu, Shanmugam and Bareinboim (2017), experimental design with latent variables](papers/kocaoglu-et-al-2017-latent-experimental-design.md)
+- [Bello and Honorio (2018), interventional path queries](papers/bello-honorio-2018-interventional-path-queries.md)
 - [Ghassami, Salehkaleybar, Kiyavash and Bareinboim (2018), budgeted experiment design](papers/ghassami-et-al-2018-budgeted-experiment-design.md)
 - [Lindgren et al. (2018), sparse intervention design](papers/lindgren-et-al-2018-sparse-intervention-design.md)
 - [Addanki et al. (2020), intervention incidence and p-colliders](papers/addanki-et-al-2020-cost-aware-latent-design.md)
