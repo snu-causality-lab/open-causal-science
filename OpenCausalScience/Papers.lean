@@ -387,3 +387,6 @@ public import OpenCausalScience.Papers.HuLiVetta2014.SingleExperimentRuns
 public import OpenCausalScience.Papers.DaiEtAl2025.ClinicalProjection
 public import OpenCausalScience.Papers.HenckelEtAl2024.ParentAID
 public import OpenCausalScience.Papers.SharifianEtAl2025.MatchingInterventions
+public import OpenCausalScience.Papers.AnandEtAl2023.ClusterQuotient
+public import OpenCausalScience.Papers.AnandEtAl2025.OrientationExamples
+public import OpenCausalScience.Papers.AnandEtAl2026.SeparatorsAndR1

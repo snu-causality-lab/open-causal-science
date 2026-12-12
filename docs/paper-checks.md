@@ -44,6 +44,9 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Shpitser and Pearl (2006) · AAAI Corollary 3](papers/shpitser-pearl-2006-joint-id.md#the-hedge-criterion) | **Author correction** · The 2023 note replaces the arbitrary-subquery hedge condition with a criterion for the exact query. |
 | [Van der Zander, Liśkiewicz and Textor (2019, 2023) · Lemma 2, step 4 complexity](papers/van-der-zander-et-al-2019-ancestral-graphs.md#step-4-complexity) | **Author correction** · The corrigendum revises the bound for the explicit parent-pair loop. Its check count can grow cubically. |
 | [Akbari, Etesami and Kiyavash (2025) · Definition 5 and Algorithm 1](papers/akbari-et-al-2025-optimal-experiment-design.md#hedge-hull-with-no-proper-hedge) | **Verified discrepancy** · The algorithm returns the target when the union of proper hedges is empty. |
+| [Anand et al. (2023) · Figure 1(d)](papers/anand-et-al-2023-cluster-dags.md#figure-1) | **Verified discrepancy** · The dashed X↔Z in the drawing has no cross-cluster witness in Figure 1(a); the directed cycle still makes the partition inadmissible. |
+| [Anand et al. (2025) · R0 and Algorithm 2](papers/anand-et-al-2025-cloc.md#r0-and-algorithm-2) | **Verified discrepancy** · Adding the middle block can open an external collider while the middle block points to an endpoint. |
+| [Anand et al. (2025) · R5 and Algorithm 3](papers/anand-et-al-2025-cloc.md#r5-and-algorithm-3) | **Verified discrepancy** · The global CI query can produce a connection mark whose block is not a child of the middle block, as required by Definition 6. |
 | [Boeken, Zoeter and Mooij (2024) · Appendix B, proof of Proposition 11](papers/boeken-et-al-2024-domain-pivot.md#appendix-b-xor-models) | **Verified discrepancy** · The displayed XOR equations assign the target means to the two models in the reverse order from the text. |
 | [Carey, Lee and Evans (2024) · Definition 16 and Appendix C](papers/carey-lee-evans-2024-value-of-information.md#definition-16-and-appendix-c) | **Verified discrepancy** · The printed size bound alone leaves room for an injective packing of fork tables into complete response signatures. |
 | [Carey, Lee and Evans (2024) · Lemma 23, proof in Appendix B.7](papers/carey-lee-evans-2024-value-of-information.md#lemma-23) | **Verified discrepancy** · The middle fork leg can pass through the last control-path parent. |
@@ -138,8 +141,10 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Andrews et al. (2023), BOSS and grow–shrink trees](papers/andrews-et-al-2023-boss.md)
 - [Wang, Qin and Zhou (2023), local background knowledge](papers/wang-qin-zhou-2023-local-background-knowledge.md)
 - <a name="kim-hwang-and-lee-2024-deduce-dep-correction"></a>[Kim, Hwang and Lee (2024), DEDUCE-DEP correction](papers/kim-hwang-lee-2024-deduce-dep.md)
+- [Anand et al. (2025), orientation in CLOC](papers/anand-et-al-2025-cloc.md)
 - [Dai et al. (2025), when selection meets intervention](papers/dai-et-al-2025-selection-intervention.md)
 - [Schubert, Claassen and Magliacane (2025), Sequential Non-Ancestor Pruning](papers/schubert-claassen-magliacane-2025-snap.md)
+- [Anand et al. (2026), causal discovery over clusters with latent confounding](papers/anand-et-al-2026-lccloc.md)
 - [Park et al. (2026), Breaking Bad](papers/park-et-al-2026-component-parent-deletion.md)
 
 ## Experimental design
@@ -234,6 +239,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Jaber et al. (2022), marginal and conditional identification in a PAG](papers/jaber-et-al-2022-marginal-idp.md)
 - <a name="kivva-et-al-2022-example-2"></a>[Kivva et al. (2022), Example 2](papers/kivva-et-al-2022-general-identifiability.md)
 - [Mokhtarian et al. (2022), identification with control-variable CSI](papers/mokhtarian-et-al-2022-control-variable-csi.md)
+- [Anand et al. (2023), cluster DAGs](papers/anand-et-al-2023-cluster-dags.md)
 - [Richardson et al. (2023), nested Markov properties](papers/richardson-et-al-2023-nested-markov.md)
 - [Shpitser (2023), hedges for the exact query](papers/shpitser-2023-id-failure.md)
 - [Boeken, Zoeter and Mooij (2024), domain-pivot identification](papers/boeken-et-al-2024-domain-pivot.md)
