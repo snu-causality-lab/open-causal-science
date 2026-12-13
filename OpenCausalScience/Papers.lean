@@ -397,3 +397,7 @@ public import OpenCausalScience.Papers.RibeiroHeider2026.CompatibilityScore
 public import OpenCausalScience.Papers.DaSilvaEtAl2026.ExpertFeedback
 public import OpenCausalScience.Papers.LiuEtAl2026MILCS.InterventionProjection
 public import OpenCausalScience.Papers.LiuEtAl2026MILCS.BlanketSeparator
+public import OpenCausalScience.Papers.LiuEtAl2026MILCS.InducingWitnesses
+public import OpenCausalScience.Papers.LiuEtAl2026MILCS.LocalColliders
+public import OpenCausalScience.Papers.LiuEtAl2026MILCS.IntegratedR1
+public import OpenCausalScience.Papers.LiuEtAl2026MILCS.OrientGExample
