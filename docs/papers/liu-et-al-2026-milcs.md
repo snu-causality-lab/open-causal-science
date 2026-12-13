@@ -76,7 +76,7 @@ collider augmentation. This is membership in the graphical blanket.
 checks the centered V1 implication and both directions of V2 at the
 level of exact separator search and R0. In V1, the two target
 adjacencies transfer to the full MAG. The separator of the outside pair
-omits the middle, so both edges point into it. In V2, the forward
+omits the middle, so both edges have arrowheads there. In V2, the forward
 direction uses full-MAG nonancestry for the two heads at the off-center
 middle. If the off-center pair were nonadjacent, its anterior-augmented
 neighbor separator would lie inside the target blanket. The reverse
@@ -120,26 +120,42 @@ $U\leftrightarrow A\leftrightarrow B\leftrightarrow K\leftrightarrow L\leftright
 Each bidirected edge can be realized by its own latent parent. The two
 hard intervention targets $\{H\}$ and $\{A\}$ meet Assumption 1.
 
+For a population realization, use a linear Gaussian model on this DAG
+with independently randomized hard interventions as in Eq. (1).
+The nonfaithful parameters in each post-intervention DAG have measure
+zero. Each regime takes a coordinate projection of the shared edge
+coefficients and noise variances, including the separate randomized
+target variances. The union of the two excluded sets still has measure
+zero, so one model can give both faithful CI oracles.
+[Eq. (1)](https://arxiv.org/pdf/2612.10686v1#page=5) ·
+[Gaussian faithfulness](https://doi.org/10.1214/12-AOS1080)
+
 | Regime | Information in the first round at $B$ |
 | --- | --- |
 | $do(H)$ | $A$ and $G$ are dependent marginally and have the unique singleton separator $\{B\}$. The unshielded collider $A$–$B$–$K$ supplies a head at $B$ on $A$–$B$. The $B$–$G$ edge is absent from the regime skeleton. |
 | $do(A)$ | $A$ is isolated. The inducing path $B\leftrightarrow K\leftrightarrow L\leftrightarrow G$ gives a $B$–$G$ adjacency. The unshielded collider $B$–$G$–$H$ supplies a head at $G$. |
 
-In $do(H)$ the only candidates for a middle vertex on $B$–$V$–$G$
-are $M$ and $N$. Both are noncolliders, so the $B$-focused extraction
-has no edge incident to $G$. Its separator therefore cannot remove
-$B$–$G$ under Definition 1. In $do(A)$ every other neighbor of $B$
-is adjacent to $G$, so Phase I R1 supplies no tail at $B$ on $B$–$G$.
-Since $B$ is an ancestor of $G$ in this regime, the sound local rules
-also cannot put a head at $B$ on that edge. Thus Phase II receives the
-unshielded triple $A *\!\to B \circ\!\to G$. Line 4 of Algorithm 3
-uses the separator and the incoming head from $do(H)$ and line 5
-sets $B\to G$.
+Neither regime supplies an $A$–$G$ edge, so the triple in the
+merged graph is unshielded. In $do(H)$ the only candidates for a middle
+vertex on $B$–$V$–$G$ are $M$ and $N$. Both are noncolliders, so the
+$B$-focused extraction has no edge incident to $G$. Definition 1
+requires an incident head at $G$ to use a $B$–$G$ separation from
+that regime to remove the merged edge. The procedure stores separators
+before focal extraction, so it still records $\operatorname{Sep}_{do(H)}(A,G)=\{B\}$.
 
-The original graph has no direct $B$–$G$ edge. A path leaving $B$
+In $do(A)$ every other neighbor of $B$ is adjacent to $G$, so Phase I
+R1 supplies no tail at $B$ on $B$–$G$. Since $B$ is an ancestor of $G$
+in this regime, the sound local rules also cannot put a head at $B$
+on that edge. The merged graph therefore contains the unshielded triple
+$A *\!\to B \circ\!\to G$. Algorithm 3 uses the stored $A$–$G$ separator
+and the head at $B$ on $A$–$B$, both from $do(H)$, to set $B\to G$.
+
+The original ADMG has no direct $B$–$G$ edge. A walk leaving $B$
 with a tail starts through $M$ or $N$, and it cannot continue to
-$G$ using collider turns. Lean checks this impossibility even for
-walks, as well as the actual inducing path with a head at $B$.
+$G$ using only collider turns. Thus even though $B$ is an ancestor of
+$G$, its inducing witness begins with a head at $B$. The Lean
+check uses the actual transitions of a collider walk and verifies the
+bidirected inducing witness separately.
 [Definition 1](https://arxiv.org/pdf/2612.10686v1#page=9) ·
 [Algorithm 3 and Proposition 1](https://arxiv.org/pdf/2612.10686v1#page=35)
 
@@ -151,18 +167,24 @@ has a direct edge, `same_regime_r1_direct` also establishes the
 corresponding direct mark. The printed rule's first-round failure
 breaks the invariant used in Appendix E.6 to prove Theorem 5.
 The printed stopping condition leaves “determined” unspecified.
-An implementation that stops once every focal incident mark is
-definite would return the erroneous edge on this example. The
-first-round claim is independent of that stopping choice.
+In the first regime, R0 on $U$–$A$–$B$, $A$–$B$–$K$, and
+$B$–$K$–$L$ gives $A\leftrightarrow B\leftrightarrow K$.
+R1 orients $B\to M$ and $B\to N$ using the head on $A$–$B$.
+These definite marks survive the merge. With the new $B\to G$,
+all marks on edges incident to $B$ are then definite. Stopping at
+that point returns the erroneous edge. Proposition 1 already fails
+at the first application, regardless of the stopping choice.
 [Theorem 5](https://arxiv.org/pdf/2612.10686v1#page=11) ·
 [Appendix E.6](https://arxiv.org/pdf/2612.10686v1#page=32)
 
-The Lean proofs check the general graph implications and exact oracle
-facts named above. The deduction of the first-round learner output
-from the checked oracle facts uses the printed R0–R3 rules and focal
-extraction. Population faithfulness, the source's general marginal
-MAG/PAG bridge, and a full implementation of Algorithms 1 and 3 are
-outside this formalization. No experiments are involved in the check.
+The finite Lean check covers conservativity, the two blanket regions
+and exact oracle skeletons around $B$, the unique singleton separator
+for $A,G$ in $do(H)$, the induced adjacency in $do(A)$, and the failed
+original endpoint witness. The first-round deduction above applies
+the source's local orientation, extraction and merging steps to those
+facts. Population faithfulness, the general marginal MAG/PAG bridge,
+and an implementation of the full MILCS loop remain outside this
+formalization.
 
 From the repository root:
 
