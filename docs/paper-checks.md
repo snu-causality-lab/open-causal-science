@@ -147,6 +147,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Schubert, Claassen and Magliacane (2025), Sequential Non-Ancestor Pruning](papers/schubert-claassen-magliacane-2025-snap.md)
 - [Anand et al. (2026), causal discovery over clusters with latent confounding](papers/anand-et-al-2026-lccloc.md)
 - [da Silva et al. (2026), expert feedback for ancestral graphs](papers/da-silva-et-al-2026-agfn.md)
+- [Liu et al. (2026), local discovery from multiple hard interventions](papers/liu-et-al-2026-milcs.md)
 - [Park et al. (2026), Breaking Bad](papers/park-et-al-2026-component-parent-deletion.md)
 - [Ribeiro and Heider (2026), dcFCI compatibility scores](papers/ribeiro-heider-2026-dcfci.md)
 

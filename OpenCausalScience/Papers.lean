@@ -395,3 +395,5 @@ public import OpenCausalScience.Papers.YvernesEtAl2025.RuleThreeMonotonicity
 public import OpenCausalScience.Papers.RibeiroEtAl2024.AnchorFCI
 public import OpenCausalScience.Papers.RibeiroHeider2026.CompatibilityScore
 public import OpenCausalScience.Papers.DaSilvaEtAl2026.ExpertFeedback
+public import OpenCausalScience.Papers.LiuEtAl2026MILCS.InterventionProjection
+public import OpenCausalScience.Papers.LiuEtAl2026MILCS.BlanketSeparator
