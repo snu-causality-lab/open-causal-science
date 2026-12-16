@@ -404,4 +404,5 @@ public import OpenCausalScience.Papers.LiuEtAl2026MILCS.OrientGExample
 public import OpenCausalScience.Papers.ZhouElahiKocaoglu2024.CutPriors
 public import OpenCausalScience.Papers.ZhouElahiKocaoglu2025.TwinAugmentation
 public import OpenCausalScience.Papers.ZhouKocaoglu2026.TransitNodes
+public import OpenCausalScience.Papers.ZhouKocaoglu2026.OrientationAudit
 public import OpenCausalScience.Papers.SunEtAl2026VISTA.Integration

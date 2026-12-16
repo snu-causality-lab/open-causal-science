@@ -72,6 +72,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Sun et al. (2026) · Appendix C, Algorithm 2](papers/sun-et-al-2026-vista.md#progress-of-the-printed-fas-loop) | **Verified discrepancy** · The printed loop makes no progress on a directed triangle because it omits the prose branch for graphs with neither a source nor a sink. |
 | [Van der Zander, Textor and Liśkiewicz (2015) · Section 3 example](papers/van-der-zander-textor-liskiewicz-2015-conditional-instruments.md#graph-examples) | **Verified discrepancy** · The text says that $Z_1$ and $X$ are initially independent, but the DAG has $Z_1 \to X$; the marginally independent pair is $Z_2$ and $X$. |
 | [Witte et al. (2020) · Figure 2F, projected arrows](papers/witte-et-al-2020-efficient-adjustment.md#figure-2f) | **Verified discrepancy** · The printed projection contains two extra arrows. The panel’s adjustment conclusion still follows. |
+| [Zhou and Kocaoglu (2026) · Appendix C, Algorithm 8](papers/zhou-kocaoglu-2026-soft-intervention-completeness.md#outer-endpoints-in-the-printed-r0-step) | **Verified discrepancy** · The printed R0 step fixes outer tails and can exclude a valid I-MAG. |
 
 <a name="browse-by-topic"></a>
 
