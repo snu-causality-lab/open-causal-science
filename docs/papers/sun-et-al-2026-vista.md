@@ -1,0 +1,43 @@
+# Sun et al. (2026), VISTA modular subgraph integration
+
+<!-- topic: Discovery -->
+
+[Paper index](../paper-checks.md)
+
+> **Verified discrepancy** · [Appendix C, Algorithm 2](#progress-of-the-printed-fas-loop) · The printed loop makes no progress on a directed triangle because it omits the prose branch for graphs with neither a source nor a sink.
+
+VISTA learns local structures on estimated Markov blankets, merges
+directions by weighted votes, and removes cycles. This record uses
+the explicitly requested preprint arXiv:2601.21014v2.
+[arXiv v2](https://arxiv.org/abs/2601.21014v2)
+
+## Blanket coverage and opposite votes
+
+[Integration.lean](../../OpenCausalScience/Papers/SunEtAl2026VISTA/Integration.lean)
+checks Proposition 3.1 for the graphical collider blanket. Every
+original edge belongs to each of its two endpoint-induced subgraphs.
+The proof applies in particular to DAGs. It concerns the true
+induced graphs. Marginalizing variables outside a blanket can add
+edges and local statistical learners introduce additional assumptions.
+
+For positive occurrence in Eq. (2), represent the scalar confidence
+and threshold in common integer units. Lean proves that both directions
+can pass only if the threshold is at most half the confidence. If the
+vote counts are equal, that condition is sufficient as well. The
+confidence is an input to this result. The exponential model for the
+confidence and the sampling bounds of Theorems 3.2–3.5 are outside the proof.
+[Proposition 3.1 and Eq. (2)](https://arxiv.org/pdf/2601.21014v2#page=4)
+
+## Progress of the printed FAS loop
+
+On a directed triangle with positive edge weights, no vertex is a source
+or sink. Lean checks this guard explicitly. The printed first loop of
+Algorithm 2 has no update for that input, so it cannot reach its
+cycle-deletion stage. Appendix C's prose supplies the missing case by
+selecting a vertex of largest absolute degree imbalance when there is
+neither a source nor a sink. This discrepancy concerns the displayed
+pseudocode. Figure 2 also places threshold filtering inside the vote
+stage, while Algorithm 1 and §3.1 filter after FAS.
+[Appendix C](https://arxiv.org/pdf/2601.21014v2#page=19) ·
+[Figure 2](https://arxiv.org/pdf/2601.21014v2#page=5) ·
+[Algorithm 1](https://arxiv.org/pdf/2601.21014v2#page=17)

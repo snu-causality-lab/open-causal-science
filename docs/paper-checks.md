@@ -69,6 +69,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 | [Mohan and Pearl (2018) · Example 2, conditional independence](papers/mohan-pearl-2018-consistent-estimation-missing-data.md#conditioning-on-the-response-collider) | **Verified discrepancy** · The stated independence conditions on a collider in Figure 1(b). The same page gives the separation needed for the response ratio. |
 | [Pearl and Paz (2014) · Figure 1 caption, journal p. 79](papers/pearl-paz-2014-confounding-equivalence.md#figure-1) | **Verified discrepancy** · The pair in the caption, `T = {V₁, W₂}` and `Z = {V₂, W₂}`, satisfies Theorem 1's conditions. The pair in the text uses `Z = {V₂, W₁}` and fails them. |
 | [Sharifian, Salehkaleybar and Kiyavash (2025) · §4.2, bipartite edge rule](papers/sharifian-et-al-2025-matching-intervention-design.md#matching-support) | **Verified discrepancy** · The printed entry test uses $W_{\mathrm{ICA}}$. The nonzero-diagonal requirement and Appendix A.4 use $I-W_{\mathrm{ICA}}$. |
+| [Sun et al. (2026) · Appendix C, Algorithm 2](papers/sun-et-al-2026-vista.md#progress-of-the-printed-fas-loop) | **Verified discrepancy** · The printed loop makes no progress on a directed triangle because it omits the prose branch for graphs with neither a source nor a sink. |
 | [Van der Zander, Textor and Liśkiewicz (2015) · Section 3 example](papers/van-der-zander-textor-liskiewicz-2015-conditional-instruments.md#graph-examples) | **Verified discrepancy** · The text says that $Z_1$ and $X$ are initially independent, but the DAG has $Z_1 \to X$; the marginally independent pair is $Z_2$ and $X$. |
 | [Witte et al. (2020) · Figure 2F, projected arrows](papers/witte-et-al-2020-efficient-adjustment.md#figure-2f) | **Verified discrepancy** · The printed projection contains two extra arrows. The panel’s adjustment conclusion still follows. |
 
@@ -151,6 +152,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Liu et al. (2026), local discovery from multiple hard interventions](papers/liu-et-al-2026-milcs.md)
 - [Park et al. (2026), Breaking Bad](papers/park-et-al-2026-component-parent-deletion.md)
 - [Ribeiro and Heider (2026), dcFCI compatibility scores](papers/ribeiro-heider-2026-dcfci.md)
+- [Sun et al. (2026), VISTA modular subgraph integration](papers/sun-et-al-2026-vista.md)
 
 ## Experimental design
 
@@ -251,6 +253,12 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Yvernes et al. (2025), causal calculus for cyclic Cluster-DAGs](papers/yvernes-et-al-2025-cyclic-cluster-dags.md)
 - [Chen and Darwiche (2026), state-specific identifiability](papers/chen-darwiche-2026-state-specific-identifiability.md)
 - [Duarte and Solus (2026), context-specific trees](papers/duarte-solus-2026-context-specific-trees.md)
+
+## Interventions
+
+- [Zhou, Elahi and Kocaoglu (2024), sample-efficient Bayesian learning from interventions](papers/zhou-elahi-kocaoglu-2024-bayesian-interventions.md)
+- [Zhou, Elahi and Kocaoglu (2025), characterization and learning from hard interventions](papers/zhou-elahi-kocaoglu-2025-hard-interventions.md)
+- [Zhou and Kocaoglu (2026), towards completeness under known soft targets](papers/zhou-kocaoglu-2026-soft-intervention-completeness.md)
 
 ## Linear graphical models
 
