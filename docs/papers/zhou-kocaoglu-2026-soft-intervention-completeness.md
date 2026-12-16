@@ -16,9 +16,10 @@ rules. This record uses the ICML 2026 proceedings version.
 
 [TransitNodes.lean](../../OpenCausalScience/Papers/ZhouKocaoglu2026/TransitNodes.lean)
 proves the graph implication in Lemma 5.1 from a vertex-simple inducing
-path in the augmented ADMG. If its endpoints are an exogenous indicator
-and a non-target, the first interior vertex is a target and an ancestor of
-the non-target. The remaining path is inducing and starts with a head at
+path in the augmented ADMG. Its interior vertices are colliders, each
+ancestral to at least one endpoint. If the endpoints are an exogenous
+indicator and a non-target, the first interior vertex is a target and
+an ancestor of the non-target. The remaining path is inducing and starts with a head at
 that target. This proves the transit-node step used in Rule 9 when only
 one target can supply both the ancestry and the induced adjacency.
 [Proceedings PDF, §§4–5](https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhou26s/zhou26s.pdf#page=5)

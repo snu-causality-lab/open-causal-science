@@ -15,8 +15,8 @@ the explicitly requested preprint arXiv:2601.21014v2.
 
 [Integration.lean](../../OpenCausalScience/Papers/SunEtAl2026VISTA/Integration.lean)
 checks Proposition 3.1 for the graphical collider blanket. Every
-original edge belongs to each of its two endpoint-induced subgraphs.
-The proof applies in particular to DAGs. It concerns the true
+original edge belongs to the subgraph induced by either endpoint
+and its blanket. The proof applies in particular to DAGs. It concerns the true
 induced graphs. Marginalizing variables outside a blanket can add
 edges and local statistical learners introduce additional assumptions.
 
@@ -25,7 +25,7 @@ and threshold in common integer units. Lean proves that both directions
 can pass only if the threshold is at most half the confidence. If the
 vote counts are equal, that condition is sufficient as well. The
 confidence is an input to this result. The exponential model for the
-confidence and the sampling bounds of Theorems 3.2–3.5 are outside the proof.
+confidence, concentration bounds and consistency claim are outside the proof.
 [Proposition 3.1 and Eq. (2)](https://arxiv.org/pdf/2601.21014v2#page=4)
 
 ## Progress of the printed FAS loop
@@ -36,8 +36,8 @@ Algorithm 2 has no update for that input, so it cannot reach its
 cycle-deletion stage. Appendix C's prose supplies the missing case by
 selecting a vertex of largest absolute degree imbalance when there is
 neither a source nor a sink. This discrepancy concerns the displayed
-pseudocode. Figure 2 also places threshold filtering inside the vote
-stage, while Algorithm 1 and §3.1 filter after FAS.
+pseudocode. Figure 2 passes the threshold to `WV` before calling
+`post_prune`. Algorithm 1 and §3.1 explicitly place filtering after FAS.
 [Appendix C](https://arxiv.org/pdf/2601.21014v2#page=19) ·
 [Figure 2](https://arxiv.org/pdf/2601.21014v2#page=5) ·
 [Algorithm 1](https://arxiv.org/pdf/2601.21014v2#page=17)
