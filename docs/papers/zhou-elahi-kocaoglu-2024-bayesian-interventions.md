@@ -1,6 +1,6 @@
 # Zhou, Elahi and Kocaoglu (2024), sample-efficient Bayesian learning from interventions
 
-<!-- topic: Interventions -->
+<!-- topic: Experimental design -->
 
 [Paper index](../paper-checks.md)
 

@@ -1,6 +1,6 @@
 # Zhou and Kocaoglu (2026), towards completeness under known soft targets
 
-<!-- topic: Interventions -->
+<!-- topic: Discovery -->
 
 [Paper index](../paper-checks.md)
 

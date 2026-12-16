@@ -147,12 +147,14 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Anand et al. (2025), orientation in CLOC](papers/anand-et-al-2025-cloc.md)
 - [Dai et al. (2025), when selection meets intervention](papers/dai-et-al-2025-selection-intervention.md)
 - [Schubert, Claassen and Magliacane (2025), Sequential Non-Ancestor Pruning](papers/schubert-claassen-magliacane-2025-snap.md)
+- [Zhou, Elahi and Kocaoglu (2025), characterization and learning from hard interventions](papers/zhou-elahi-kocaoglu-2025-hard-interventions.md)
 - [Anand et al. (2026), causal discovery over clusters with latent confounding](papers/anand-et-al-2026-lccloc.md)
 - [da Silva et al. (2026), expert feedback for ancestral graphs](papers/da-silva-et-al-2026-agfn.md)
 - [Liu et al. (2026), local discovery from multiple hard interventions](papers/liu-et-al-2026-milcs.md)
 - [Park et al. (2026), Breaking Bad](papers/park-et-al-2026-component-parent-deletion.md)
 - [Ribeiro and Heider (2026), dcFCI compatibility scores](papers/ribeiro-heider-2026-dcfci.md)
 - [Sun et al. (2026), VISTA modular subgraph integration](papers/sun-et-al-2026-vista.md)
+- [Zhou and Kocaoglu (2026), towards completeness under known soft targets](papers/zhou-kocaoglu-2026-soft-intervention-completeness.md)
 
 ## Experimental design
 
@@ -173,6 +175,7 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Choo, Shiragur and Bhattacharyya (2022), verification of causal DAGs](papers/choo-shiragur-bhattacharyya-2022-dag-verification.md)
 - [Choo and Shiragur (2023), $r$-adaptive causal discovery](papers/choo-shiragur-2023-r-adaptive-search.md)
 - [Elahi, Akbari, Etesami, Kiyavash and Thiran (2024), fast proxy experiment design](papers/elahi-et-al-2024-fast-proxy-experiment-design.md)
+- [Zhou, Elahi and Kocaoglu (2024), sample-efficient Bayesian learning from interventions](papers/zhou-elahi-kocaoglu-2024-bayesian-interventions.md)
 - [Akbari, Etesami and Kiyavash (2025), optimal experiment design](papers/akbari-et-al-2025-optimal-experiment-design.md)
 - [Sharifian, Salehkaleybar and Kiyavash (2025), matching-based intervention design](papers/sharifian-et-al-2025-matching-intervention-design.md)
 
@@ -253,12 +256,6 @@ We develop these formalizations to reuse results from the causal graph literatur
 - [Yvernes et al. (2025), causal calculus for cyclic Cluster-DAGs](papers/yvernes-et-al-2025-cyclic-cluster-dags.md)
 - [Chen and Darwiche (2026), state-specific identifiability](papers/chen-darwiche-2026-state-specific-identifiability.md)
 - [Duarte and Solus (2026), context-specific trees](papers/duarte-solus-2026-context-specific-trees.md)
-
-## Interventions
-
-- [Zhou, Elahi and Kocaoglu (2024), sample-efficient Bayesian learning from interventions](papers/zhou-elahi-kocaoglu-2024-bayesian-interventions.md)
-- [Zhou, Elahi and Kocaoglu (2025), characterization and learning from hard interventions](papers/zhou-elahi-kocaoglu-2025-hard-interventions.md)
-- [Zhou and Kocaoglu (2026), towards completeness under known soft targets](papers/zhou-kocaoglu-2026-soft-intervention-completeness.md)
 
 ## Linear graphical models
 

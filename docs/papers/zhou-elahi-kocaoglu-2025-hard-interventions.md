@@ -1,6 +1,6 @@
 # Zhou, Elahi and Kocaoglu (2025), characterization and learning from hard interventions
 
-<!-- topic: Interventions -->
+<!-- topic: Discovery -->
 
 [Paper index](../paper-checks.md)
 
