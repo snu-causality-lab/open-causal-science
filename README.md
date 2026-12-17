@@ -1,6 +1,6 @@
 # Open Causal Science
 
-Open Causal Science is a Lean 4 library of formal definitions, proofs, and examples from research on causal inference, causal discovery, and graphical models. Each paper record links to the source version and Lean statements, gives the assumptions, and explains which results Lean checks.
+Open Causal Science is a Lean 4 library of formal definitions, proofs, and examples from research on causal inference, causal discovery, and graphical models. Each paper record gives the source version and assumptions. It links to the Lean proofs and distinguishes general theorems, checks of individual examples, and results that still need formalization.
 
 ## Find a result
 
@@ -20,6 +20,22 @@ lake build +OpenCausalScience.Examples.DSeparation
 ```
 
 The build should end with `Build completed successfully`. In [the example](OpenCausalScience/Examples/DSeparation.lean), `collider_separated_given_empty` checks the two parents are d-separated before conditioning, and `collider_connected_given_middle` checks they become connected when the collider is conditioned on. To import and inspect one of these results in your own project, follow the [dependency and import instructions](docs/structure.md#downstream-projects).
+
+## Check a paper result
+
+In Figure 2b of Witte et al. (2020), each of four candidate adjustment sets fails to d-separate `X₂` and `Y` in the proper back-door graph. The [paper companion](docs/papers/witte-et-al-2020-efficient-adjustment.md#figure-2b) explains the graph and links to the [Lean proof](OpenCausalScience/Papers/WitteEtAl2020/Figure2B.lean).
+
+From the same checkout, build the paper's module and inspect the theorem statement.
+
+```sh
+lake build OpenCausalScience.Papers.WitteEtAl2020.Figure2B
+lake env lean --stdin <<'LEAN'
+import OpenCausalScience.Papers.WitteEtAl2020.Figure2B
+#check OpenCausalScience.WitteFigure2B.candidateSetsFailToSeparate
+LEAN
+```
+
+The build checks the proof, and `#check` prints the theorem statement. The list `[some false, some false, some false, some false]` records that d-separation fails for each of the four candidate sets.
 
 ## Run the checks
 
