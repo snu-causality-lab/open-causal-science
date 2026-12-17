@@ -1,9 +1,8 @@
-# Project guide
+# Working in Open Causal Science
 
-Follow the workspace guide. The README gives readers the project scope, entry points, and build commands. The foundations guide traces dependencies across papers. Each paper companion records the source and verification scope.
+Use the [README](README.md) for setup and build commands, the [module guide](docs/structure.md) for contributions, and the [paper records](docs/paper-checks.md) for source versions, theorem assumptions, and verified scope.
 
-Follow [the module and naming conventions](docs/structure.md) when adding or moving Lean declarations. Use the specific module needed for each import.
-
-Use the pinned Lean toolchain and Lake manifest. Verify changed public modules with `lake build` and inspect the axiom dependencies of the statements listed in `OpenCausalScience/Axioms.lean`. Run substantial builds on GSDS. Keep local build products outside the repository history.
-
-Record the source version, the source statement, the Lean declaration, and any change in assumptions for each case. Use published sources and public dependency revisions for the reader-facing package.
+- Start a paper task at its record and follow the links to the source and Lean declarations. When reporting a result, name the exact declaration and its assumptions. Describe a finite example as evidence for the inputs it checks.
+- Follow [module placement and naming](docs/structure.md). Import the specific module you need, and use the pinned toolchain and Lake manifest. Use publicly accessible source versions and dependency revisions.
+- Complete proofs without `sorry`, `admit`, or new axioms. When a result needs an unformalized premise, make the premise explicit and record it in the [paper record](docs/structure.md#paper-records).
+- Build changed modules and inspect the axiom reports for affected declarations. Follow the [root or Mathlib build instructions](README.md#run-the-checks) for the package you changed. Use the [paper index generator](docs/structure.md#paper-records) when a paper record changes. Keep build outputs out of commits.

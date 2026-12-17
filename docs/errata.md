@@ -1,8 +1,8 @@
-# Homepage corrections and Lean
+# Errata reviews
 
-The homepage marks author-hosted corrections with ✦. The General Identifiability paper's `errata` link points to the authors' technical report R-46e. The reviews cover each correction listed in these documents. They record source locations and distinguish Lean results, executable examples, and changes reviewed in the text. [Publications page](https://www.sanghacklee.me/publications/)
+These reviews cover author-posted corrections marked with ✦ on Sanghack Lee’s publications page. Each review identifies the corrected source and states which results Lean proves, which examples it checks, and which changes were reviewed in the text. [Publications page](https://www.sanghacklee.me/publications/)
 
-| Published paper | Homepage correction | Selected Lean results and full review |
+| Published paper | Correction | Selected Lean results and full review |
 | --- | --- | --- |
 | [Yeom et al., Interventional Outcomes over Time, UAI 2026](https://proceedings.mlr.press/v337/yeom26a.html) | [2026-10-15](https://www.sanghacklee.me/ai-corrected/TSCNF_AI_corrected_2026-10-15.pdf) | Equality of supported finite intervention rollouts, Jacobian support, and path cancellation. [Review](errata-reviews/graphs-and-identification.md#yeom-et-al-2026) |
 | [Kim et al., Causal Representation Learning with Internal Auxiliaries, UAI 2026](https://proceedings.mlr.press/v337/kim26e.html) | [2026-10-15](https://www.sanghacklee.me/ai-corrected/CRL_internal_auxiliaries_AI_corrected_2026-10-15.pdf) | Corrected Bayes-ball on finite DAGs, and matched block factorization on connected product supports under the stated derivative and matching assumptions. [Review](errata-reviews/graphs-and-identification.md#kim-et-al-2026) |

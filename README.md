@@ -1,31 +1,42 @@
 # Open Causal Science
 
-Open Causal Science is a Lean library for reusing results from published research in causal inference, causal discovery, and statistical graphical models. Each paper companion links the source version to the Lean statements, states the assumptions, and distinguishes general proofs, concrete examples checked in Lean, and open questions.
+Open Causal Science is a Lean 4 library of formal definitions, proofs, and examples from research on causal inference, causal discovery, and graphical models. Each paper record links to the source version and Lean statements, gives the assumptions, and explains which results Lean checks.
 
-## Browse the formalizations
+## Find a result
 
-- [Paper index](docs/paper-checks.md#browse-by-topic) covers graphical Markov models, adjustment, identification, discovery, selection, missing data, and more.
-- [Foundations](docs/foundations.md) traces results and their mathematical dependencies. The [module guide](docs/structure.md) shows which Lean modules to import and how to [reuse them in another project](docs/structure.md#downstream-projects).
-- [Notation](docs/notation/README.md) compares the symbols and assumptions used in adjustment, fixed-graph identification, and PAG/MAG equivalence.
-- [Corrections and counterexamples](docs/paper-checks.md#corrections-and-counterexamples) links specific statements to the evidence. The [errata reviews](docs/errata.md) document what the Lean checks cover in author-posted revisions.
-- [Causal Graph Algorithms (CGA)](docs/cga.md) connects implementation operations to Lean reference results and records where the executable outputs were compared.
+- [Paper index](docs/paper-checks.md#browse-by-topic) lists the formalizations by topic. Open a paper record to find the theorem, figure, or algorithm it covers.
+- [Foundations](docs/foundations.md) traces how results build on each other. The [notation guides](docs/notation/README.md) match paper symbols to the Lean definitions.
+- [Corrections and counterexamples](docs/paper-checks.md#corrections-and-counterexamples) links the affected statements to their evidence. [Errata reviews](docs/errata.md) describe checks of author-posted revisions.
+- [Causal Graph Algorithms](docs/cga.md) maps operations in the Python and C library to the corresponding Lean results and example comparisons.
 
-The library includes finite results on [directed Markov factorization](docs/papers/lauritzen-et-al-1990-directed-markov-fields.md) and [Tian and Pearl’s Q-decomposition](docs/papers/tian-pearl-2003-q-decomposition.md). The formalizations of [GRaSP](docs/papers/lam-et-al-2022-grasp.md) and [BOSS](docs/papers/andrews-et-al-2023-boss.md) both use [Chickering’s DAG inclusion transformation](docs/papers/chickering-2002-greedy-equivalence-search.md#the-inclusion-transformation).
+## Try a small example
+
+Install [Elan](https://github.com/leanprover/elan), the Lean toolchain manager, and run the commands below.
+
+```sh
+git clone https://github.com/snu-causality-lab/open-causal-science.git
+cd open-causal-science
+lake build +OpenCausalScience.Examples.DSeparation
+```
+
+The build should end with `Build completed successfully`. In [the example](OpenCausalScience/Examples/DSeparation.lean), `collider_separated_given_empty` checks the two parents are d-separated before conditioning, and `collider_connected_given_middle` checks they become connected when the collider is conditioned on. To import and inspect one of these results in your own project, follow the [dependency and import instructions](docs/structure.md#downstream-projects).
 
 ## Run the checks
 
-Install [Elan](https://github.com/leanprover/elan) and run these commands from the project root. The root package uses Lean’s bundled standard library. Elan selects the version pinned in [`lean-toolchain`](lean-toolchain).
+### Root package
+
+Run these commands from the repository root. Elan selects the version in [`lean-toolchain`](lean-toolchain), and the root package uses the bundled Lean standard library.
 
 ```sh
 lake build
 lake env lean OpenCausalScience/Axioms.lean
 ```
 
-The second command prints the transitive axiom dependencies of the declarations listed in [`Axioms.lean`](OpenCausalScience/Axioms.lean). The expected dependencies are a subset of Lean’s standard `propext`, `Classical.choice`, and `Quot.sound`.
+The second command prints the axioms used by the results listed in [`Axioms.lean`](OpenCausalScience/Axioms.lean). The expected dependencies are a subset of `propext`, `Classical.choice`, and `Quot.sound`.
 
-### Mathlib developments
+### Mathlib results
 
-The optional [analysis package](analysis/) adds Mathlib-based formalizations, including results on causal factors, causal representation learning, and counterfactual fairness. Run these commands from the project root.
+The optional [analysis package](analysis/) contains proofs that use Mathlib, including results on causal factors, causal representation learning, and counterfactual fairness. From the repository root:
 
 ```sh
 cd analysis
@@ -34,4 +45,8 @@ lake build
 lake env lean -DwarningAsError=true FocusedAxioms.lean
 ```
 
-The [Counterfactual Structural Causal Bandits package](analysis/ctf-scb/README.md) has its own build instructions. Its [paper companion](docs/papers/park-lee-2026-ctf-scb.md) describes the checked results from the proceedings and the authors’ public follow-up.
+To work directly on the standalone Counterfactual Structural Causal Bandits package, use [its build instructions](analysis/ctf-scb/README.md).
+
+## Contribute
+
+Start with the [module and paper record guide](docs/structure.md). [`AGENTS.md`](AGENTS.md) gives coding agents the checks to run when they edit the repository.

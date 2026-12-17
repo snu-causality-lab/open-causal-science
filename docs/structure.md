@@ -1,6 +1,6 @@
 # Lean modules and names
 
-`OpenCausalScience.Core` imports finite DAGs, d-separation and rational event mass. A consumer can import the specific module it uses.
+`OpenCausalScience.Core` imports finite DAGs, d-separation, and rational event mass. For a paper result, import the module linked from its [paper record](paper-checks.md). The [README](../README.md) gives the commands to build and check the library.
 
 ```text
 OpenCausalScience.lean
@@ -67,4 +67,28 @@ python3 scripts/build-paper-index.py --check
 
 ## Downstream projects
 
-Paper projects can pin a revision of the shared package and import the modules they need. Keep unpublished statements and their private dependencies in the corresponding private Lean repository or paper repository. An anonymous artifact needs its own review of identifying metadata and dependency URLs. The formalization records and the CGA implementation can refer to the same published statement by its source and location.
+To use the root library in an existing Lean project, add this dependency to its `lakefile.toml` and replace `COMMIT_SHA` with the Open Causal Science commit you want to use.
+
+```toml
+[[require]]
+name = "OpenCausalScience"
+git = "https://github.com/snu-causality-lab/open-causal-science.git"
+rev = "COMMIT_SHA"
+```
+
+Use the `lean-toolchain` from the same commit you put in `rev`. Run `lake update`, then import the module named in the paper record in a Lean file. For example, save the following as `CheckOCS.lean`.
+
+```lean
+import OpenCausalScience.Examples.DSeparation
+
+#check OpenCausalScience.Examples.collider_separated_given_empty
+```
+
+From your project root, build the example module before checking the file.
+
+```sh
+lake build +OpenCausalScience.Examples.DSeparation
+lake env lean CheckOCS.lean
+```
+
+For a theorem audit, replace `#check` with `#print axioms` to list the dependencies of the named result. Keep unpublished statements and their private dependencies in the corresponding research project. Review identifying metadata and dependency URLs separately for anonymous research artifacts.
