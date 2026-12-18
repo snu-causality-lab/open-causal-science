@@ -406,3 +406,12 @@ public import OpenCausalScience.Papers.ZhouElahiKocaoglu2025.TwinAugmentation
 public import OpenCausalScience.Papers.ZhouKocaoglu2026.TransitNodes
 public import OpenCausalScience.Papers.ZhouKocaoglu2026.OrientationAudit
 public import OpenCausalScience.Papers.SunEtAl2026VISTA.Integration
+public import OpenCausalScience.Papers.TabellEtAl2026.Figure2
+public import OpenCausalScience.Papers.TabellEtAl2026.IndependentExtension
+public import OpenCausalScience.Papers.TikkaEtAl2021.Figure8
+public import OpenCausalScience.Papers.ChenDarwiche2024.FunctionalElimination
+public import OpenCausalScience.Papers.LeeGhassamiShpitser2024.ContextSelectedGFormula
+public import OpenCausalScience.Papers.JahnKarnikSchulman2025.PeriodicSegments
+public import OpenCausalScience.Papers.CorreaBareinboim2020StochasticInterventions.RuleTwo
+public import OpenCausalScience.Papers.MaitiEtAl2025.MonotonicityReduction
+public import OpenCausalScience.Papers.KumorEtAl2019.InstrumentalCutsets
