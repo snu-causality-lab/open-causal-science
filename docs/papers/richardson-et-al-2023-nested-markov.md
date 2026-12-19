@@ -44,3 +44,9 @@ intersection and that a closure can be computed inside any reachable
 superset of the set. These statements follow §4.1 of Shpitser, Evans and
 Richardson (2018) and are described in
 [that record](shpitser-evans-richardson-2018-maximal-arid.md#reachable-closures).
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [arXiv:1701.06686v6](https://arxiv.org/abs/1701.06686v6) | Definitions 17/19, Lemma 22, Figure 3 and the graph part of Theorem 31. Independently enumerated the three valid orders. General kernel equality remains separate. | `gpt-6.2-sol` | `ultra` | [Graphical fixing](#graphical-fixing) |

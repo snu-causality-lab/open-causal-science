@@ -150,6 +150,7 @@ public import OpenCausalScience.Papers.CorreaTianBareinboim2018.Figure2Recovery
 public import OpenCausalScience.Papers.CorreaTianBareinboim2018.JointTreatment
 public import OpenCausalScience.Papers.CorreaTianBareinboim2019.Figure2B
 public import OpenCausalScience.Papers.CorreaTianBareinboim2019.GraphCases
+public import OpenCausalScience.Papers.CorreaTianBareinboim2019.ExternalDominance
 public import OpenCausalScience.Papers.AkbariEtAl2025.Figures2And3
 public import OpenCausalScience.Papers.AkbariEtAl2025.HedgeHull
 public import OpenCausalScience.Papers.FoygelEtAl2012.InstrumentalVariable

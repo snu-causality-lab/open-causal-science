@@ -28,3 +28,9 @@ The module also proves an arrowhead-entry argument used in Appendix B.4 and B.5.
 The [CGA comparison](https://github.com/snu-causality-lab/cga/blob/v0.2.0a1/docs/reference/RUNGE_ADJUSTMENT.md#a-defective-sufficiency-step-and-two-qualified-observations) gives a six-vertex graph for the outcome-side step in Appendix B.10, p. 19. [ConditionIExample.lean](../../OpenCausalScience/Papers/Runge2021/ConditionIExample.lean) proves that `Y ← V → U₂` is active given `X` and that adding `V` blocks every path from `Y` to `{U,U₂}`. The O-set and the qualifying Conditions I and II on this example come from the CGA regression. Under the Markov premise, the latter separation supplies the conditional-information zero used by `outcome_comparison_of_separating_subset`. This proves an outcome-side inequality for the recorded comparison. A general argument for finding a separating subset, or another argument establishing the inequality for every comparison, remains open. The optimality conclusion of Theorem 3 is compatible with this example.
 
 The checked comparison concerns the sufficiency argument. The necessity passage on p. 20 of arXiv v4 uses the validity of its constructed comparison set $Z'$. [arXiv:2102.10324v4, Appendix B.10](https://arxiv.org/html/2102.10324v4#A2.SS10)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [arXiv:2102.10324v4](https://arxiv.org/abs/2102.10324v4) | Definitions 3–4, Algorithm C.1, Theorem 3 examples, Figure S1 and Appendix B.10. Independently checked the fixed-$S$ information comparison and Gaussian estimand example. | `gpt-6.2-sol` | `ultra` | [Comparison of adjustment information](#the-comparison-of-adjustment-information) |

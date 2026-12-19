@@ -68,6 +68,7 @@ open OpenCausalScience.Papers.HwangEtAl2024Positivity.AncestorPartition
 #print axioms outcome_treatment_partition
 #print axioms outcome_treatment_disjoint
 #print axioms original_sets_can_overlap
+#print axioms source_cut_assigns_treatment_to_treatment_side
 
 open OpenCausalScience.Papers.KimEtAl2026.BayesBall
 #print axioms both_downward_moves
@@ -106,6 +107,8 @@ open OpenCausalScience.Papers.LeeHonavar2017.DeletionBound
 #print axioms renormalized_difference
 #print axioms mmsd_deletion_bound
 #print axioms original_constant_fails_for_bounded_terms
+#print axioms SixObservations.means
+#print axioms SixObservations.original_bound_fails
 #print axioms constant_data_tail
 
 open OpenCausalScience.Papers.YeomEtAl2026.JacobianSupport
@@ -967,6 +970,11 @@ open OpenCausalScience.Papers.VermaPearl1990.ExecutableQuery
 #print axioms OpenCausalScience.Papers.CorreaTianBareinboim2019.GraphCases.RCCounterexample.printed_rc_stops
 #print axioms OpenCausalScience.Papers.CorreaTianBareinboim2019.GraphCases.RCCounterexample.selected_only_adjustment_succeeds
 #print axioms OpenCausalScience.Papers.CorreaTianBareinboim2019.GraphCases.RCCounterexample.do_calculus_separations
+#print axioms OpenCausalScience.Papers.CorreaTianBareinboim2019.ExternalDominance.adjustment_uses_external_margin
+#print axioms OpenCausalScience.Papers.CorreaTianBareinboim2019.ExternalDominance.idsb_ancestry_and_margin
+#print axioms OpenCausalScience.Papers.CorreaTianBareinboim2019.ExternalDominance.y_requires_rce
+#print axioms OpenCausalScience.Papers.CorreaTianBareinboim2019.ExternalDominance.rce_removes_c_and_no_other_factors
+#print axioms OpenCausalScience.Papers.CorreaTianBareinboim2019.ExternalDominance.rce_remaining_calls
 
 #print axioms OpenCausalScience.Papers.AkbariEtAl2025.Figures2And3.figure2_ancestors
 #print axioms OpenCausalScience.Papers.AkbariEtAl2025.Figures2And3.figure3_hedges

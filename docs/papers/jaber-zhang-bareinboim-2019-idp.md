@@ -41,3 +41,9 @@ soundness and completeness remain separate. [ICML 2019 proceedings, §4.1](https
 
 The [2022 paper record](jaber-et-al-2022-marginal-idp.md) covers the
 later marginal IDP algorithm and its possible-descendant condition.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [ICML 2019 proceedings and R-42](https://proceedings.mlr.press/v97/jaber19a.html) | Proposition 2, Figure 2 and Equation (14). Compared the possible-child rule with R-86, and reconstructed 128 binary cells for each of the two printed representatives. | `gpt-6.2-sol` | `ultra` | [Paper record](jaber-zhang-bareinboim-2019-idp.md) |

@@ -8,7 +8,7 @@
 
 > **Verified counterexample** · [Figure 2B, adjustment claim](#figure-2b) · The drawn graph admits no valid adjustment set for the stated treatment and outcome.
 
-> **Verified discrepancy** · [Figure 2F, projected arrows](#figure-2f) · The printed projection contains two extra arrows. The panel’s adjustment conclusion still follows.
+> **Verified discrepancy** · [Figure 2F, projection and O-set](#figure-2f) · The printed projection contains two extra arrows, and the box marks a variable outside the O-set. The panel’s adjustment conclusion still follows.
 
 ## The O-set in the forbidden projection
 
@@ -26,4 +26,12 @@ The text includes panel B among the panels with a valid adjustment set. The draw
 
 In panel F, Definition 5 removes `V₂` for the treatments `{X₁, X₂}` and outcome `Y`. Every directed path from `V₁` to `X₂` or `Y` visits the retained `X₁`. Definition 4 therefore gives the four projected arrows `V₁ → X₁`, `X₁ → X₂`, `X₁ → Y` and `X₂ → Y`, together with `X₂ ↔ Y`. [Definitions 4–5 and Figure 2F](https://jmlr.org/papers/volume21/20-175/20-175.pdf)
 
+Both drawings box `V₁` as an O-set member. The causal nodes are `V₂` and `Y`, whose parents are all forbidden. Definition 1 therefore gives the empty set. [Definition 1 and Figure 2F](https://jmlr.org/papers/volume21/20-175/20-175.pdf)
+
 [Figure2F.lean](../../OpenCausalScience/Papers/WitteEtAl2020/Figure2F.lean) checks the complete edge relations in `WitteFigure2F.directedEdges` and `WitteFigure2F.bidirectedEdges`. It excludes the two additional arrows printed in the projection. The remaining `X₂ ↔ Y` and the original directed edge `X₂ → Y` give the paper's adjustment conclusion by Proposition 6. The CGA paper review recorded both the projection discrepancy and the adjustment conclusion before this Lean check.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [JMLR 21(246)](https://jmlr.org/papers/volume21/20-175/20-175.pdf) | Definitions 1, 4–5, Propositions 6 and 10 and Figure 2B/F. Rechecked the lack of adjustment, the projected arrows and the printed boxes. | `gpt-6.2-sol` | `ultra` | [Figure 2B](#figure-2b) · [Figure 2F](#figure-2f) |

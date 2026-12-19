@@ -66,3 +66,9 @@ links the correction to the original AAAI Corollary 3. The 2008 JMLR
 article gives a later presentation of IDC in Figure 7 and Theorems 20–22.
 The same article's Theorem 19 gives the earlier arbitrary-subquery test.
 [JMLR 9, Theorem 19 and the IDC presentation](https://www.jmlr.org/papers/volume9/shpitser08a/shpitser08a.pdf#page=13)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [UAI 2006 proceedings](https://escholarship.org/uc/item/4s66k31k) | Corollary 2 and Figure 1(a). Two positive binary models agree observationally, disagree on the reduced-without-exchange marginal, and agree on the conditional after Rule 2. | `gpt-6.2-sol` | `ultra` | [Paper record](shpitser-pearl-2006-conditional-idc.md) |

@@ -80,6 +80,58 @@ theorem original_constant_fails_for_bounded_terms :
     (((12 : Rat) - 8) * (-4) + 32) / 12 - (-4) > 8 / 3 ∧
       (((12 : Rat) - 8) * (-4) + 32) / 12 - (-4) = 16 / 3 := by decide +kernel
 
+/-!
+## Six-observation product-kernel example
+
+The X kernel mixes the Gram matrix of three unit vectors with pairwise
+inner product −1/2 and a positive diagonal. Distinct observations use
+the labels modulo three for the vector part. The Y kernel has diagonal
+one and off-diagonal −9/10. These kernels are strictly positive definite
+on their finite domains. The calculation below evaluates Equation (2)
+with alternating Y labels, constant Z and the cyclic derangement.
+-/
+
+namespace SixObservations
+
+def xKernel (i j : Fin 6) : Rat :=
+  (19 / 20 : Rat) * (if i.val % 3 = j.val % 3 then 1 else -1 / 2) +
+    (if i = j then 1 / 20 else 0)
+
+def yKernel (i j : Fin 6) : Rat :=
+  if i.val % 2 = j.val % 2 then 1 else -9 / 10
+
+def shift (i : Fin 6) : Fin 6 := ⟨(i.val + 1) % 6, Nat.mod_lt _ (by decide)⟩
+
+def term (pair : Fin 6 × Fin 6) : Rat :=
+  let (i, j) := pair
+  xKernel i j * (yKernel i j + yKernel (shift i) (shift j) -
+    yKernel i (shift j) - yKernel j (shift i))
+
+def offDiagonal : List (Fin 6 × Fin 6) :=
+  (List.finRange 6).flatMap fun i =>
+    ((List.finRange 6).filter (· != i)).map fun j => (i, j)
+
+def retained : List (Fin 6 × Fin 6) :=
+  offDiagonal.filter fun (i, j) => i != shift j && j != shift i
+
+def mean (pairs : List (Fin 6 × Fin 6)) : Rat :=
+  (pairs.map term).sum / (pairs.length : Rat)
+
+/-- The all-off-diagonal and retained means in the product-kernel example
+use 30 and 18 terms, respectively. -/
+theorem means :
+    offDiagonal.length = 30 ∧ retained.length = 18 ∧
+      mean offDiagonal = -361 / 500 ∧ mean retained = -361 / 150 := by
+  decide +kernel
+
+/-- With C = 1 the published one-sided inequality fails for this sample. -/
+theorem original_bound_fails :
+    mean offDiagonal - mean retained = 2527 / 1500 ∧
+      8 / (6 - 1 : Rat) < mean offDiagonal - mean retained := by
+  decide +kernel
+
+end SixObservations
+
 def strictUpperTail (observed : Rat) (reference : List Rat) : Rat :=
   ((reference.countP fun x => decide (observed < x) : Nat) : Rat) / reference.length
 

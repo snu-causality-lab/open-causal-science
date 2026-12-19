@@ -28,3 +28,9 @@ target. In [MixedSeparation.lean](../../OpenCausalScience/Graph/MixedSeparation.
 to the absence of a simple active path. The theorem covers the search rules
 used by CGA. The [CGA proof map](../cga.md#compare-the-mixed-graph-arrival-search)
 gives the replay against the released Python API and an independent path search.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [Annals of Statistics 30(4)](https://doi.org/10.1214/aos/1031689015) | Section 3.4 and Figure 9. Checked that every legal conditioning set leaves the missing-adjacency pair connected and that both displayed graphs have empty singleton separation signatures. | `gpt-6.2-sol` | `ultra` | [Figure 9](../../OpenCausalScience/Papers/RichardsonSpirtes2002/Figure9.lean) |

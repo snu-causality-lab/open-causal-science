@@ -159,3 +159,9 @@ MAGs. [Tian and Pearl (2002)](tian-pearl-2002-verma-constraints.md)
 derive equality constraints in models with hidden common causes.
 [Richardson (2003)](richardson-2003-ordered-local-markov.md) gives
 Markov properties for ADMGs.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [arXiv:1408.1809v2](https://arxiv.org/abs/1408.1809v2) | Proposition 4.9 and Figure 12. Checked the equal pairwise projection and the fair all-equal binary law, which is impossible with the three independent pairwise latent sources. | `gpt-6.2-sol` | `ultra` | [Example 6.6 and Figure 12](#example-66-and-figure-12) |

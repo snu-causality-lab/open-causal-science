@@ -5,6 +5,7 @@
 [Paper index](../paper-checks.md)
 
 > **Verified counterexample** · [Theorem 2, necessity](#where-the-selected-only-rc-procedure-stops) · RC stops on a six-vertex graph where adjustment using the selected sample recovers the same effect.
+> **Verified counterexample** · [Theorem 5, subsumption](#when-generalized-adjustment-uses-an-external-margin) · Generalized adjustment uses the population margin `P(C)` on a seven-vertex graph where IDSB stops.
 
 These checks use the AAAI paper and its technical report R-38,
 November 2018, SHA-256
@@ -90,3 +91,47 @@ deletes `X → Y`. Its remaining `Y ↔ W ↔ A → S` path has a closed
 collider at `W`. Lean checks separation of `Y` and `S` in that graph,
 so Theorem 1's antecedent is false in this example.
 [R-38, Appendix B](https://causalai.net/r38.pdf#page=12)
+
+## When generalized adjustment uses an external margin
+
+Add `C → Y` and `C → S` to the six-vertex graph above and supply the
+population margin `P(C)`. The [generalized adjustment criterion](correa-tian-bareinboim-2018-selection-adjustment.md#graphical-criterion)
+accepts the pair `({W,A,C}, {C})`. In the proper back-door graph,
+`{W,A,C,S}` separates `X` from `Y` and `{C}` separates `Y` from
+`S`. The formula is
+$\sum_{w,a,c} P(y\mid x,w,a,c,S=1) P(w,a\mid c,S=1) P(c)$.
+[R-29, Definition 9 and Corollary 2](https://causalai.net/r29.pdf)
+
+In R-38 Algorithm 3, every vertex is an ancestor of the outcome or
+selection, the recovered population set is only `{C}`, and the target
+ancestral set is `{C,Y}` after removing `X`. The `{C}` factor is
+given. For `{Y}`, the intersection of its closed parent set with the
+non-population vertices is `{X,Y}`, so the line 5 equality with the
+empty hidden subset fails and the algorithm calls RCE.
+[Algorithm 3](https://causalai.net/r38.pdf#page=6)
+
+[ExternalDominance.lean](../../OpenCausalScience/Papers/CorreaTianBareinboim2019/ExternalDominance.lean)
+checks the adjustment pair, IDSB's ancestral sets and closed parents,
+and the possible RCE reductions. RCE first divides by the eligible
+`{C}` factor. After that division no current district is eligible
+in the original target call or its smaller subcalls. Each of those
+subcalls retains `A` and `B`, parents of `S` that are still outside
+the available population variables. The last subproblem has
+`{A,B,S}` and admits no further reduction. This supplies the
+graph-level stopping decision in Algorithm 2.
+
+The corresponding CGA regression obtains the adjustment expression
+and compares it with direct intervention on a positive finite binary
+SCM. The external population margin is used in the evaluation. IDSB
+reports the query unresolved. This refutes the direction of Theorem 5
+and Lemma 12 claiming that IDSB succeeds whenever generalized
+adjustment can recover the effect. The positive Figure 2(b) comparison
+shows that IDSB can succeed where generalized adjustment fails.
+[R-38, Theorem 5 and Lemma 12](https://causalai.net/r38.pdf#page=7)
+· [Appendix D](https://causalai.net/r38.pdf#page=15)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [AAAI 2019 proceedings and November 2018 R-38](https://doi.org/10.1609/aaai.v33i01.33012744) | Algorithms 2–3, Theorem 5 and R-38 Lemma 12. Checked the new external-margin counterexample and the opposite Figure 2(b) direction. | `gpt-6.2-sol` | `ultra` | [When generalized adjustment uses an external margin](#when-generalized-adjustment-uses-an-external-margin) |

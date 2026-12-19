@@ -80,3 +80,9 @@ necessity direction and recovery from an external population
 marginal are separate. CGA's selected-only API reports a procedure
 failure as `RecoveryNotEstablished`; the external-data API uses the
 later IDSB and RCE procedures. [CGA selection recovery](https://github.com/snu-causality-lab/cga/blob/v0.2.0a1/docs/reference/PUBLISHED_IDENTIFICATION.md#selection-recovery)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [AAAI 2015 and December 2014 R-445](https://doi.org/10.1609/aaai.v29i1.9679) | Figures 3–5 and the RC recursion. Checked the two successful selected-only routes and the two positive laws with identical selected cells in Figure 3(c). | `gpt-6.2-sol` | `ultra` | [Figure 5](#figure-5) |
