@@ -13,3 +13,11 @@ The source's Algorithm 2 searches for a derivation. Its Theorem 2 guarantees sou
 ## Figure 8
 
 [Figure8.lean](../../OpenCausalScience/Papers/TikkaEtAl2021/Figure8.lean) replays the printed graph and source roles $P(X,Y,Z\mid S),P(Y,Z\mid do(X),T)$. The checked steps produce $P(Y\mid do(X))$ by obtaining the experimental response at fixed $Z$, obtaining the target mediator distribution from the selected observational data, chaining the kernels, and marginalizing $Z$. The replay also checks that $T$ cannot be removed from the experimental input before conditioning on $Z$. Evaluation of the resulting formula requires supported source cells at the given $S,T$ settings.
+
+## Review history
+
+Reviewed proceedings or journal PDF SHA-256 `01dbf0a167de9a0bb94d2b8752b509da8fbcf2b8b475897b0f51b43e6deaee9e`.
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | [JSS 99(5)](https://doi.org/10.18637/jss.v099.i05) | Source and derivation review for Table 2 rules 1−, 2+, 4, 5, 6+ and Figure 8. | `gpt-6.2-sol` | `ultra` | [Figure 8](#figure-8) |

@@ -37,3 +37,11 @@ Rules 1 and 3 and Algorithm 1 remain open as well.
 
 The [Lean replay](../../replay/StochasticMonotoneRules.lean) exports
 [the three Figure 3 comparisons](../../replay/fixtures/stochastic-monotone-rules.json).
+
+## Review history
+
+Reviewed proceedings or journal PDF SHA-256 `71606d65651536afe916ca3e980179797d737da4656d96ebd822a6589ebce18a`.
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | [AAAI 2020 proceedings](https://doi.org/10.1609/AAAI.V34I06.6567) | Theorem 1 Rule 2 and Figure 3. Checked both separation tests and the supported finite exchange identity. | `gpt-6.2-sol` | `ultra` | [Rule 2 and Figure 3](#rule-2-and-figure-3) |

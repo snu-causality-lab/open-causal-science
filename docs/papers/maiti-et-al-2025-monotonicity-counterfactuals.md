@@ -26,3 +26,11 @@ under the pointwise response order. The [Lean replay](../../replay/StochasticMon
 exports [all four response pairs with both difference conventions](../../replay/fixtures/stochastic-monotone-rules.json).
 The proof uses the ordered-response premise directly. Global monotonicity
 from edge signs and the full M-ID and M-REDUCE algorithms remain open.
+
+## Review history
+
+Reviewed proceedings or journal PDF SHA-256 `7ebffb33a418f11b011ed000919930bd18b0f1c2ae323dd07f44f3d13ecd8f1e`.
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | [AAAI 2025 proceedings](https://doi.org/10.1609/AAAI.V39I25.34888) | Lemma 2 for two ordered binary potential responses and the resulting event masses. | `gpt-6.2-sol` | `ultra` | [Binary monotonicity reduction](#binary-monotonicity-reduction) |

@@ -15,3 +15,11 @@ With the fixed covariance columns held constant, `coefficient_from_cutset_moment
 The main statement uses `|S|=|T|+1`, as required for its square minors. Its repeat in Appendix A.4 prints `|S|=|T|−1`. The general auxiliary-flow graph also has a mismatch. Definition 3.2 prints the variance edge to the ordinary right copy `i′`, whereas Figure 3(e) connects it to the auxiliary right copy `i′*`. For an isolated vertex, only the latter supplies the variance on a path to its own auxiliary right copy. The graph replay and CGA checker use the ordinary two-copy graph from Appendix A.1, which suffices for the documented no-known-coefficient case.
 
 The generic rank implication from disjoint paths, the full auxiliary-flow case, and the search and iteration algorithms of Theorem 5.2 and Algorithms 2 and 5 remain open in Lean.
+
+## Review history
+
+Reviewed main paper SHA-256 `80494e93d9f7032339130a833b81ff5d425e59026848018bd1dea56a78cc1feb`. Reviewed supplement SHA-256 `4a55a047107341cb6e7c3b8564a56e61278dec7c52cbb4476c5260e89a604b10`.
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | [NeurIPS 2019 main paper and supplement](https://proceedings.neurips.cc/paper_files/paper/2019/hash/2a845d4d23b883acb632fefd814e175f-Abstract.html) | Theorem 5.1 and Figure 2(b) without known coefficients, and the Appendix A.4 and auxiliary-graph notation comparisons. | `gpt-6.2-sol` | `ultra` | [Figure 2(b)](#figure-2b-and-the-covariance-ratio) · [Notation](#published-notation-and-remaining-proof-scope) |

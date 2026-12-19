@@ -17,3 +17,11 @@ For Definition 12, the module composes elimination of the listed functional vert
 Theorem 13 gives a general reduction by removing the hidden functional variables. Corollary 14 then applies ordinary ID to the functional projection when all functional variables are hidden and the joint observed distribution is strictly positive. Its right-hand graph tuple prints `G` where the preceding sentence and following Figure 4 calculation use the functional projection `G′`. The corresponding Corollary 3 in the Entropy version has the same notation.
 
 Lean checks the graph operations and figure comparisons above. The equivalence of the two original D-separation definitions, the general probabilistic reduction in Theorem 13 and elimination of observed functional vertices remain open in this companion.
+
+## Review history
+
+Reviewed proceedings or journal PDF SHA-256 `3533baa28531e2dc36a9ee4803c320f54e005ec86a586a8084148b6f9fb3157c`. The [Entropy journal article](https://doi.org/10.3390/e26121061) was used for the Corollary 3 notation comparison.
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | [NeurIPS 2024 proceedings](https://doi.org/10.52202/079017-2761) | Graph operations and Figures 2–4. Compared Corollary 14’s graph name with Corollary 3 in the journal edition. | `gpt-6.2-sol` | `ultra` | [Graph operations](#graph-operations-and-examples) · [Identification scope](#identification-scope) |

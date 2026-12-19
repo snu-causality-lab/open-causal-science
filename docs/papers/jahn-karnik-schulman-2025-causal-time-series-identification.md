@@ -45,3 +45,11 @@ all-treatment requirement used by Lemma 1. It leaves the finite-window
 claim with a different hedge criterion to be checked.
 
 [Proceedings PDF, Definition 9 and Lemma 1](https://raw.githubusercontent.com/mlresearch/v275/main/assets/jahn25a/jahn25a.pdf#page=5)
+
+## Review history
+
+Reviewed proceedings or journal PDF SHA-256 `08afcaabcfbca25a29d14923eebea9858cd53c47a4b69471595399b4e9411da6`.
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | [CLeaR 2025 proceedings](https://proceedings.mlr.press/v275/jahn25a.html) | Definition 9, Lemma 1 and Figure 3. Checked the two inner forests and the isolated-treatment example. | `gpt-6.2-sol` | `ultra` | [Figure 3](#figure-3-and-the-pre-intervention-layer) · [Definition 9](#the-all-treatment-condition-in-definition-9) |

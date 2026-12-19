@@ -52,3 +52,11 @@ CS-SCM and proving the hidden-variable SS-ID branches are further proof
 obligations.
 
 [Proceedings PDF, Eq. (2) and Appendix A](https://raw.githubusercontent.com/mlresearch/v244/main/assets/lee24b/lee24b.pdf)
+
+## Review history
+
+Reviewed proceedings or journal PDF SHA-256 `128bc40220a61e06bf3bc12bdbd1fd664eaa11d8a00eff0a2e50261a025eff45`.
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | [UAI 2024 proceedings](https://proceedings.mlr.press/v244/lee24b.html) | Definitions 1–2, Theorem 2 and Appendix A. Checked the parent-overlap counterexample and finite substitution. | `gpt-6.2-sol` | `ultra` | [Parent-overlap counterexample](#marginal-selector-support-and-parent-overlap) |

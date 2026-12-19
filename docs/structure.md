@@ -58,6 +58,53 @@ python3 scripts/build-paper-index.py
 python3 scripts/build-paper-index.py --check
 ```
 
+### Source editions
+
+For a work with multiple editions, identify which edition each definition,
+theorem, figure or algorithm comes from. Cite the official proceedings or
+journal for publication metadata. Give a separate link for the text checked
+when it is a versioned preprint, an author-posted revision, a numbered
+technical report, or a corrigendum. Include the suffix in an arXiv identifier
+such as `2102.10324v4`. Give the revision date or report revision and, for
+replaceable PDFs, the SHA-256 of the reviewed file when available. Name the
+edition of a supplement when it contains the step under review.
+
+Use the edition identity from a DOI, a versioned identifier, or a dated
+public URL with a file digest. A BibTeX key may link related records but
+is insufficient to identify the checked text. When the same claim has
+been checked in two editions, cite both locators and state what matches.
+The match transfers only to the compared claim. Use public sources in
+public paper records.
+
+### Review history
+
+Add a `## Review history` section to the paper record after a review.
+Use one row per reviewer and scope.
+
+| Reviewed (YYYY-MM-DD) | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| Review completion date | Exact edition link or label | Review kind and numbered result | Model ID as reported by the runner | Requested reasoning setting | Result, proof, regression, or report |
+
+Use `not recorded` for a model, effort, or date that cannot be established.
+Record the model snapshot when the runner exposes it. Use the date the
+review finished, independently of the version's posting date and the
+date of a Lean build. Link a build or test as evidence when it ran.
+Describe which claim or artifact the reviewer inspected and any limits.
+Bibliographic review, source comparison, Lean proof review, and CGA
+implementation review cover different questions.
+
+Before another review, check the paper record and the linked CGA guide.
+Reuse a completed review for the same edition, scope and model. Review
+a changed claim, an expanded scope, or a material change to a checked
+proof or implementation when needed. A different effort alone does
+not call for another review with the same model. When the model was
+unrecorded, the existing evidence is still useful, but it cannot establish
+that a particular model already checked the claim.
+
+Keep a shared source review in the OCS paper record and link to it from
+CGA. A CGA-specific review should identify the code revision and the
+public API or fixture checked.
+
 ## Naming
 
 - Use `UpperCamelCase` for modules, namespaces, structures and inductive types, `lowerCamelCase` for executable definitions such as `dSeparated`, and `snake_case` for new theorems such as `no_directed_cycle`. Preserve standard acronyms in graph type names such as `DAG`. [Lean standard library naming conventions](https://github.com/leanprover/lean4/blob/v4.36.0/doc/std/naming.md)

@@ -4,7 +4,14 @@
 
 [Paper index](../paper-checks.md)
 
-*Necessary and sufficient graphical conditions for optimal adjustment sets in causal graphical models with hidden variables* appeared at NeurIPS 2021. This companion follows Definitions 3 and 4 in §2.3 of the main text of arXiv v4 (June 2023). [Proceedings](https://proceedings.neurips.cc/paper/2021/hash/8485ae387a981d783f8764e508151cd9-Abstract.html) · [arXiv:2102.10324v4, §2.3](https://arxiv.org/html/2102.10324v4#S2.SS3)
+*Necessary and sufficient graphical conditions for optimal adjustment sets in causal graphical models with hidden variables* appeared at NeurIPS 2021.
+
+## Source editions
+
+| Role | Edition | Use in this companion |
+| --- | --- | --- |
+| Publication | [NeurIPS 2021 proceedings](https://proceedings.neurips.cc/paper/2021/hash/8485ae387a981d783f8764e508151cd9-Abstract.html) | Citation of the published work. |
+| Checked text | [arXiv:2102.10324v4, 23 June 2023](https://arxiv.org/abs/2102.10324v4) | Definitions 3–4 in [§2.3](https://arxiv.org/html/2102.10324v4#S2.SS3) and the appendix locators below. The arXiv version note identifies corrected proofs in its supplement. |
 
 [OSet.lean](../../OpenCausalScience/Papers/Runge2021/OSet.lean) defines the parents of the outcome and mediators outside the forbidden set, the valid bidirected collider chains, and the parents of their collider nodes for a finite ADMG with a singleton treatment and outcome. `Eligible` takes the separation test relative to the fixed valid ancestor set. `collider_eligible` proves that every vertex included from a chain satisfies both conditions of Definition 3. `o_set_iff_parent_part_without_bidirected` proves the reduction to the parent part when the graph has no bidirected edges. The supplied conditioning set is fixed throughout.
 
