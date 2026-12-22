@@ -26,6 +26,9 @@ open scoped ENNReal
 
 namespace Adjustment.GlobalMarkov
 
+-- Preserve the section parameters of the ported proof declarations.
+set_option linter.unusedSectionVars false
+
 open OpenCausalScience OpenCausalScience.Probability Mec.CommonOpt
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {n : ℕ} {E : Fin n → Type*}
