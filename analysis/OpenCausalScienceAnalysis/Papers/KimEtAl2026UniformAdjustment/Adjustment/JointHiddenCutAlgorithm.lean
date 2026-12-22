@@ -79,7 +79,7 @@ theorem proper_contrast_output (s : Setup G S B out) (ha : B pick)
     (∀ Z, run = some Z ↔ Least optimal Z) ∧ (run = none ↔ ¬ ∃ Z, optimal Z) := by
   classical
   intro R optimal
-  have shape := run_refines ha s.sourcesObserved s.targetObserved s.target_not_source
+  have shape := run_refines (e := G) ha s.sourcesObserved s.targetObserved s.target_not_source
   have accept := accepts_iff ha s.rank (fun {_ _} h => s.ranked h)
     s.sourcesObserved s.targetObserved s.targetRoot
   let C := Setup.rungeSet G S B out
