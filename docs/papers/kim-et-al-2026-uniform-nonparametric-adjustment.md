@@ -24,7 +24,9 @@ at least one valid observed adjustment set.
 | Theorem 2, Corollary 3 and Lemma 12 | `superset_score_eq` proves almost-everywhere equality of the contrast influence scores for a valid superset with the required separation. `strict_comparisons` constructs the strict comparison witnesses in the common law, and the optimizer characterization identifies when a strict defeat of Runge's set rules out a uniform optimum. |
 | Lemma 9 | `JointVarianceMoves.add_covariates` and `remove_covariates` prove the contrast variance inequalities under their conditional independence and moment premises. |
 | Theorem 4 | `JointCommonModel.existence_iff`, `uniformly_optimal_means_iff` and `uniformly_optimal_contrast_iff` prove the characterization by Conditions I and II and specify every optimum for both criteria. |
-| Proposition 6 and Theorem 7 | `terminal_feasibility`, `finds_violation_iff` and `accepts_iff` give the terminal graph and hidden-cut tests. `proper_means_output` and `proper_contrast_output` verify the returned inclusion-least optimum or `none`, and `run_none_of_infeasible` checks the initial rejection when there is no valid set. |
+| Proposition 6 and Lemma 19 | `terminal_feasibility` gives the terminal graph separation test for including a required set. `available_valid`, `exists_available_superset` and `maximal_available` check the sets made available by cuts. |
+| Proposition 20 | `finds_violation_iff` equates failure of Condition I with a cut that makes a violating path available. |
+| Theorem 7 | `accepts_iff` connects the all-cuts acceptance test to the graphical conditions. `proper_means_output` and `proper_contrast_output` check the returned inclusion-least optimum or `none`. `run_none_of_infeasible` checks initial rejection for a ranked DAG with a proper directed path and no valid set. |
 
 [Characterization](../../analysis/OpenCausalScienceAnalysis/Papers/KimEtAl2026UniformAdjustment/Adjustment/JointProperOutcomeCharacterization.lean)
 · [Hidden-cut specification](../../analysis/OpenCausalScienceAnalysis/Papers/KimEtAl2026UniformAdjustment/Adjustment/JointHiddenCutSpecification.lean)
@@ -49,7 +51,7 @@ From the repository root:
 
 ```sh
 cd analysis
-lake build +OpenCausalScienceAnalysis.Papers.KimEtAl2026UniformAdjustment
+lake build
 lake env lean OpenCausalScienceAnalysis/Papers/KimEtAl2026UniformAdjustment/HiddenCutExamples.lean
 lake env lean FocusedAxioms.lean
 ```

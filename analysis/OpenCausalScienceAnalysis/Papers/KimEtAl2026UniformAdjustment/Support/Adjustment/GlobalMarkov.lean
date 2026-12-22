@@ -6,16 +6,15 @@ import OpenCausalScience.Discovery.OrderedMarkov
 
 For random variables `X i : Ω → E i` indexed by the vertices `Fin n` of a DAG, with standard
 Borel state spaces, `ZeroInfo P X A B C` says that the coordinates in `A` and in `B` have zero
-conditional mutual information given those in `C` (`Mec.CommonOpt.condMI`, ported from the
-common-optimal-adjustment paper).  On a standard Borel sample space this is Mathlib's
+conditional mutual information given those in `C` (`Mec.CommonOpt.condMI`).
+On a standard Borel sample space this is Mathlib's
 `CondIndepFun` of the coordinate tuples (`zeroInfo_iff_condIndepFun`).
 
 * `zeroInfo_semigraphoid`: the relation is a semigraphoid in the sense of the public
   `OpenCausalScience.Probability.CI.Semigraphoid` (symmetry, decomposition, weak union,
   contraction), from the chain rule and nonnegativity of conditional mutual information.
 * `global_markov`: the ordered local Markov property for a DAG gives conditional independence
-  for every d-separation, by the public `OpenCausalScience.Discovery.OrderedLocalMarkov.
-  global_independence` (OpenCausalScience `2418741`), which is imported, not re-proved.
+  for every d-separation via `OpenCausalScience.Discovery.OrderedLocalMarkov.global_independence`.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -27,7 +26,7 @@ open OpenCausalScience
 open OpenCausalScience.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {n : ℕ} {E : Fin n → Type*}
-  [∀ i, MeasurableSpace (E i)] [∀ i, StandardBorelSpace (E i)] [∀ i, Nonempty (E i)]
+  [∀ i, MeasurableSpace (E i)]
 
 /-- The coordinates of the vertices in a mask. -/
 abbrev Coords (E : Fin n → Type*) (A : CI.Mask n) := (i : {i : Fin n // A i = true}) → E i
@@ -59,12 +58,12 @@ theorem measurable_splitUnion (A B : CI.Mask n) : Measurable (splitUnion (E := E
 theorem joinUnion_left {A B : CI.Mask n} (p : Coords E A × Coords E B)
     (i : {i : Fin n // CI.union A B i = true}) (h : A i.1 = true) :
     joinUnion A B p i = p.1 ⟨i.1, h⟩ :=
-  dite_cond_eq_true (eq_true h)
+  dite_eq_left_of_eq_true (eq_true h)
 
 theorem joinUnion_right {A B : CI.Mask n} (p : Coords E A × Coords E B)
     (i : {i : Fin n // CI.union A B i = true}) (h : ¬ A i.1 = true) :
     joinUnion A B p i = p.2 ⟨i.1, member_right_of_union i.2 h⟩ :=
-  dite_cond_eq_false (eq_false h)
+  dite_eq_right_of_eq_false (eq_false h)
 
 theorem measurable_joinUnion (A B : CI.Mask n) : Measurable (joinUnion (E := E) A B) := by
   refine Measurable.of_eval (fun i => ?_)
@@ -90,6 +89,7 @@ theorem tuple_union (X : ∀ i, Ω → E i) (A B : CI.Mask n) (ω : Ω) :
 theorem tuple_split (X : ∀ i, Ω → E i) (A B : CI.Mask n) (ω : Ω) :
     (tuple X A ω, tuple X B ω) = splitUnion A B (tuple X (CI.union A B) ω) := rfl
 
+variable [∀ i, StandardBorelSpace (E i)] [∀ i, Nonempty (E i)]
 variable (P : Measure Ω) [IsFiniteMeasure P] {X : ∀ i, Ω → E i}
 
 open Mec.CommonOpt
