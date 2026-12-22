@@ -4,7 +4,7 @@
 
 Jungsoo Kim, Yeo Dong Youn, Sunghyun Yoo, Sangyeon Cho and Sanghack Lee,
 *Uniformly Optimal Nonparametric Adjustment: A Complete Graphical Characterization*.
-The theorem numbering follows the December 2026 preprint prepared for arXiv v1.
+The theorem and figure numbering follows [arXiv:2612.33308v1](https://arxiv.org/abs/2612.33308v1).
 
 ## Joint interventions
 
@@ -44,7 +44,7 @@ also outside their scope.
 
 The execution examples check infeasibility, an empty optimum, an optimum with an
 adjustment vertex, and two Condition I violations in prepared tables. A separate
-check on the preprint's worked graph uses OCS m-separation. Among the 16 subsets
+check on the preprint's Figure 3 uses OCS m-separation. Among the 16 subsets
 of the allowed vertices, a set fails precisely when it includes \(V_5\) and at
 least one of \(V_2,V_3\). The check confirms separation of \(V_2\) from treatment
 given \(V_1\) and compares the two possible additions \(V_3,V_5\) to the Runge set
