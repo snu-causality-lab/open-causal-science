@@ -18,10 +18,39 @@ import OpenCausalScienceAnalysis.Papers.ChoEtAl2025.PEERPressure
 import OpenCausalScienceAnalysis.Papers.HamEtAl2026CFMWorkshops.CFMPostTreatment
 import OpenCausalScienceAnalysis.Papers.HamEtAl2026CFMWorkshops.CFMQueryMisspecification
 import OpenCausalScienceAnalysis.Papers.HamEtAl2026CFMWorkshops.CFMTrainingSurface
+import OpenCausalScienceAnalysis.Papers.KimEtAl2026UniformAdjustment
 import OpenCausalScienceAnalysis.Papers.KimOhLee2026.RLHFLengthBias
 import OpenCausalScienceAnalysis.Papers.KwakEtAl2024.StateConditionedMCTS
 import OpenCausalScienceAnalysis.Papers.LeeHonavar2017KRCIT.RelationalKernelCI
 import OpenCausalScienceAnalysis.Uncertainty.ConformalShapley
+
+/-! Kim et al. (2026), uniformly optimal nonparametric adjustment. -/
+#print axioms NPAdjustment.JointProjectionHiddenForbidden.adjustment_validity_projection_iff
+#print axioms NPAdjustment.JointFullGraphCharacterization.Setup.runge_full_valid
+#print axioms NPAdjustment.JointFullGraphCharacterization.Setup.ssr_full_valid
+#print axioms NPAdjustment.JointVarianceMoves.add_covariates
+#print axioms NPAdjustment.JointVarianceMoves.remove_covariates
+#print axioms NPAdjustment.JointProperOutcomeVariance.superset_score_eq
+#print axioms NPAdjustment.JointParity.common_omitted_strict
+#print axioms NPAdjustment.JointCommonModel.strict_conditionII_witness
+#print axioms NPAdjustment.JointCommonModel.strict_comparisons
+#print axioms NPAdjustment.JointCommonModel.loss_eq_of_candidateSuperset
+#print axioms NPAdjustment.JointCommonModel.uniformly_optimal_means_iff
+#print axioms NPAdjustment.JointCommonModel.uniformly_optimal_contrast_iff
+#print axioms NPAdjustment.JointCommonModel.existence_iff
+#print axioms NPAdjustment.JointTerminalCuts.terminal_feasibility
+#print axioms NPAdjustment.JointTerminalCuts.exists_valid_iff_baseline_disconnected
+#print axioms NPAdjustment.JointTerminalCuts.available_valid
+#print axioms NPAdjustment.JointTerminalCuts.exists_available_superset
+#print axioms NPAdjustment.JointTerminalCuts.maximal_available
+#print axioms NPAdjustment.JointHiddenCut.finds_violation_iff
+#print axioms NPAdjustment.JointHiddenCut.accepts_iff
+#print axioms NPAdjustment.JointHiddenCut.standardSpace_card
+#print axioms NPAdjustment.JointHiddenCut.search_probes_le
+#print axioms NPAdjustment.JointHiddenCut.run_refines
+#print axioms NPAdjustment.JointHiddenCut.run_none_of_infeasible
+#print axioms NPAdjustment.JointHiddenCut.proper_means_output
+#print axioms NPAdjustment.JointHiddenCut.proper_contrast_output
 
 open OpenCausalScience.Papers.KimEtAl2026.ConnectedBlockMaps
 

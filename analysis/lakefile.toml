@@ -34,6 +34,8 @@ globs = [
   "OpenCausalScienceAnalysis.Papers.HamEtAl2026CFMWorkshops.CFMPostTreatment",
   "OpenCausalScienceAnalysis.Papers.HamEtAl2026CFMWorkshops.CFMQueryMisspecification",
   "OpenCausalScienceAnalysis.Papers.HamEtAl2026CFMWorkshops.CFMTrainingSurface",
+  "OpenCausalScienceAnalysis.Papers.KimEtAl2026UniformAdjustment",
+  "OpenCausalScienceAnalysis.Papers.KimEtAl2026UniformAdjustment.HiddenCutExamples",
   "OpenCausalScienceAnalysis.Papers.KimOhLee2026.RLHFLengthBias",
   "OpenCausalScienceAnalysis.Papers.KwakEtAl2024.StateConditionedMCTS",
   "OpenCausalScienceAnalysis.Papers.LeeHonavar2017KRCIT.RelationalKernelCI",

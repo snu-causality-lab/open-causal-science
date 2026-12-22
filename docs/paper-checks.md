@@ -88,6 +88,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Smucler, Sapienza and Rotnitzky (2022), adjustment efficiency graph](papers/smucler-et-al-2022-adjustment-efficiency-graph.md)
 - [Henckel, Würtzen and Weichwald (2024), parent adjustment identification distance](papers/henckel-et-al-2024-adjustment-identification-distance.md)
 - <a name="jung-park-and-lee-2024-sequential-adjustment-correction"></a>[Jung, Park and Lee (2024), sequential adjustment correction](papers/jung-park-lee-2024-sequential-adjustment.md)
+- [Kim et al. (2026), uniformly optimal nonparametric adjustment](papers/kim-et-al-2026-uniform-nonparametric-adjustment.md)
 
 ## Causal decision making
 
