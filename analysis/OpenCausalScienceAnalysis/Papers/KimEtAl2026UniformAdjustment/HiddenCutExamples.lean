@@ -1,4 +1,6 @@
 import OpenCausalScienceAnalysis.Papers.KimEtAl2026UniformAdjustment.Adjustment.JointHiddenCutAlgorithm
+import OpenCausalScience.Discovery.DAGGraphoid
+import OpenCausalScience.Graph.MixedSeparationExecutable
 
 namespace NPAdjustment.JointHiddenCut.ExecutionCheck
 
@@ -82,22 +84,40 @@ private def chainTables : SearchTables (Fin 3) (Fin 6) :=
 
 -- Figure "One graph for the construction and optimality results":
 -- A₁, A₂, Y, V₁, V₂, V₃, V₄, V₅, U₁, U₂, in that order.
-private def workedEdges (u v : Fin 10) : Prop :=
+private def workedEdges (u v : Fin 10) : Bool :=
   ([(1, 6), (6, 2), (3, 6), (0, 2), (0, 7), (8, 7), (8, 4), (9, 4),
-    (9, 6), (4, 5)] : List (Fin 10 × Fin 10)).contains (u, v) = true
+    (9, 6), (4, 5)] : List (Fin 10 × Fin 10)).contains (u, v)
 
-private instance : DecidableRel workedEdges := fun u v => by
-  unfold workedEdges
-  infer_instance
+private def workedRank (v : Fin 10) : Nat :=
+  ([0, 0, 3, 0, 1, 2, 2, 1, 0, 0] : List Nat).getD v.val 0
 
-private def workedObserved (v : Fin 10) : Prop := v.val < 8
+private def worked : OpenCausalScience.DAG 10 where
+  edge := workedEdges
+  rank := workedRank
+  edge_increases := by decide +kernel
 
-private instance : DecidablePred workedObserved := fun v => by
-  unfold workedObserved
-  infer_instance
+private def workedBackdoor : OpenCausalScience.DAG 10 where
+  edge u v := workedEdges u v && !((u == 0 && v == 2) || (u == 1 && v == 6))
+  rank := workedRank
+  edge_increases := by decide +kernel
 
-#eval verify "preprint worked graph returns {V1,V2}" (fun _ =>
-  run (e := workedEdges) (obs := workedObserved) (A := treatments)
-    (a := 0) (y := 2) (by decide) (by decide) (by decide) (by decide) == some {3, 4})
+private def workedTreatments (v : Fin 10) : Bool := v == 0 || v == 1
+
+private def workedAdjustment (bits : Fin 16) (v : Fin 10) : Bool :=
+  (v == 3 && bits.val.testBit 0) || (v == 4 && bits.val.testBit 1) ||
+    (v == 5 && bits.val.testBit 2) || (v == 7 && bits.val.testBit 3)
+
+#eval verify "preprint worked graph: validity of all 16 allowed subsets" (fun _ =>
+  let g := OpenCausalScience.Discovery.dagAsMixed workedBackdoor
+  (List.finRange 16).all fun bits =>
+    let z := workedAdjustment bits
+    g.mSeparated workedTreatments (· == 2) z == !(z 7 && (z 4 || z 5)))
+
+#eval verify "preprint worked graph: collider and additional covariates" (fun _ =>
+  let g := OpenCausalScience.Discovery.dagAsMixed worked
+  let base : Fin 10 → Bool := fun v => v == 3 || v == 4
+  g.mSeparated workedTreatments (· == 4) (· == 3) &&
+    g.mSeparated workedTreatments (· == 5) base &&
+    !(g.mSeparated workedTreatments (· == 7) base))
 
 end NPAdjustment.JointHiddenCut.ExecutionCheck

@@ -42,9 +42,13 @@ and the end-to-end running-time bound remain outside these checks. Theorem 5's
 complexity-class reduction and the joint adjustment-information equivalence are
 also outside their scope.
 
-The worked preprint graph with treatments \(A_1,A_2\) returns \(\{V_1,V_2\}\).
-The examples also check infeasibility, an empty optimum, an optimum with an
-adjustment vertex, and two Condition I violations in prepared tables.
+The execution examples check infeasibility, an empty optimum, an optimum with an
+adjustment vertex, and two Condition I violations in prepared tables. A separate
+check on the preprint's worked graph uses OCS m-separation. Among the 16 subsets
+of the allowed vertices, a set fails precisely when it includes \(V_5\) and at
+least one of \(V_2,V_3\). The check confirms separation of \(V_2\) from treatment
+given \(V_1\) and compares the two possible additions \(V_3,V_5\) to the Runge set
+\(\{V_1,V_2\}\).
 [Examples](../../analysis/OpenCausalScienceAnalysis/Papers/KimEtAl2026UniformAdjustment/HiddenCutExamples.lean)
 
 From the repository root:
