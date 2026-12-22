@@ -22,11 +22,14 @@ open scoped ENNReal
 
 namespace Adjustment.GlobalMarkov
 
+-- Preserve the section parameters of the ported proof declarations.
+set_option linter.unusedSectionVars false
+
 open OpenCausalScience
 open OpenCausalScience.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {n : ℕ} {E : Fin n → Type*}
-  [∀ i, MeasurableSpace (E i)]
+  [∀ i, MeasurableSpace (E i)] [∀ i, StandardBorelSpace (E i)] [∀ i, Nonempty (E i)]
 
 /-- The coordinates of the vertices in a mask. -/
 abbrev Coords (E : Fin n → Type*) (A : CI.Mask n) := (i : {i : Fin n // A i = true}) → E i
@@ -89,7 +92,6 @@ theorem tuple_union (X : ∀ i, Ω → E i) (A B : CI.Mask n) (ω : Ω) :
 theorem tuple_split (X : ∀ i, Ω → E i) (A B : CI.Mask n) (ω : Ω) :
     (tuple X A ω, tuple X B ω) = splitUnion A B (tuple X (CI.union A B) ω) := rfl
 
-variable [∀ i, StandardBorelSpace (E i)] [∀ i, Nonempty (E i)]
 variable (P : Measure Ω) [IsFiniteMeasure P] {X : ∀ i, Ω → E i}
 
 open Mec.CommonOpt
