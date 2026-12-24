@@ -22,9 +22,38 @@ import OpenCausalScienceAnalysis.Papers.KimEtAl2026UniformAdjustment
 import OpenCausalScienceAnalysis.Papers.KimOhLee2026.RLHFLengthBias
 import OpenCausalScienceAnalysis.Papers.KwakEtAl2024.StateConditionedMCTS
 import OpenCausalScienceAnalysis.Papers.LeeHonavar2017KRCIT.RelationalKernelCI
+import OpenCausalScienceAnalysis.Papers.ParkLee2026CounterfactualPAG
 import OpenCausalScienceAnalysis.Uncertainty.ConformalShapley
 
+/-! Park and Lee (2026), counterfactual identification under Markov equivalence. -/
+#print axioms Mec.CtfMec.minimization
+#print axioms Mec.CtfMec.past
+#print axioms Mec.CtfMec.Zero.lemma3
+#print axioms Mec.CtfMec.Zero.prop1
+#print axioms Mec.CtfMec.FactorId.Assignment.lemma73
+#print axioms Mec.CtfMec.FactorId.Retained.marginal_formula
+#print axioms CtfLean.Graphical.factor
+#print axioms CtfLean.Graphical.nested
+#print axioms CtfLean.CutWorlds.Nested.all_mags
+#print axioms CtfLean.CutDecision.expansion
+#print axioms CtfLean.CutGeometry.rejection
+#print axioms CtfLean.CutModels.not_identified
+#print axioms Mec.CtfMec.Factual.positive_identified_iff
+
 /-! Kim et al. (2026), uniformly optimal nonparametric adjustment. -/
+#print axioms NPAdjustment.HiddenRootReduction.forbidden_eq
+#print axioms NPAdjustment.HiddenRootReduction.backdoor_projection_eq
+#print axioms NPAdjustment.HiddenRootReduction.maximal_root_projection
+#print axioms NPAdjustment.HiddenRootReduction.projection_eq
+#print axioms NPAdjustment.HiddenRootReduction.root_count
+#print axioms NPAdjustment.HiddenRootReduction.removed_hidden_isolated
+#print axioms NPAdjustment.TerminalSemantics.maximal_valid_encard_le
+#print axioms NPAdjustment.TerminalSemantics.maximal_valid_eq_available
+#print axioms NPAdjustment.InformationComparisons.info_addition_J
+#print axioms NPAdjustment.InformationComparisons.info_deletion_J
+#print axioms NPAdjustment.ProjectionStrictExample.forbidden_strict
+#print axioms NPAdjustment.ProjectionStrictExample.not_graphically_valid_projected
+#print axioms NPAdjustment.ProjectionStrictExample.deletion_orders_differ
 #print axioms NPAdjustment.JointProjectionHiddenForbidden.adjustment_validity_projection_iff
 #print axioms NPAdjustment.JointFullGraphCharacterization.Setup.runge_full_valid
 #print axioms NPAdjustment.JointFullGraphCharacterization.Setup.ssr_full_valid

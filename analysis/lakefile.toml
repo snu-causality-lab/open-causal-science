@@ -1,6 +1,6 @@
 name = "OpenCausalScienceAnalysis"
 version = "0.1.0"
-defaultTargets = ["OpenCausalScienceAnalysis", "KimEtAl2026BeyondBounds"]
+defaultTargets = ["OpenCausalScienceAnalysis", "KimEtAl2026BeyondBounds", "ParkLee2026CounterfactualPAG"]
 
 [leanOptions]
 warningAsError = true
@@ -44,3 +44,10 @@ globs = [
 
 [[lean_lib]]
 name = "KimEtAl2026BeyondBounds"
+
+[[lean_lib]]
+name = "ParkLee2026CounterfactualPAG"
+roots = ["OpenCausalScienceAnalysis.Papers.ParkLee2026CounterfactualPAG"]
+globs = ["OpenCausalScienceAnalysis.Papers.ParkLee2026CounterfactualPAG.*"]
+# Keep the source proof library's warning policy, including deprecated tactics.
+leanOptions = { warningAsError = false }

@@ -117,6 +117,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Richardson and Robins (2013), single-world intervention graphs](papers/richardson-robins-2013-swig.md)
 - [Correa, Lee and Bareinboim (2021), nested counterfactual identification](papers/correa-lee-bareinboim-2021-counterfactual-identification.md)
 - [Choe, Kwon, Park and Lee (2026), Canonical Domain Reduction](papers/choe-kwon-park-lee-2026-canonical-domain-reduction.md)
+- [Park and Lee (2026), counterfactual identification under Markov equivalence](papers/park-lee-2026-counterfactual-identification-markov-equivalence.md)
 
 <a name="graph-learning"></a>
 
