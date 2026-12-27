@@ -38,7 +38,7 @@ The September 19, 2026 correction names the camera-ready source including Apps. 
 | Location | Comparison and verification scope |
 | --- | --- |
 | Abstract, §4.1, Eq. (2) | The original invokes independence of retained observations and an unbiased MMD estimate. Excluding terms with overlapping indices reduces direct reuse. A learned permutation can still depend on other observations, so exclusion supplies neither the stated independence nor finite-sample unbiasedness. The revised statement keeps residual dependence and treats convergence separately. |
-| Thm. 1, App. C | The original appeals to the earlier convergence argument and uses `8C²/(n−1)` for deletion. The revision assumes i.i.d. observations on compact metric spaces, fixed bounded continuous kernels with universal product, a Z-only derangement with independent auxiliary randomness, and average RKHS distortion going to zero in probability. It removes a conditional-mean continuity requirement. Lean proves the denominator identity and the `16C²/(n−1)` scalar bound over rationals given the omitted-count and sum bounds. A signed bounded scalar instance rules out inferring the smaller constant solely from those bounds. Whether such terms are realizable by the paper's feature differences is a separate question. The conditional-dependence argument, feature law of large numbers, and convergence of the raw statistic remain outside Lean. Test level and consistency remain separate from raw-statistic convergence. |
+| Thm. 1, App. C | The original appeals to the earlier convergence argument and uses `8C²/(n−1)` for deletion. The revision assumes i.i.d. observations on compact metric spaces, fixed bounded continuous kernels with universal product, a Z-only derangement with independent auxiliary randomness, and average RKHS distortion going to zero in probability. It removes a conditional-mean continuity requirement. Lean proves the denominator identity and the `16C²/(n−1)` scalar bound over rationals given the omitted-count and sum bounds. The six-observation example below exceeds the original bound with product-kernel terms. The conditional-dependence argument, feature law of large numbers, convergence of the raw statistic and calibration remain outside Lean. |
 | §4.2, App. B | The original pair-count argument motivates halving the scale of subsample fluctuations. The revision treats this rescaling and the regression adjustment empirically and specifies the implemented adjustment. The comparison has no derivation of general calibration or justification for adaptive distances and bandwidths. |
 | §4.3, Alg. 4 | The original pseudocode applies an infinite penalty to `I`, although that set contains retained pairs. The revision applies `Dmax` to the excluded off-diagonal pairs `Jπ`. The finite penalty can be zero for a zero distance matrix. Feasibility and exclusion cannot be inferred from the soft penalty, which also leaves historical reference samples unresolved. |
 | §4.4 | The original Algorithm 4 leaves the tail convention implicit. The historical implementation uses the strict upper tail, which gives zero when the observed and centered reference statistics tie at zero. The correction and current public implementation count ties and add one to both the numerator and denominator. Lean computes zero for the strict score and one for the corrected score at constant data, for every reference length, with Lean's total division convention at length zero. The empirical procedure presumes a positive reference count. A valid reference distribution and general test calibration remain open. |
@@ -48,6 +48,28 @@ The September 19, 2026 correction names the camera-ready source including Apps. 
 | Throughout, code and experiments | The revision keeps venue, year, authorship, numerical results and figures, with notation, English and citation edits. It records targeted defects in native matrix shuffling, matching-cost arithmetic and strict-tail handling. The effect of those changes on the historical comparisons remains unmeasured. |
 
 The formal statements include `renormalized_difference`, `renormalized_deletion_bound`, `mmsd_deletion_bound`, `original_constant_fails_for_bounded_terms` and `constant_data_tail`. [DeletionBound.lean](../../OpenCausalScience/Papers/LeeHonavar2017/DeletionBound.lean) · [Historical strict tail](https://github.com/sanghack81/SDCIT/blob/3f4cc45fcd81f9bef7924d498d86ea34911a73c6/sdcit/utils.py#L360-L376) · [Corrected tail](https://github.com/sanghack81/SDCIT/blob/a4686512d1fcf3c29dc39c56f750ec7d8646c9f0/sdcit/utils.py#L360-L383) · [Python Hénon generator](https://github.com/sanghack81/SDCIT/blob/a4686512d1fcf3c29dc39c56f750ec7d8646c9f0/sdcit/synthetic_data.py#L58-L59) · [MATLAB Hénon generator](https://github.com/sanghack81/SDCIT/blob/a4686512d1fcf3c29dc39c56f750ec7d8646c9f0/experiments/matlab/data/synthetic.m#L45-L48)
+
+### A six-observation product-kernel example
+
+Take six distinct labels $x_i$, alternating binary $y_i$, and constant
+$z_i$. These observations occur with positive probability under a uniform
+$X$ independent of a fair $Y$. The permutation $i\mapsto i+1\pmod 6$ has
+zero distortion. For the $X$ kernel, map labels modulo three to three
+unit vectors with pairwise inner product $-1/2$. Use $19/20$ times their
+Gram matrix and add $1/20$ to the diagonal. The $Y$ kernel has diagonal
+one and off-diagonal $-9/10$, and the $Z$ kernel is one on its singleton
+domain. The positive diagonal term for $X$ and the two positive
+eigenvalues of the $Y$ matrix make the product kernel strictly positive
+definite on the finite domain, hence universal. Its diagonal is one.
+
+`SixObservations.means` computes the mean over all 30 off-diagonal
+pairs as $-361/500$ and the mean over the 18 pairs retained by Equation
+(2) as $-361/150$. Their difference $2527/1500$ exceeds the published
+one-sided bound $8/5$ at $C=1$. It is within the corrected $16/5$ bound.
+Lean checks the rational sums and the inequality. The finite-kernel
+argument above supplies the interpretation of those rational entries.
+[Proceedings, Theorem 1](https://www.auai.org/uai2017/proceedings/papers/16.pdf#page=4) ·
+[Lean calculation](../../OpenCausalScience/Papers/LeeHonavar2017/DeletionBound.lean)
 
 ## Hwang et al. (ICML 2024), Fine-Grained Causal Dynamics Learning
 

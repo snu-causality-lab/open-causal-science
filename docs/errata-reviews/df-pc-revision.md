@@ -1,6 +1,16 @@
 # DF-PC revised manuscript
 
-Jonghwan Kim and Sanghack Lee, UAI 2026. The proceedings PDF has SHA-256 `a52d85b930cde40ad4120228abe8f8adbd17a40dc05a700249b886933d374319`. The September 14 homepage revision has SHA-256 `ff707cec97590ba2e83aaca4568618443155779159a5c897f9e304fc95c1a742`. Both versions contain the same numbered algorithms. [Proceedings PDF](https://raw.githubusercontent.com/mlresearch/v337/main/assets/kim26a/kim26a.pdf) · [Homepage revision](https://www.sanghacklee.me/assets/2026-UAI-dfpc-paper-2026-09-14.pdf)
+Jonghwan Kim and Sanghack Lee, *Don’t Test What You Can Deduce*.
+
+## Source editions
+
+| Role | Edition | PDF SHA-256 |
+| --- | --- | --- |
+| Publication | [UAI 2026 proceedings](https://proceedings.mlr.press/v337/kim26a.html) · [Proceedings PDF](https://raw.githubusercontent.com/mlresearch/v337/main/assets/kim26a/kim26a.pdf) | `a52d85b930cde40ad4120228abe8f8adbd17a40dc05a700249b886933d374319` |
+| Checked text | [Author-posted revision, 14 September 2026](https://www.sanghacklee.me/assets/2026-UAI-dfpc-paper-2026-09-14.pdf) | `ff707cec97590ba2e83aaca4568618443155779159a5c897f9e304fc95c1a742` |
+
+Both versions contain the same numbered algorithms. The locations and review below refer to the author-posted revision.
+
 
 | Location in revision | Scope of change and current evidence |
 | --- | --- |

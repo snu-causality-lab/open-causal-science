@@ -9,3 +9,9 @@ The Lean module proves that full-graph component labels exist and uses them as i
 `Components.pco_correct` proves that the algorithm returns each nonempty bucket intersection once, with all cross-bucket edges oriented forward. Its graph assumptions are a consistent DAG extension and closure under Meek R1 and R2. `R1R2Closed.of_meek_fixed` derives the latter condition at a fixed point of the existing Lean Meek rules. Decidable arrows provide the algorithm's edge tests, and an empty selected set yields an empty output. [PartialCausalOrder.lean](../../OpenCausalScience/Papers/Perkovic2020/PartialCausalOrder.lean)
 
 `Figure4A.internal_arrow` checks that the arrow from `Y₁` to `X` is inside an undirected component. The path `Y₁ — V₁ — X` connects its endpoints. `Figure4A.pco_figure` computes the two ordered buckets `{Y₁, X}` and `{Y₂}` after excluding `V₁` from the selected set. [UAI 2020, Figure 4(a)](https://proceedings.mlr.press/v124/perkovic20a/perkovic20a.pdf#page=5)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [UAI 2020 proceedings and supplement](https://proceedings.mlr.press/v124/perkovic20a.html) | Definition 3.3, Algorithm 1, Lemma 3.5 and Figure 4(a). Checked that the full-graph path through $V_1$ preserves the first bucket on intersection. | `gpt-6.2-sol` | `ultra` | [Paper record](perkovic-2020-partial-causal-order.md) |

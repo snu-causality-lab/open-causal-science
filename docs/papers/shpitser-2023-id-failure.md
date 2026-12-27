@@ -46,3 +46,9 @@ a hedge to probability-level nonidentifiability is separate.
 
 The [CGA fixture](https://github.com/snu-causality-lab/cga/blob/v0.2.0a1/tests/fixtures/papers/shpitser_2023_figure1c_hedge_counterexample.json)
 checks the distinction between the two queries at the identification API.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [arXiv:2307.03750v1](https://arxiv.org/abs/2307.03750v1) | Figure 1(b–c) and the exact-query distinction. Independently enumerated a positive pair with subquery responses $67/192$ and $23/64$ and equal full-query responses. | `gpt-6.2-sol` | `ultra` | [Paper record](shpitser-2023-id-failure.md) |

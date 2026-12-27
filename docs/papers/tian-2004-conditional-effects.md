@@ -81,3 +81,9 @@ python3 replay/compare-tian-idc.py --sample-five 256 --cga
 
 The first command is a bounded smoke check. The second reproduces the
 table when the CGA wheel is installed.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [UAI 2004, arXiv:1207.4161v1](https://arxiv.org/abs/1207.4161v1) | Section 3, Figure 2 and Equations (8), (17)–(18) and (21). Checked the closed-parent convention and compared two positive finite models over all eight conditional probability cells, including both outcome values in each of four treatment/evidence strata. | `gpt-6.2-sol` | `ultra` | [Finite comparison](#independent-finite-comparison) |

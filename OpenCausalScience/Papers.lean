@@ -150,6 +150,7 @@ public import OpenCausalScience.Papers.CorreaTianBareinboim2018.Figure2Recovery
 public import OpenCausalScience.Papers.CorreaTianBareinboim2018.JointTreatment
 public import OpenCausalScience.Papers.CorreaTianBareinboim2019.Figure2B
 public import OpenCausalScience.Papers.CorreaTianBareinboim2019.GraphCases
+public import OpenCausalScience.Papers.CorreaTianBareinboim2019.ExternalDominance
 public import OpenCausalScience.Papers.AkbariEtAl2025.Figures2And3
 public import OpenCausalScience.Papers.AkbariEtAl2025.HedgeHull
 public import OpenCausalScience.Papers.FoygelEtAl2012.InstrumentalVariable
@@ -406,3 +407,12 @@ public import OpenCausalScience.Papers.ZhouElahiKocaoglu2025.TwinAugmentation
 public import OpenCausalScience.Papers.ZhouKocaoglu2026.TransitNodes
 public import OpenCausalScience.Papers.ZhouKocaoglu2026.OrientationAudit
 public import OpenCausalScience.Papers.SunEtAl2026VISTA.Integration
+public import OpenCausalScience.Papers.TabellEtAl2026.Figure2
+public import OpenCausalScience.Papers.TabellEtAl2026.IndependentExtension
+public import OpenCausalScience.Papers.TikkaEtAl2021.Figure8
+public import OpenCausalScience.Papers.ChenDarwiche2024.FunctionalElimination
+public import OpenCausalScience.Papers.LeeGhassamiShpitser2024.ContextSelectedGFormula
+public import OpenCausalScience.Papers.JahnKarnikSchulman2025.PeriodicSegments
+public import OpenCausalScience.Papers.CorreaBareinboim2020StochasticInterventions.RuleTwo
+public import OpenCausalScience.Papers.MaitiEtAl2025.MonotonicityReduction
+public import OpenCausalScience.Papers.KumorEtAl2019.InstrumentalCutsets

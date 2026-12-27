@@ -10,3 +10,9 @@ Zhang and Spirtes describe transformations of directed maximal ancestral graphs.
 - [ReversalCriterion.lean](../../OpenCausalScience/Papers/ZhangSpirtes2005/ReversalCriterion.lean) proves both directions of Lemma 2. Given an initial directed MAG and the two endpoint edits, `legitimate_reversal_iff_parent_and_spouse_sets` characterizes when both edits preserve the directed MAG conditions and the full m-separation relation. Necessity uses preservation of unshielded colliders and the ancestral restrictions. Sufficiency gives the ancestral and maximality properties as well as separation preservation.
 
 The two-edit criterion is the local move used by CGA's native iterator. The transformation sequence between arbitrary equivalent representatives and the iterator's traversal guarantees are separate results. [CGA legitimate-reversal contract](https://github.com/snu-causality-lab/cga/blob/v0.2.0a1/c/include/cga/leg.h)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [arXiv:1207.1419v1 and CMU author PDF](https://arxiv.org/abs/1207.1419v1) | Lemma 2 and Figure 5 of the eight-page arXiv deposit. Checked the two-step reversal and all ten pairwise CI facts, and the alternate directed-path obstruction. The linked CMU PDF states the same lemma with different figure numbering. | `gpt-6.2-sol` | `ultra` | [Local criterion](../../OpenCausalScience/Papers/ZhangSpirtes2005/ReversalCriterion.lean) |

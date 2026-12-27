@@ -263,3 +263,9 @@ the two figures, and the surviving suffix. Separation-to-independence
 for arbitrary manipulated PAGs, soundness of Algorithm 1 for the
 reduced joint, and the general soundness and completeness of Algorithm 2
 remain outside these checks.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [May 2022 R-86](https://causalai.net/r86.pdf) | Theorem 5, Figures 4–5 and Appendix E Propositions 6–7. Exact reduced-query checks in the shown cases and source comparison of remaining proof branches. | `gpt-6.2-sol` | `ultra` | [Figure 4](#figure-4bc-and-the-exact-reduced-joint) · [Appendix E](#appendix-e-and-exact-reduced-joints) |

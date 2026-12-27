@@ -247,3 +247,23 @@ python replay/compare_cga_separators.py mixed-separators.json --cga-checkout /pa
 ```
 
 Install CGA from [source revision `61cc073`](https://github.com/snu-causality-lab/cga/tree/61cc073a94cba296da1a539e0325eec16d5e355c) in the Python environment running the comparison. Both searches expand ADMGs into latent DAGs and augment ancestral graphs directly. The comparison checks each result against the full set of minimal outputs, allowing different choices when several minimal sets exist.
+
+## Data fusion and identification extensions
+
+| CGA operation | Lean result |
+| --- | --- |
+| `plan_ancestral_source_pruning` | Input restriction, proper-ancestor guard, finite structural equality, finite independent extension and the Figure 2(a) rejection. [Tabell et al.](papers/tabell-et-al-2026-clustering-and-pruning.md) |
+| `check_kernel_derivation` | Five local rules, their composition under the local semantic premises, and the Figure 8 selected-observation and transported-experiment trace. [do-search](papers/tikka-et-al-2021-do-search.md) |
+| `functional_conditioning_closure`, `functional_latent_projection`, `identify_effect_with_hidden_functional_variables` | Least closure, edge elimination and the Figures 2–4 graph comparisons. [Chen–Darwiche](papers/chen-darwiche-2024-functional-dependencies.md) |
+| `context_selected_g_formula` | Finite kernel substitution with parent overlap and an exact counterexample under marginal selector support alone. [Lee et al.](papers/lee-ghassami-shpitser-2024-systematic-selection.md) |
+| `periodic_admg_segment` | Translation of lagged edges and the Figure 3 hedge comparisons. The general finite-window reduction remains open. [Jahn et al.](papers/jahn-karnik-schulman-2025-causal-time-series-identification.md) |
+| `stochastic_rule_two_checks`, `reduce_monotone_binary_pair` | Figure 3 separation tests for both policies and finite event reduction for an ordered pair of binary responses. [Stochastic interventions](papers/correa-bareinboim-2020-stochastic-interventions.md) · [Monotonicity](papers/maiti-et-al-2025-monotonicity-counterfactuals.md) |
+| `check_instrumental_cutset`, `instrumental_cutset_minor_ratio` | Figure 2(b), the covariance-column identity and an exact determinant ratio. [Kumor et al.](papers/kumor-et-al-2019-instrumental-cutsets.md) |
+
+To compare the stochastic Rule 2 and monotone event fixtures, install CGA
+and run these commands from the OCS root.
+
+```sh
+lake env lean replay/StochasticMonotoneRules.lean > /tmp/ocs-stochastic-monotone-rules.json
+python3 replay/compare_cga_stochastic_monotone_rules.py /tmp/ocs-stochastic-monotone-rules.json
+```

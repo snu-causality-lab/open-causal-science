@@ -47,3 +47,9 @@ The [2023 paper record](shpitser-2023-id-failure.md) checks the example
 and the graphical obstruction to a fixing order. The separately published
 [conditional identification paper](shpitser-pearl-2006-conditional-idc.md)
 uses the earlier hedge criterion in its Corollary 2.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [AAAI 2006 proceedings](https://aaai.org/Papers/AAAI/2006/AAAI06-191.pdf) | Corollary 3's hedge-for-a-subquery criterion, checked against the positive binary countermodels for the strict subquery and the identified full query. | `gpt-6.2-sol` | `ultra` | [Exact-query evidence](shpitser-2023-id-failure.md) |

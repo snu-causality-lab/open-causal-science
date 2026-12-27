@@ -18,13 +18,16 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 | [Correa and Bareinboim (2019) · Lemma 4](papers/correa-bareinboim-2019-statistical-transportability.md#lemma-4-on-a-chain) | **Verified counterexample** · On the chain `K → Z → X` with `C = W = {X}`, the lemma's condition holds for `H = {Z}` and for `H = ∅`, but in both cases `Q[X ‖ H]` differs from `∑_{w∖c} P(w) = P(x)` at some parent value. |
 | [Correa, Tian and Bareinboim (2018) · Definition 8(b), literal wording](papers/correa-tian-bareinboim-2018-selection-adjustment.md#proper-paths-with-joint-treatment) | **Verified counterexample** · For joint treatments, requiring all noncausal paths to be blocked can reject a valid pair. Definition 9 checks proper paths. |
 | [Correa, Tian and Bareinboim (2019) · Theorem 2, necessity](papers/correa-tian-bareinboim-2019-selection-identification.md#where-the-selected-only-rc-procedure-stops) | **Verified counterexample** · RC stops on a six-vertex graph where adjustment using the selected sample recovers the same effect. |
+| [Correa, Tian and Bareinboim (2019) · Theorem 5, subsumption](papers/correa-tian-bareinboim-2019-selection-identification.md#when-generalized-adjustment-uses-an-external-margin) | **Verified counterexample** · Generalized adjustment uses the population margin `P(C)` on a seven-vertex graph where IDSB stops. |
 | [Elahi, Akbari, Etesami, Kiyavash and Thiran (2024) · Lemma 2 and Algorithm 1, line 8](papers/elahi-et-al-2024-fast-proxy-experiment-design.md#the-intervention-domain) | **Verified counterexample** · The printed split network can select the outcome itself, even when the resulting experiment cannot identify its response to treatment. |
 | [Elahi, Akbari, Etesami, Kiyavash and Thiran (2024) · Lemma 2, eligibility of adjustment variables](papers/elahi-et-al-2024-fast-proxy-experiment-design.md#a-treatment-descendant-in-the-adjustment-set) | **Verified counterexample** · A zero-cost observational cut can adjust for a treatment descendant and give the wrong response, even with interventions restricted to vertices outside the target ancestor set. |
+| [Henckel, Perković and Maathuis (2022) · Pruning example, variance comparison](papers/henckel-et-al-2022-dag-o-set.md#variance-comparison-in-the-pruning-example) | **Verified counterexample** · The asserted graphical variance ordering between $\{A,B,D\}$ and the empty set can reverse. |
 | [Jeong, Tian and Bareinboim (2022) · Lemma 4, directed blocking implies d-separation](papers/jeong-tian-bareinboim-2022-front-door.md#lemma-4-counterexample) | **Verified counterexample** · A set that intersects every directed path can activate a collider in the causal-path graph. |
 | [Karlsson et al. (2026) · Lemma 1 with covariate-dependent assignment](papers/karlsson-et-al-2026-qr-learner.md#lemma-1-and-covariate-dependent-assignment) | **Verified counterexample** · A stratified randomized trial gives variance 3/4 for Lemma 1’s epsilon and a printed upper bound of 3/5. |
 | [Kwak et al. (2024) · Extension beyond behavior support](papers/kwak-et-al-2024-state-conditioned-mcts.md#behavior-support) | **Verified counterexample** · Support-restricted CSI can hold even though uniformly completing the dropped action coordinate lowers successor reward. |
 | [Lee and Honavar (2016) · Section 4.1.1, six-label bound](papers/lee-honavar-2016-rpcd.md#the-original-construction) | **Verified counterexample** · A 13-item skeleton has an unshielded triple that needs twelve middle-path labels from either endpoint. |
 | [Lee and Honavar (2017) · Section 4.3, Conditions 4 and 5](papers/lee-honavar-2017-krcit.md#section-43-conditions-4-and-5) | **Verified counterexample** · Three identically distributed rows can satisfy the stated pairwise independence conditions and fail to be jointly independent. |
+| [Lee, Ghassami and Shpitser (2024) · Theorem 2, parent overlap](papers/lee-ghassami-shpitser-2024-systematic-selection.md#marginal-selector-support-and-parent-overlap) | **Verified counterexample** · Positive marginal support of a laidback selector setting can leave an outcome mechanism unobserved at a needed parent value. |
 | [Lindgren et al. (2018) · Theorem 11](papers/lindgren-et-al-2018-sparse-intervention-design.md#counterexample-to-the-printed-factor) | **Verified counterexample** · With 37 vertices and target size three, Algorithm 2 uses two targets while the optimum is one and the printed factor is $73/37$. |
 | [Liu et al. (2026) · Appendix G, Proposition 1](papers/liu-et-al-2026-milcs.md#cross-regime-orientation-in-algorithm-3) | **Verified counterexample** · OrientG can add a tail with no matching edge or inducing path in the original ADMG. |
 | [Mokhtarian et al. (2022) · Theorem 1, necessity](papers/mokhtarian-et-al-2022-control-variable-csi.md#when-one-context-graph-is-insufficient) | **Verified counterexample** · Independent roots and a shared outcome mechanism let one context identify the overall effect when a different context graph alone cannot. |
@@ -61,6 +64,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 | [Hauser and Bühlmann (2014) · Binary coloring construction](papers/hauser-buhlmann-2014-active-learning.md#sufficiency-and-the-binary-coloring-construction) | **Verified discrepancy** · For ω(G) = 4 the largest color has three binary digits, not ⌈log₂ ω(G)⌉ = 2; the two lowest digits still give valid targets. |
 | [He and Geng (2008) · Table 5](papers/he-geng-2008-active-learning.md#figure-3-and-tables-36) | **Verified discrepancy** · The listed sizes give natural-log entropy about 1.3580 for targeting vertex 4, compared with the printed 1.3480. |
 | [He and Geng (2008) · Table 7](papers/he-geng-2008-active-learning.md#the-tree-component-and-table-7) | **Verified discrepancy** · The tree formula preceding the table omits the outcome in which the target itself is the root. |
+| [Jahn, Karnik and Schulman (2025) · Figure 3, uniqueness](papers/jahn-karnik-schulman-2025-causal-time-series-identification.md#figure-3-and-the-pre-intervention-layer) | **Verified discrepancy** · The displayed outer forest permits both the published singleton inner forest and a three-vertex inner forest with the same root. |
 | [Karlsson et al. (2026) · §4.2 and Appendix A.2](papers/karlsson-et-al-2026-qr-learner.md#pseudo-risk-decomposition) | **Verified discrepancy** · The displayed cross term has the opposite sign. |
 | [Kim, Oh and Lee (2026) · Signed inequality in arXiv v1 Appendix E](papers/kim-oh-lee-2026-rlhf-length-bias.md#signed-inequality-in-appendix-e) | **Verified discrepancy** · Under exact length invariance, imposing the inequality on both orders of a content pair forces their scores to agree. |
 | [Kivva et al. (2022) · Example 2, two probabilities](papers/kivva-et-al-2022-general-identifiability.md#the-two-printed-probabilities) | **Verified discrepancy** · The printed probabilities are twice the exact cell masses. The two models still disagree on the target. |
@@ -71,7 +75,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 | [Sharifian, Salehkaleybar and Kiyavash (2025) · §4.2, bipartite edge rule](papers/sharifian-et-al-2025-matching-intervention-design.md#matching-support) | **Verified discrepancy** · The printed entry test uses $W_{\mathrm{ICA}}$. The nonzero-diagonal requirement and Appendix A.4 use $I-W_{\mathrm{ICA}}$. |
 | [Sun et al. (2026) · Appendix C, Algorithm 2](papers/sun-et-al-2026-vista.md#progress-of-the-printed-fas-loop) | **Verified discrepancy** · The printed loop makes no progress on a directed triangle because it omits the prose branch for graphs with neither a source nor a sink. |
 | [Van der Zander, Textor and Liśkiewicz (2015) · Section 3 example](papers/van-der-zander-textor-liskiewicz-2015-conditional-instruments.md#graph-examples) | **Verified discrepancy** · The text says that $Z_1$ and $X$ are initially independent, but the DAG has $Z_1 \to X$; the marginally independent pair is $Z_2$ and $X$. |
-| [Witte et al. (2020) · Figure 2F, projected arrows](papers/witte-et-al-2020-efficient-adjustment.md#figure-2f) | **Verified discrepancy** · The printed projection contains two extra arrows. The panel’s adjustment conclusion still follows. |
+| [Witte et al. (2020) · Figure 2F, projection and O-set](papers/witte-et-al-2020-efficient-adjustment.md#figure-2f) | **Verified discrepancy** · The printed projection contains two extra arrows, and the box marks a variable outside the O-set. The panel’s adjustment conclusion still follows. |
 | [Zhou and Kocaoglu (2026) · Appendix C, Algorithm 8](papers/zhou-kocaoglu-2026-soft-intervention-completeness.md#outer-endpoints-in-the-printed-r0-step) | **Verified discrepancy** · The printed R0 step fixes outer tails and can exclude a valid I-MAG. |
 
 <a name="browse-by-topic"></a>
@@ -116,6 +120,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Shpitser and Pearl (2009), effects of treatment on the treated](papers/shpitser-pearl-2009-effect-on-treated.md)
 - [Richardson and Robins (2013), single-world intervention graphs](papers/richardson-robins-2013-swig.md)
 - [Correa, Lee and Bareinboim (2021), nested counterfactual identification](papers/correa-lee-bareinboim-2021-counterfactual-identification.md)
+- [Maiti, Plecko and Bareinboim (2025), counterfactual identification under monotonicity](papers/maiti-et-al-2025-monotonicity-counterfactuals.md)
 - [Choe, Kwon, Park and Lee (2026), Canonical Domain Reduction](papers/choe-kwon-park-lee-2026-canonical-domain-reduction.md)
 - [Park and Lee (2026), counterfactual identification under Markov equivalence](papers/park-lee-2026-counterfactual-identification-markov-equivalence.md)
 
@@ -246,9 +251,11 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Jaber, Zhang and Bareinboim (2019), IDP](papers/jaber-zhang-bareinboim-2019-idp.md)
 - <a name="lee-correa-and-bareinboim-2019-gid-erratum"></a>[Lee, Correa and Bareinboim (2019), gID erratum](papers/lee-correa-bareinboim-2019-gid.md)
 - [Tikka, Hyttinen and Karvanen (2019), context-specific identification](papers/tikka-et-al-2019-context-specific-identification.md)
+- [Correa and Bareinboim (2020), a calculus for stochastic interventions](papers/correa-bareinboim-2020-stochastic-interventions.md)
 - [Forré and Mooij (2020), causal calculus with cycles and selection](papers/forre-mooij-2020-cyclic-causal-calculus.md)
 - [Mooij, Magliacane and Claassen (2020), Joint Causal Inference](papers/mooij-magliacane-claassen-2020-joint-causal-inference.md)
 - [Perković (2020), partial causal ordering of MPDAG buckets](papers/perkovic-2020-partial-causal-order.md)
+- [Tikka, Hyttinen and Karvanen (2021), do-search](papers/tikka-et-al-2021-do-search.md)
 - [Jaber et al. (2022), marginal and conditional identification in a PAG](papers/jaber-et-al-2022-marginal-idp.md)
 - <a name="kivva-et-al-2022-example-2"></a>[Kivva et al. (2022), Example 2](papers/kivva-et-al-2022-general-identifiability.md)
 - [Mokhtarian et al. (2022), identification with control-variable CSI](papers/mokhtarian-et-al-2022-control-variable-csi.md)
@@ -256,9 +263,13 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Richardson et al. (2023), nested Markov properties](papers/richardson-et-al-2023-nested-markov.md)
 - [Shpitser (2023), hedges for the exact query](papers/shpitser-2023-id-failure.md)
 - [Boeken, Zoeter and Mooij (2024), domain-pivot identification](papers/boeken-et-al-2024-domain-pivot.md)
+- [Chen and Darwiche (2024), identifying causal effects under functional dependencies](papers/chen-darwiche-2024-functional-dependencies.md)
+- [Lee, Ghassami and Shpitser (2024), data fusion under systematic selection](papers/lee-ghassami-shpitser-2024-systematic-selection.md)
+- [Jahn, Karnik and Schulman (2025), causal identification in time series](papers/jahn-karnik-schulman-2025-causal-time-series-identification.md)
 - [Yvernes et al. (2025), causal calculus for cyclic Cluster-DAGs](papers/yvernes-et-al-2025-cyclic-cluster-dags.md)
 - [Chen and Darwiche (2026), state-specific identifiability](papers/chen-darwiche-2026-state-specific-identifiability.md)
 - [Duarte and Solus (2026), context-specific trees](papers/duarte-solus-2026-context-specific-trees.md)
+- [Tabell, Tikka and Karvanen (2026), clustering and pruning in causal data fusion](papers/tabell-et-al-2026-clustering-and-pruning.md)
 
 ## Linear graphical models
 
@@ -267,6 +278,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Drton, Foygel and Sullivant (2011), global identifiability of linear SEMs](papers/drton-foygel-sullivant-2011-global-identifiability.md)
 - [Foygel, Draisma and Drton (2012), the half-trek criterion](papers/foygel-et-al-2012-half-trek-criterion.md)
 - [Van der Zander, Textor and Liśkiewicz (2015), conditional instruments](papers/van-der-zander-textor-liskiewicz-2015-conditional-instruments.md)
+- [Kumor, Chen and Bareinboim (2019), instrumental cutsets](papers/kumor-et-al-2019-instrumental-cutsets.md)
 
 ## Missing data
 

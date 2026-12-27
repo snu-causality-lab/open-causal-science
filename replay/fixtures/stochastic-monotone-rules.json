@@ -1,0 +1,399 @@
+{
+  "binary_monotonicity_reduction": [
+    {
+      "difference_value": false,
+      "lower_value": false,
+      "terms": [
+        {
+          "assignment": "upper",
+          "coefficient": 1,
+          "response": false
+        }
+      ],
+      "upper_value": false
+    },
+    {
+      "difference_value": true,
+      "lower_value": false,
+      "terms": [
+        {
+          "assignment": "upper",
+          "coefficient": 1,
+          "response": false
+        }
+      ],
+      "upper_value": false
+    },
+    {
+      "difference_value": false,
+      "lower_value": false,
+      "terms": [
+        {
+          "assignment": "lower",
+          "coefficient": 1,
+          "response": false
+        },
+        {
+          "assignment": "upper",
+          "coefficient": -1,
+          "response": false
+        }
+      ],
+      "upper_value": true
+    },
+    {
+      "difference_value": true,
+      "lower_value": false,
+      "terms": [
+        {
+          "assignment": "upper",
+          "coefficient": 1,
+          "response": true
+        },
+        {
+          "assignment": "lower",
+          "coefficient": -1,
+          "response": true
+        }
+      ],
+      "upper_value": true
+    },
+    {
+      "difference_value": false,
+      "lower_value": true,
+      "terms": [],
+      "upper_value": false
+    },
+    {
+      "difference_value": true,
+      "lower_value": true,
+      "terms": [],
+      "upper_value": false
+    },
+    {
+      "difference_value": false,
+      "lower_value": true,
+      "terms": [
+        {
+          "assignment": "lower",
+          "coefficient": 1,
+          "response": true
+        }
+      ],
+      "upper_value": true
+    },
+    {
+      "difference_value": true,
+      "lower_value": true,
+      "terms": [
+        {
+          "assignment": "lower",
+          "coefficient": 1,
+          "response": true
+        }
+      ],
+      "upper_value": true
+    }
+  ],
+  "stochastic_rule_two": [
+    {
+      "after": {
+        "bidirected": [
+          [
+            "R",
+            "W"
+          ],
+          [
+            "R",
+            "Y"
+          ]
+        ],
+        "directed": [
+          [
+            "R",
+            "X"
+          ],
+          [
+            "Z",
+            "Y"
+          ],
+          [
+            "sx",
+            "X"
+          ],
+          [
+            "sz",
+            "Z"
+          ]
+        ],
+        "nodes": [
+          "R",
+          "W",
+          "X",
+          "Z",
+          "Y",
+          "sx",
+          "sz"
+        ]
+      },
+      "before": {
+        "bidirected": [
+          [
+            "R",
+            "W"
+          ],
+          [
+            "R",
+            "Y"
+          ],
+          [
+            "W",
+            "Z"
+          ]
+        ],
+        "directed": [
+          [
+            "R",
+            "X"
+          ],
+          [
+            "X",
+            "Z"
+          ],
+          [
+            "Z",
+            "Y"
+          ],
+          [
+            "sx",
+            "X"
+          ]
+        ],
+        "nodes": [
+          "R",
+          "W",
+          "X",
+          "Z",
+          "Y",
+          "sx",
+          "sz"
+        ]
+      },
+      "changed": "Z",
+      "checks": [
+        true,
+        true
+      ],
+      "given": [
+        "R"
+      ],
+      "name": "figure-3-equation-16",
+      "outcome": "Y"
+    },
+    {
+      "after": {
+        "bidirected": [
+          [
+            "R",
+            "W"
+          ],
+          [
+            "R",
+            "Y"
+          ],
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        "directed": [
+          [
+            "R",
+            "X"
+          ],
+          [
+            "W",
+            "X"
+          ],
+          [
+            "X",
+            "Z"
+          ],
+          [
+            "Z",
+            "Y"
+          ],
+          [
+            "sz",
+            "Z"
+          ]
+        ],
+        "nodes": [
+          "R",
+          "W",
+          "X",
+          "Z",
+          "Y",
+          "sx",
+          "sz"
+        ]
+      },
+      "before": {
+        "bidirected": [
+          [
+            "R",
+            "W"
+          ],
+          [
+            "R",
+            "Y"
+          ],
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        "directed": [
+          [
+            "R",
+            "X"
+          ],
+          [
+            "W",
+            "X"
+          ],
+          [
+            "Z",
+            "Y"
+          ],
+          [
+            "sz",
+            "Z"
+          ]
+        ],
+        "nodes": [
+          "R",
+          "W",
+          "X",
+          "Z",
+          "Y",
+          "sx",
+          "sz"
+        ]
+      },
+      "changed": "Z",
+      "checks": [
+        true,
+        true
+      ],
+      "given": [
+        "R",
+        "X"
+      ],
+      "name": "figure-3-surrogate-experiment",
+      "outcome": "Y"
+    },
+    {
+      "after": {
+        "bidirected": [
+          [
+            "R",
+            "W"
+          ],
+          [
+            "R",
+            "Y"
+          ],
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        "directed": [
+          [
+            "R",
+            "X"
+          ],
+          [
+            "W",
+            "X"
+          ],
+          [
+            "X",
+            "Z"
+          ],
+          [
+            "Z",
+            "Y"
+          ],
+          [
+            "sz",
+            "Z"
+          ]
+        ],
+        "nodes": [
+          "R",
+          "W",
+          "X",
+          "Z",
+          "Y",
+          "sx",
+          "sz"
+        ]
+      },
+      "before": {
+        "bidirected": [
+          [
+            "R",
+            "W"
+          ],
+          [
+            "R",
+            "Y"
+          ],
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        "directed": [
+          [
+            "R",
+            "X"
+          ],
+          [
+            "W",
+            "X"
+          ],
+          [
+            "Z",
+            "Y"
+          ],
+          [
+            "sz",
+            "Z"
+          ]
+        ],
+        "nodes": [
+          "R",
+          "W",
+          "X",
+          "Z",
+          "Y",
+          "sx",
+          "sz"
+        ]
+      },
+      "changed": "Z",
+      "checks": [
+        true,
+        false
+      ],
+      "given": [
+        "R"
+      ],
+      "name": "figure-3-surrogate-without-x",
+      "outcome": "Y"
+    }
+  ]
+}

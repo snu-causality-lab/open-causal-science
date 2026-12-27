@@ -68,3 +68,9 @@ conditional identities and support conditions are explicit premises.
 Theorem 1's probability-level criterion for all compatible models
 and Algorithm 1's polynomial-delay listing analysis belong to the
 source proof. [R-29, Appendix equations (8)–(16)](https://causalai.net/r29.pdf#page=9)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | [AAAI 2018 and author report R-29](https://doi.org/10.1609/aaai.v32i1.12125) | Definitions 8–9 and Figure 2. Checked the proper-path condition for joint treatments and independently evaluated the four finite recovery values. | `gpt-6.2-sol` | `ultra` | [Graph and formula](#finite-recovery-formula) |
