@@ -454,3 +454,6 @@ public import OpenCausalScience.Papers.WangDuZhou2025.Branching
 public import OpenCausalScience.Papers.ZhangSpirtes2005.LEGReverseSearch
 
 public import OpenCausalScience.Papers.FoygelEtAl2012.PositiveSearch
+
+public import OpenCausalScience.Papers.AhmaditeshniziEtAl2020.BudgetedDesign
+public import OpenCausalScience.Papers.MokhtarianEtAl2023.CyclicExperimentDesign
