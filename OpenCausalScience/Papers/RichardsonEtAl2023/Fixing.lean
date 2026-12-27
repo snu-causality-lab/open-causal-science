@@ -114,7 +114,9 @@ private theorem remove_random_comm (current : Vertices n) (r s : Fin n) :
     removeRandom (removeRandom current r) s = removeRandom (removeRandom current s) r := by
   simp [removeRandom, List.filter_filter, Bool.and_comm]
 
-private theorem fixable_after_removing_random {graph : MixedGraph n} {current : Vertices n}
+/-- The equivalent fixability test inside the initial graph and current
+random set. Paths restricted to random vertices see no deleted edge. -/
+theorem fixable_after_removing_random {graph : MixedGraph n} {current : Vertices n}
     {r s : Fin n} (other : s ≠ r) (fixable : Fixable graph current s) :
     Fixable graph (removeRandom current r) s :=
   fixable_of_subgraph (fun _ h => (List.mem_filter.mp h).1) (fun _ _ _ _ h => h)

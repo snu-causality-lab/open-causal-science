@@ -67,6 +67,30 @@ article gives a later presentation of IDC in Figure 7 and Theorems 20–22.
 The same article's Theorem 19 gives the earlier arbitrary-subquery test.
 [JMLR 9, Theorem 19 and the IDC presentation](https://www.jmlr.org/papers/volume9/shpitser08a/shpitser08a.pdf#page=13)
 
+## Query and support
+
+IDC takes a known causal diagram and the observed joint. Its target is
+`P(Y | do(X), Z)` for disjoint intervention, outcome and evidence sets,
+interpreted at supported evidence assignments. Rule 2 may exchange
+one evidence variable `z` for an action if the outcome and `z` are
+m-separated given the actions and the other evidence, after deleting
+arrowheads into the current actions and directed edges out of `z`.
+After the exchanges, ID operates on the reduced joint. The denominator
+sums its cells over all outcomes at unchanged remaining evidence.
+A hedge returned by this route belongs to the exact reduced joint.
+
+The [CGA implementation at `61cc073`](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/python/src/causal_graph_algorithms/conditional_identification.py)
+constructs the symbolic ratio. The Lean theorem checks one exchange
+on the stated model and the graph-level exhaustion result linked
+above. The complete pipeline from a supplied observational law to
+the conditional query, including the probability necessity step,
+remains open here. The
+[positive finite multi-source extension](kivva-et-al-2023-conditional-general-identifiability.md)
+has its own model and source premises.
+
+The UAI PDF has SHA-256
+`098b12e5792305495533b9b037ced23b87b429223a993ee9f6fd992213bf9caa`.
+
 ## Review history
 
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |

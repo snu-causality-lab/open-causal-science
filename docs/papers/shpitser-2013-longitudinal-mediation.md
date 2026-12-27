@@ -34,6 +34,46 @@ In each panel the ancestor region is `{L₁,M₁,L₂,M₂,Y}`.
 
 [Journal article, Figures 4–5](https://onlinelibrary.wiley.com/doi/full/10.1111/cogs.12058)
 
+## Path selection and edge coloring
+
+Journal §3 describes the selected paths as the proper paths made entirely
+of green arrows. Definition 2 takes a subset of the proper paths as input.
+In arXiv v2 Appendix A.3 the color of an arrow is green if it occurs on
+any selected path, and the counterfactual recursion then reads the arrow
+colors. Reconstructing all-green paths from those colors preserves a
+literal selection if it already contains every proper path made entirely
+of its selected arrows.
+[Journal §§3–4](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/cogs.12058)
+· [Appendix A.3](https://arxiv.org/pdf/1205.0241v2#page=48)
+
+[EdgeColoring.lean](../../OpenCausalScience/Papers/Shpitser2013/EdgeColoring.lean)
+proves that every selected path is all-green in the induced coloring.
+For the chain `A → B → C` with outcomes `{B,C}` and only `(A,B,C)`
+selected, the literal criterion gives district `{B}` using the excluded
+path `(A,B)`. Both arrows are green under A.3, so the all-green
+reconstruction includes `(A,B)` and the criterion finds no recanting
+district for that reconstructed selection.
+
+Appendix A.6 starts its construction of Eq. (4) from a green and a blue
+arrow from the same treatment into the district. In the journal's
+Figure 5(b), the two proper paths used for the singleton district
+`{M₁}` share the green first arrow `A₀ → M₁`. They differ in the
+color of their continuations. Which additional argument covers this
+case in the probability-level proof is open here. The published Data S1
+supplement uses the same edge-color recursion in A.3 and the same
+two-arrow premise for Eq. (4) and Lemma 2 in A.6 as arXiv v2. The Wiley
+PDF checked has SHA-256
+`612a4cd2299d8aebf99c0c9be654eec090bd3b218f009609ce283ffa076dbcbf`.
+[Published supplement, pp. 6 and 10–15](https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Fcogs.12058&file=cogs12058-sup-0001-supplement.pdf#page=10)
+· [arXiv v2, Appendix A.6](https://arxiv.org/pdf/1205.0241v2#page=52)
+· [Journal Figure 5](https://onlinelibrary.wiley.com/doi/full/10.1111/cogs.12058)
+
+The author's 2020 review explains a DAG example with a shared first
+arrow and a later branch. The recursion uses both the active and the
+baseline potential outcome of the same mediator. This explains how a
+first arrow shared by the two paths can give a recanting witness.
+[Shpitser 2020, §4.2](https://numdam.org/item/JSFS_2020__161_1_91_0.pdf#page=13)
+
 The paper's Theorem 3 connects the absence of a recanting district to
 representation in terms of interventional densities. When that
 condition holds, Theorem 4 connects identification from observations

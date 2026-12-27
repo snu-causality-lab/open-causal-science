@@ -24,6 +24,12 @@ The theorems quantify over finite ancestral graphs and allow undirected edges. E
 
 The unshielded rules use unshielded-collider invariance to transfer R0 information across the equivalence class. R4 proves the separator property from m-separation. [Unshielded-collider invariance](ali-richardson-spirtes-2009-mag-equivalence.md) · [Edge rules](../../OpenCausalScience/Papers/Zhang2008OrientationRules/Orientations.lean) · [Unshielded paths](../../OpenCausalScience/Papers/Zhang2008OrientationRules/UnshieldedPaths.lean) · [Discriminating paths](../../OpenCausalScience/Papers/Zhang2008OrientationRules/DiscriminatingPaths.lean)
 
+## Sound closure and invariant marks
+
+`SoundRun.matches_iff` proves that a finite sequence of sound, mark-retaining refinements preserves the set of compatible MAG completions on a fixed skeleton. This applies once each rule antecedent, including separating-set information, is justified for the current class. `invariant_complete_iff_circle_witnesses` specifies the additional completeness condition for a nonempty class. Every invariant mark is fixed exactly when each remaining circle has both a tail completion and an arrowhead completion. The rule-by-rule proofs and this composition theorem do not construct those completions. [Orientation refinement](../../OpenCausalScience/Discovery/OrientationClosure.lean)
+
+CGA's `ClosedPAG.from_mag` is an executable closure over a supplied representative MAG. Its finite Python comparisons use independently grouped m-separation classes and endpoint intersections. Full FCI from a CI oracle also requires a skeleton and separating-set phase. The end-to-end refinement of CGA's rule engine and the general invariant-mark completeness theorem remain separate. [CGA closed-PAG tests](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/tests/python/test_closed_pag_contract.py)
+
 ## Chordality of the remaining circle graph
 
 The proof follows the chordality argument in Lemma 3 of Zhang's UAI 2007 paper, a precursor to the 2008 article. It permits undirected edges and tail–circle edges. P1 excludes arrowheads on adjacencies within a circle component, the tail–circle propagation clause of P3 excludes tail–circle edges there, and R6 excludes undirected edges that meet a circle endpoint. Consequently, a cycle with no circle chord has no skeleton chord and would still trigger R5. [UAI paper](https://arxiv.org/abs/1206.5282)

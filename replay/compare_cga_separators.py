@@ -12,13 +12,17 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from fractions import Fraction
 from itertools import combinations, product
 from pathlib import Path
 
 from causal_graph_algorithms import (
+    MinimumCostSeparator,
     SeparatorNotFound,
     SeparatorSet,
+    find_minimum_cost_m_separator,
     find_minimal_m_separator,
+    iter_m_separators,
 )
 
 
@@ -77,7 +81,37 @@ def oracle_cuts(oracle, nodes, edges, query: Query) -> set[Vertices]:
     return minimal
 
 
-def compare_graph(fixtures, family, name, nodes, edges, rows) -> int:
+def compare_search(oracle, graph, nodes, edges, query, minimal_cuts) -> None:
+    left, right, required, allowed = query
+    optional = tuple(sorted(allowed - required))
+    eligible = {required.union(subset) for size in range(len(optional) + 1)
+                for subset in combinations(optional, size)
+                if oracle(nodes, edges, left, right, required.union(subset))}
+    for minimal, expected in ((False, eligible), (True, minimal_cuts)):
+        actual = [frozenset(result.vertices) for result in
+                  iter_m_separators(graph, left, right, required=required, allowed=allowed,
+                                    minimal=minimal)]
+        if len(actual) != len(expected) or set(actual) != expected:
+            raise ValueError(f"enumeration mismatch for {query!r} with {minimal=}")
+
+    weights = {v: Fraction(j + 1, 2) for j, v in enumerate(nodes) if v in allowed}
+    result = find_minimum_cost_m_separator(graph, left, right, required=required,
+                                           allowed=allowed, costs=weights)
+
+    def total(vertices):
+        return sum((weights[v] for v in vertices), Fraction())
+
+    if eligible:
+        if (not isinstance(result, MinimumCostSeparator)
+                or frozenset(result.vertices) not in eligible
+                or total(result.vertices) != min(map(total, eligible))
+                or result.total_cost != total(result.vertices)):
+            raise ValueError(f"weighted cut mismatch for {query!r}: {result!r}")
+    elif not isinstance(result, SeparatorNotFound):
+        raise ValueError(f"infeasibility mismatch for {query!r}: {result!r}")
+
+
+def compare_graph(fixtures, family, name, nodes, edges, rows, check_search) -> int:
     verdicts = parse_rows(rows, nodes)
     if verdicts.keys() != query_universe(nodes):
         raise ValueError(f"{name}: exported constraints differ from the query universe")
@@ -98,10 +132,13 @@ def compare_graph(fixtures, family, name, nodes, edges, rows) -> int:
                 f"{name}, query {query!r}: Lean={lean_cut!r}, "
                 f"CGA={cga_cut!r}, oracle minimal cuts={expected!r}"
             )
+        if check_search:
+            compare_search(fixtures.m_separated_by_simple_edge_paths,
+                           graph, nodes, edges, query, expected)
     return len(verdicts)
 
 
-def compare_export(fixtures, exported: object) -> tuple[int, int]:
+def compare_export(fixtures, exported: object, check_search: bool = False) -> tuple[int, int]:
     if not isinstance(exported, dict) or exported.keys() != {
         "admg3", "ancestral3", "bow4", "ancestral4"
     }:
@@ -118,18 +155,20 @@ def compare_export(fixtures, exported: object) -> tuple[int, int]:
     comparisons = 0
     for code, rows in admg_rows.items():
         comparisons += compare_graph(
-            fixtures, "ADMG", f"ADMG {code}", fixtures.NODES3, fixtures.admg3_edges(code), rows
+            fixtures, "ADMG", f"ADMG {code}", fixtures.NODES3, fixtures.admg3_edges(code), rows,
+            check_search,
         )
     for code, rows in ancestral_rows.items():
         comparisons += compare_graph(
-            fixtures, "ancestral", f"ancestral {code}", fixtures.NODES3, ancestral_cases[code], rows
+            fixtures, "ancestral", f"ancestral {code}", fixtures.NODES3, ancestral_cases[code], rows,
+            check_search,
         )
     comparisons += compare_graph(
-        fixtures, "ADMG", "bow4", fixtures.NODES4, fixtures.BOW4, exported["bow4"]
+        fixtures, "ADMG", "bow4", fixtures.NODES4, fixtures.BOW4, exported["bow4"], check_search,
     )
     comparisons += compare_graph(
         fixtures, "ancestral", "ancestral4", fixtures.NODES4, fixtures.ANCESTRAL4,
-        exported["ancestral4"],
+        exported["ancestral4"], check_search,
     )
     return len(admg_rows) + len(ancestral_rows) + 2, comparisons
 
@@ -138,6 +177,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("export", type=Path, help="JSON from the Lean separator replay")
     parser.add_argument("--cga-checkout", type=Path, required=True, help="CGA source checkout")
+    parser.add_argument("--check-search", action="store_true",
+                        help="Also compare CGA enumeration and rational minimum costs")
     args = parser.parse_args()
     tests = args.cga_checkout.resolve() / "tests"
     if not (tests / "compare_lean_mixed_separation.py").is_file():
@@ -148,11 +189,14 @@ def main() -> None:
     try:
         exported = json.loads(args.export.read_text(encoding="utf-8"),
                               object_pairs_hook=fixtures.unique_object)
-        graphs, comparisons = compare_export(fixtures, exported)
+        graphs, comparisons = compare_export(fixtures, exported, args.check_search)
     except (OSError, ValueError) as error:
         raise SystemExit(str(error)) from error
     print(f"{graphs} mixed graphs, {comparisons} Lean/CGA constrained separator checks agree "
           "with the simple-path subset oracle")
+    if args.check_search:
+        print(f"{comparisons} CGA all/minimal enumerations and rational minimum-cost queries "
+              "agree with the simple-path subset oracle")
 
 
 if __name__ == "__main__":

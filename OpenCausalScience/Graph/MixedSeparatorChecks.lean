@@ -14,7 +14,9 @@ namespace OpenCausalScience.MixedGraph
 
 variable {n : Nat} {G : MixedGraph n}
 
-private theorem no_walkConnected_iff_fixed_augmentation {X Y I Z : Fin n → Bool}
+/-- For a permitted candidate inside the fixed anterior set, separation
+can be checked on that one augmentation. -/
+theorem no_walkConnected_iff_fixed_augmentation {X Y I Z : Fin n → Bool}
     (disjoint : ∀ v, X v = true → Y v = false)
     (leftOutside : ∀ v, X v = true → Z v = false)
     (rightOutside : ∀ v, Y v = true → Z v = false)
@@ -117,7 +119,9 @@ private theorem all_boundary_witnesses_iff (G : MixedGraph n) (A X Y I Z : Fin n
           using witnesses v hz (by simp [hi])
       · simp
 
-private theorem clamp_m_separator {X Y I R Z : Fin n → Bool}
+/-- Intersecting a permitted m-separator with the query's fixed anterior
+set leaves a permitted m-separator. -/
+theorem clamp_m_separator {X Y I R Z : Fin n → Bool}
     (disjoint : ∀ v, X v = true → Y v = false)
     (leftOutside : ∀ v, X v = true → Z v = false)
     (rightOutside : ∀ v, Y v = true → Z v = false)

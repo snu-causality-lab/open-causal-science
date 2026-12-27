@@ -21,3 +21,5 @@ Proposition 5.2 gives the two-sided pruning construction for mixed graphs. CGA m
 `MixedGraph.find_minimal_admg_separator_correct` proves the same contract for the CGA route that adds one latent parent per bidirected edge and excludes these parents from the allowed set. The expansion preserves m-connection on the observed vertices, including when a directed and a bidirected edge share endpoints. [LatentExpansionSeparation.lean](../../OpenCausalScience/Graph/LatentExpansionSeparation.lean)
 
 `MixedGraph.find_m_separator_correct` verifies the constrained existence search. `MixedGraph.m_separator_is_minimal_correct` verifies the minimality check for a supplied set, including rejection of sets with a vertex outside the anterior closure of the query endpoints and required vertices. [§5, Proposition 5.1](https://proceedings.mlr.press/v115/van-der-zander20a/van-der-zander20a.pdf#page=6) · [MixedSeparatorChecks.lean](../../OpenCausalScience/Graph/MixedSeparatorChecks.lean)
+
+The [2019 companion](van-der-zander-et-al-2019-separator-search.md) uses these results to verify constrained enumeration and the cost-preserving cut reduction.

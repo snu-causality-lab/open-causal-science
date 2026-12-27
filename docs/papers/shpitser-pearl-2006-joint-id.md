@@ -48,6 +48,27 @@ and the graphical obstruction to a fixing order. The separately published
 [conditional identification paper](shpitser-pearl-2006-conditional-idc.md)
 uses the earlier hedge criterion in its Corollary 2.
 
+## Query and probability semantics
+
+ID takes a known semi-Markovian causal diagram and the full observed
+joint. Its query is the complete marginal intervention table
+`P(Y | do(X))` for disjoint sets `X,Y`. The factor ratios require
+support. The [finite-SCM Tian proof](tian-pearl-2003-q-decomposition.md#the-identify-recursion)
+checks the local Identify recursion from an available causal factor
+under strict positivity of the observational joint. The
+[fixing record](richardson-et-al-2023-nested-markov.md#probability-kernel-fixing)
+concerns the distinct quotient on a CADMG.
+
+The [CGA implementation at `61cc073`](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/python/src/causal_graph_algorithms/identification.py)
+uses the exact-query intrinsic-district criterion. The Lean record
+covers the nonancestor action step, the local Identify soundness
+result, and the separate finite hedge example. The full ID
+implementation and the general probability-model converse for the
+exact query remain separate.
+
+The AAAI proceedings PDF has SHA-256
+`33b1faab38522381de79c8a92cbdcd03f25336bd43ba917cb1677634062929bc`.
+
 ## Review history
 
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |

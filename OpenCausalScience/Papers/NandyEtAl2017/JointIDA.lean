@@ -6,7 +6,8 @@ public import OpenCausalScience.Papers.MaathuisEtAl2009.LocalIDA
 The parent-set support in Algorithm 5.1 comes from independently choosing
 collider-free orientations of the undirected chain components. All targets
 in the same component must use the same orientation. Theorem 5.1 also
-compares multiplicities, which are separate from the set result here.
+compares multiplicities. The edge-level decomposition below supplies the
+correspondence used to count orientations without counting topological ranks.
 https://arxiv.org/pdf/1407.2451#page=18
 -/
 
@@ -28,7 +29,8 @@ structure ComponentOrientation (G : DAG n) (c : Nat) where
   skeleton : ∀ u v, Adjacent dag u v ↔ (essentialComponents G).adjacency c u v
   noColliders : ∀ u v w, ¬ UnshieldedCollider dag u v w
 
-private noncomputable def restrict (G H : DAG n) (c : Nat) : DAG n where
+/-- Remove edges outside the specified component of the base graph. -/
+noncomputable def restrict (G H : DAG n) (c : Nat) : DAG n where
   edge u v := if label G u = c ∧ label G v = c then H.edge u v else false
   rank := H.rank
   edge_increases u v edge := by
@@ -36,7 +38,8 @@ private noncomputable def restrict (G H : DAG n) (c : Nat) : DAG n where
     · exact H.edge_increases u v (by simpa [within] using edge)
     · simp [within] at edge
 
-private noncomputable def orientationOfExtension {G H : DAG n} (same : SameDConnections G H)
+/-- The orientation induced by an equivalent DAG on one chain component. -/
+noncomputable def orientationOfExtension {G H : DAG n} (same : SameDConnections G H)
     (c : Nat) : ComponentOrientation G c := by
   have skeleton := sameSkeleton_of_sameDConnections same
   have restrictedSkeleton (u v : Fin n) :
@@ -62,7 +65,8 @@ private noncomputable def orientationOfExtension {G H : DAG n} (same : SameDConn
   have before := (essentialComponents G).fixed_increases u v (collider_arrows_compelled original).1
   exact Nat.ne_of_lt before (hu.trans hv.symm)
 
-private noncomputable def assemble (G : DAG n) (choice : ∀ c, ComponentOrientation G c) : DAG n := by
+/-- Assemble independent component orientations with the compelled arrows. -/
+noncomputable def assemble (G : DAG n) (choice : ∀ c, ComponentOrientation G c) : DAG n := by
   let edge (u v : Fin n) :=
     if label G u = label G v then (choice (label G v)).dag.edge u v else G.edge u v
   let localRank (u : Fin n) := (choice (label G u)).dag.rank u
@@ -126,7 +130,7 @@ private theorem assembled_parent {G : DAG n} (choice : ∀ c, ComponentOrientati
     · exact compelled_in_base fixed
     · exact (within (((choice (label G v)).skeleton u v).mp (.inl localEdge)).2.1).elim
 
-private theorem assembled_equivalent (G : DAG n) (choice : ∀ c, ComponentOrientation G c) :
+theorem assembled_equivalent (G : DAG n) (choice : ∀ c, ComponentOrientation G c) :
     SameDConnections G (assemble G choice) := by
   apply same_dConnections_iff_same_signature.mpr
   refine ⟨assembled_skeleton G choice, ?_⟩
@@ -185,6 +189,72 @@ theorem joint_parent_support_iff_componentwise (G : DAG n)
     intro i u
     exact (assembled_parent choice u (target i)).trans
       (Classical.choose_spec (perComponent (label G (target i))) i rfl u).symm
+
+/-- Equivalent DAGs are recovered edge for edge from their component
+restrictions and the compelled arrows. Rank witnesses are immaterial. -/
+theorem assembled_restrictions_have_same_edges {G H : DAG n} (same : SameDConnections G H) :
+    ∀ u v, (assemble G (orientationOfExtension same)).edge u v = H.edge u v := by
+  intro u v
+  rw [assembled_edge]
+  by_cases within : label G u = label G v
+  · simp [within, orientationOfExtension, restrict]
+  · rw [ite_eq_right within]
+    have extension := extension_iff_same_d_connections.mpr same
+    have base := extension_iff_same_d_connections.mpr
+      (show SameDConnections G G from fun _ _ _ => Iff.rfl)
+    apply Bool.eq_iff_iff.mpr
+    exact ⟨fun h => (essentialComponents G).fixed_of_edge_between base h within H same,
+      fun h => compelled_in_base ((essentialComponents G).fixed_of_edge_between extension h within)⟩
+
+/-- The assembled edge relation uniquely determines every component edge
+relation. This also handles unused labels, which have no component edges. -/
+theorem assembled_edges_eq_iff (G : DAG n) (first second : ∀ c, ComponentOrientation G c) :
+    (∀ u v, (assemble G first).edge u v = (assemble G second).edge u v) ↔
+      ∀ c u v, (first c).dag.edge u v = (second c).dag.edge u v := by
+  constructor
+  · intro equal c u v
+    by_cases within : label G u = c ∧ label G v = c
+    · have edges := equal u v
+      have sameLabel := within.1.trans within.2.symm
+      rw [assembled_edge, assembled_edge, ite_eq_left sameLabel, ite_eq_left sameLabel, within.2] at edges
+      exact edges
+    · have absent (localDag : ComponentOrientation G c) : localDag.dag.edge u v = false :=
+        Bool.eq_false_iff.mpr fun edge => within ⟨
+          ((localDag.skeleton _ _).mp (.inl edge)).2.1,
+          ((localDag.skeleton _ _).mp (.inl edge)).2.2⟩
+      rw [absent, absent]
+  · intro equal u v
+    by_cases within : label G u = label G v
+    · simpa only [assembled_edge, ite_eq_left within] using equal (label G v) u v
+    · simp [assembled_edge, within]
+
+/-- Only choices in the components that contain a target affect its parent
+tuple. In particular, untouched components contribute an unrestricted factor. -/
+theorem assembled_target_parents_eq {G : DAG n} (first second : ∀ c, ComponentOrientation G c)
+    (target : Fin k → Fin n)
+    (equal : ∀ i u, (first (label G (target i))).dag.edge u (target i) =
+      (second (label G (target i))).dag.edge u (target i)) :
+    ∀ i u, (assemble G first).edge u (target i) = (assemble G second).edge u (target i) := by
+  intro i u
+  apply Bool.eq_iff_iff.mpr
+  rw [assembled_parent, assembled_parent, equal]
+
+/-- Adding compelled parents preserves distinct local parent tuples, since
+the compelled edges cross components and the local edges are internal. -/
+theorem assembled_target_parents_eq_iff {G : DAG n}
+    (first second : ∀ c, ComponentOrientation G c) (target : Fin k → Fin n) :
+    (∀ i u, (assemble G first).edge u (target i) = (assemble G second).edge u (target i)) ↔
+      ∀ i u, (first (label G (target i))).dag.edge u (target i) =
+        (second (label G (target i))).dag.edge u (target i) := by
+  refine ⟨?_, assembled_target_parents_eq first second target⟩
+  intro equal i u
+  by_cases within : label G u = label G (target i)
+  · simpa only [assembled_edge, ite_eq_left within] using equal i u
+  · have outside (orientation : ComponentOrientation G (label G (target i))) :
+        orientation.dag.edge u (target i) = false :=
+      Bool.eq_false_iff.mpr fun edge =>
+        within (((orientation.skeleton _ _).mp (.inl edge)).2.1)
+    rw [outside, outside]
 
 namespace Figure2
 

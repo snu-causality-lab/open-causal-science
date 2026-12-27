@@ -264,6 +264,28 @@ for arbitrary manipulated PAGs, soundness of Algorithm 1 for the
 reduced joint, and the general soundness and completeness of Algorithm 2
 remain outside these checks.
 
+## Query and compatible diagrams
+
+The [CGA marginal IDP contract at `61cc073`](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/docs/reference/PUBLISHED_IDENTIFICATION.md#equivalence-classes)
+uses the possible-descendant test of Algorithm 1. Its input is a
+no-selection causal PAG and the full observational law. A successful
+result denotes the marginal intervention table `P(Y | do(X))` at
+the requested treatment and outcome assignments for every compatible
+causal diagram. Each quotient requires support for its conditioning
+cell and the computed bucket mechanism.
+
+The [ICML 2019 IDP record](jaber-zhang-bareinboim-2019-idp.md)
+covers the earlier bucket-removal criterion and its worked expression.
+The 2022 report separately treats conditional identification in
+§4.2. The Lean results above address the marginal algorithm's
+example and the local probability identity. Passing the bucket test
+must still be linked to the kernel premises across compatible diagrams,
+and the general marginal IDP success and failure arguments remain open.
+[R-86, Definition 4 and §4.1](https://causalai.net/r86.pdf#page=6)
+
+The May 2022 R-86 PDF has SHA-256
+`768cfc03e8a01abd3c99406f96ab896a7d6b2ea14620cebecebdc3727e777fca`.
+
 ## Review history
 
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |

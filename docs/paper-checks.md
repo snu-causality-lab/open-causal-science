@@ -95,7 +95,10 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Smucler, Sapienza and Rotnitzky (2022), adjustment efficiency graph](papers/smucler-et-al-2022-adjustment-efficiency-graph.md)
 - [Henckel, Würtzen and Weichwald (2024), parent adjustment identification distance](papers/henckel-et-al-2024-adjustment-identification-distance.md)
 - <a name="jung-park-and-lee-2024-sequential-adjustment-correction"></a>[Jung, Park and Lee (2024), sequential adjustment correction](papers/jung-park-lee-2024-sequential-adjustment.md)
+- [Jung, Tian and Bareinboim (2024), Tian-to-UCA](papers/jung-tian-bareinboim-2024-unified-adjustment.md)
+- [LaPlante and Perković (2024), conditional adjustment](papers/laplante-perkovic-2024-conditional-adjustment.md)
 - [Wienöbst, van der Zander and Liśkiewicz (2024), front-door search](papers/wienobst-et-al-2024-frontdoor-adjustment.md)
+- [Li et al. (2025), local covariate selection](papers/li-et-al-2025-lsas.md)
 - [Kim et al. (2026), uniformly optimal nonparametric adjustment](papers/kim-et-al-2026-uniform-nonparametric-adjustment.md)
 
 ## Causal decision making
@@ -124,6 +127,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Shpitser and Pearl (2009), effects of treatment on the treated](papers/shpitser-pearl-2009-effect-on-treated.md)
 - [Richardson and Robins (2013), single-world intervention graphs](papers/richardson-robins-2013-swig.md)
 - [Correa, Lee and Bareinboim (2021), nested counterfactual identification](papers/correa-lee-bareinboim-2021-counterfactual-identification.md)
+- [Correa and Bareinboim (2025), ancestral multi-world networks](papers/correa-bareinboim-2025-counterfactual-calculus.md)
 - [Maiti, Plecko and Bareinboim (2025), counterfactual identification under monotonicity](papers/maiti-et-al-2025-monotonicity-counterfactuals.md)
 - [Choe, Kwon, Park and Lee (2026), Canonical Domain Reduction](papers/choe-kwon-park-lee-2026-canonical-domain-reduction.md)
 - [Park and Lee (2026), counterfactual identification under Markov equivalence](papers/park-lee-2026-counterfactual-identification-markov-equivalence.md)
@@ -205,6 +209,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Nandy, Maathuis and Richardson (2017), joint-IDA](papers/nandy-maathuis-richardson-2017-joint-ida.md)
 - [Hu and Evans (2020), ADMG to MAG conversion](papers/hu-evans-2020-admg-to-mag.md)
 - [Wienöbst, Bannach and Liśkiewicz (2023), counting and sampling Markov equivalent DAGs](papers/wienobst-et-al-2023-clique-picking.md)
+- [Wang, Du and Zhou (2025), MAG listing](papers/wang-du-zhou-2025-mag-listing.md)
 
 ## Graph operations
 
@@ -216,6 +221,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 
 - [Shachter (1998), Bayes-ball](papers/shachter-1998-bayes-ball.md)
 - [Richardson and Spirtes (2002), ancestral graph separation](papers/richardson-spirtes-2002-ancestral-graphs.md)
+- [Van der Zander, Liśkiewicz and Textor (2019), separator enumeration and minimum cost](papers/van-der-zander-et-al-2019-separator-search.md)
 - <a name="van-der-zander-liśkiewicz-and-textor-2019-2023-lemma-2"></a>[Van der Zander, Liśkiewicz and Textor (2019, 2023), Lemma 2](papers/van-der-zander-et-al-2019-ancestral-graphs.md)
 - [Van der Zander and Liśkiewicz (2020), finding minimal d-separators](papers/van-der-zander-liskiewicz-2020-minimal-separators.md)
 
@@ -265,11 +271,13 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Forré and Mooij (2020), causal calculus with cycles and selection](papers/forre-mooij-2020-cyclic-causal-calculus.md)
 - [Mooij, Magliacane and Claassen (2020), Joint Causal Inference](papers/mooij-magliacane-claassen-2020-joint-causal-inference.md)
 - [Perković (2020), partial causal ordering of MPDAG buckets](papers/perkovic-2020-partial-causal-order.md)
+- [Guo and Perković (2021), IDGraphs](papers/guo-perkovic-2021-idgraphs.md)
 - [Tikka, Hyttinen and Karvanen (2021), do-search](papers/tikka-et-al-2021-do-search.md)
 - [Jaber et al. (2022), marginal and conditional identification in a PAG](papers/jaber-et-al-2022-marginal-idp.md)
 - <a name="kivva-et-al-2022-example-2"></a>[Kivva et al. (2022), Example 2](papers/kivva-et-al-2022-general-identifiability.md)
 - [Mokhtarian et al. (2022), identification with control-variable CSI](papers/mokhtarian-et-al-2022-control-variable-csi.md)
 - [Anand et al. (2023), cluster DAGs](papers/anand-et-al-2023-cluster-dags.md)
+- [Kivva, Etesami and Kiyavash (2023), conditional generalized identification](papers/kivva-et-al-2023-conditional-general-identifiability.md)
 - [Richardson et al. (2023), nested Markov properties](papers/richardson-et-al-2023-nested-markov.md)
 - [Shpitser (2023), hedges for the exact query](papers/shpitser-2023-id-failure.md)
 - [Boeken, Zoeter and Mooij (2024), domain-pivot identification](papers/boeken-et-al-2024-domain-pivot.md)

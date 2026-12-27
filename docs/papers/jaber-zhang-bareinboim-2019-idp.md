@@ -42,6 +42,9 @@ soundness and completeness remain separate. [ICML 2019 proceedings, §4.1](https
 The [2022 paper record](jaber-et-al-2022-marginal-idp.md) covers the
 later marginal IDP algorithm and its possible-descendant condition.
 
+The ICML 2019 proceedings PDF has SHA-256
+`cbd151f94b75ea923453f93afbe5881d1c48ee4223b9021fcb0821815ad23952`.
+
 ## Review history
 
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |

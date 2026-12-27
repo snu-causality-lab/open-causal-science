@@ -434,3 +434,21 @@ public import OpenCausalScience.Papers.TikkaEtAl2023.CComponentDefinition
 public import OpenCausalScience.Papers.TikkaEtAl2023.Theorem32Printed
 public import OpenCausalScience.Papers.TikkaEtAl2023.Theorem32Standard
 public import OpenCausalScience.Papers.TikkaKarvanen2025.SelfCensoring
+
+public import OpenCausalScience.Discovery.OrientationClosure
+public import OpenCausalScience.Graph.MixedSeparatorEnumeration
+public import OpenCausalScience.Graph.MinimumCostSeparator
+public import OpenCausalScience.Papers.AliRichardsonSpirtes2009.OrderedTriples
+public import OpenCausalScience.Papers.CorreaBareinboim2025.AMWN
+public import OpenCausalScience.Papers.CorreaBareinboim2025.RuleConditions
+public import OpenCausalScience.Papers.CorreaLeeBareinboim2021.ConditionalWitness
+public import OpenCausalScience.Papers.GuoPerkovic2021.IDGraphsPartition
+public import OpenCausalScience.Papers.JungTianBareinboim2024.TianToUCA
+public import OpenCausalScience.Papers.KivvaEtAl2022.SourceAssembly
+public import OpenCausalScience.Papers.LaPlantePerkovic2024.ConditionalAdjustment
+public import OpenCausalScience.Papers.LiEtAl2025.LocalSufficientRules
+public import OpenCausalScience.Papers.NandyEtAl2017.RelativeMultiplicities
+public import OpenCausalScience.Papers.RichardsonEtAl2023.KernelFixing
+public import OpenCausalScience.Papers.Shpitser2013.EdgeColoring
+public import OpenCausalScience.Papers.WangDuZhou2025.Branching
+public import OpenCausalScience.Papers.ZhangSpirtes2005.LEGReverseSearch

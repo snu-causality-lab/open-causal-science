@@ -20,7 +20,7 @@ The [notation guides](notation/README.md) explain how paper symbols map to CGA k
 | `meek_closure` | Meek's orientations. | R1–R4 preserve the set of consistent extensions when the input already orients the original unshielded colliders. The closure is maximal on complete skeletons. [Meek](papers/meek-1995-orientation.md) |
 | `find_directed_edge_visibility_witness` | Zhang's visibility criterion. | The visibility witness excludes an inducing walk into the source given the projection interface in the paper companion. [Zhang](papers/zhang-2008-causal-reasoning.md) |
 | `identify_causal_effect`, `identify_pag_causal_effect` | Exact-query hedge reasoning and marginal IDP. | Shpitser's Figure 1(c) has a supported finite counterpair for the strict subquery. Its graphical obstruction persists through valid fixing orders. Jaber et al.'s Figure 3(a) graph cuts and the bucket quotient under explicit mechanism and support assumptions are checked. [Shpitser](papers/shpitser-2023-id-failure.md) · [Jaber](papers/jaber-et-al-2022-marginal-idp.md) |
-| `identify_conditional_causal_effect`, `find_fixing_sequence` | IDC and graphical fixing. | The conditional identification proof composes one supported Rule 2 exchange with normalization of the reduced joint. On finite ADMGs, Tian's failure test agrees with the joint ID decision after exhausting exchanges. The graphical fixing proof preserves other fixable choices and shows final graph equality. [IDC](papers/shpitser-pearl-2006-conditional-idc.md) · [Failure agreement](papers/tian-2004-conditional-effects.md) · [Fixing](papers/richardson-et-al-2023-nested-markov.md) |
+| `identify_conditional_causal_effect`, `find_fixing_sequence` | IDC and graphical fixing. | The conditional identification proof composes one supported Rule 2 exchange with normalization of the reduced joint. On finite ADMGs, Tian's failure test agrees with the joint ID decision after exhausting exchanges. The graphical fixing proof preserves other fixable choices and shows final graph equality. Positive kernel order invariance follows from divisor laws at valid fixing prefixes. [IDC](papers/shpitser-pearl-2006-conditional-idc.md) · [Failure agreement](papers/tian-2004-conditional-effects.md) · [Fixing](papers/richardson-et-al-2023-nested-markov.md) |
 | `identify_mpdag_causal_effect` | Perković's partial causal ordering. | The bucket order and its projection to the query vertex set are correct given component labels, which are proved to exist. The paper example includes a directed edge within a bucket. [MPDAG partial causal order](papers/perkovic-2020-partial-causal-order.md) |
 | `identify_counterfactual`, `identify_conditional_counterfactual` | Single-world reductions and source selection. | The Lean companions check shared-exogenous graph merging, the worked ID* and IDC* trace, finite unnesting, and source lookup for a supplied CTFIDU factor. CGA's value API handles its documented single-world routes and logical cases. [ID* and IDC*](papers/shpitser-pearl-2008-counterfactual-id.md) · [CTFIDU and CTFID](papers/correa-lee-bareinboim-2021-counterfactual-identification.md) · [CGA scope](https://github.com/snu-causality-lab/cga/blob/v0.2.0a1/docs/reference/PUBLISHED_IDENTIFICATION.md#counterfactuals) |
 | `recover_conditional_distribution` | Conditional recovery from selected data. | The selected and population conditional cells coincide under the stated separation and support. Lean also checks the external-separator search and published positive and negative examples. [Bareinboim, Tian and Pearl 2014](papers/bareinboim-tian-pearl-2014-selection-recovery.md) |
@@ -38,6 +38,17 @@ The [notation guides](notation/README.md) explain how paper symbols map to CGA k
 The [Kivva et al. Example 2 check](papers/kivva-et-al-2022-general-identifiability.md) gives a reference for a generalized-identification regression. Its two models have structural zeros, which distinguishes their comparison from the strict-positive g-identification domain.
 
 The [CGA repository](https://github.com/snu-causality-lab/cga) provides the Python and C implementations. Use the CGA checkout and installation specified for each replay below.
+| `iter_m_separators`, `find_minimum_cost_m_separator` | Van der Zander, Liśkiewicz and Textor, ListSep and MinCostSep. | Lean proves constrained interval enumeration, including minimal outputs, and proves the node-split cut-cost correspondence. The companion distinguishes the Python solver replay from implementation refinement, delay and resource bounds. [Separator search](papers/van-der-zander-et-al-2019-separator-search.md) |
+| `list_mag_equivalence_class` | Wang–Du–Zhou branching on endpoint marks. | Lean proves sound, complete, duplicate-free leaf enumeration for a tree with exhaustive disjoint splits, sound closures and admissible fully marked leaves. Establishing its premises for the complete Python search is a separate obligation. [MAG listing](papers/wang-du-zhou-2025-mag-listing.md#branching-correctness) |
+| C LEG traversal | Zhang–Spirtes local legitimate reversals and class-level LEG. | The reference parent tree has complete, duplicate-free traversal when each nonroot graph admits a legal root-decreasing reversal. Class connectivity, LEG construction and the C refinement are separate obligations. [LEG](papers/zhang-spirtes-2005-legitimate-mark-changes.md#class-legs-and-reverse-search) |
+| PAG/FCI closure | Zhang's orientation rules and invariant marks. | The paper record distinguishes the supported individual-rule proofs and closure preserving matched MAGs from completeness of invariant marks. [FCI](papers/zhang-2008-fci-orientation-rules.md#sound-closure-and-invariant-marks) |
+| `identify_generalized_causal_effect`, `identify_conditional_generalized_causal_effect` | gID/c-gID across a supplied collection of interventional distributions. | Lean checks selected graph operations and identifiable factor assembly. Positive finite model hypotheses and the limits of historical completeness arguments are recorded per source. [Lee–Correa–Bareinboim](papers/lee-correa-bareinboim-2019-gid.md) · [Kivva gID](papers/kivva-et-al-2022-general-identifiability.md) · [Kivva c-gID](papers/kivva-et-al-2023-conditional-general-identifiability.md) |
+| `identify_mpdag_causal_effect`, `enumerate_mpdag_effects` | Partial causal ordering and IDGraphs. | The ordered bucket intersections are correct under the stated extension and closure premises. In the reference IDGraphs split tree, each DAG in the initial class belongs to exactly one leaf. Shortest-path and causal distinguishability obligations are tracked separately. [Bucket order](papers/perkovic-2020-partial-causal-order.md) · [IDGraphs](papers/guo-perkovic-2021-idgraphs.md#dag-class-partition) |
+| `conditional_adjustment_set_is_valid`, `find_conditional_adjustment_set` | LaPlante–Perković conditional adjustment in an MPDAG or PAG. | Lean proves the finite probability identity under outcome exchange, covariate invariance, and evidence support. The class-specific graph criterion and construction are separate. [Conditional adjustment](papers/laplante-perkovic-2024-conditional-adjustment.md) |
+| `find_lsas_adjustment` | Li et al. R1 and R2 sufficient rules. | Lean checks the restriction from the EHS rules and three finite CI examples, including the Appendix D.4 proof-step fixture. A negative local result leaves adjustment and identification undecided. [LSAS](papers/li-et-al-2025-lsas.md) |
+| `tian_adjustment_to_uca` | Jung–Tian–Bareinboim's corrected grouping of Eq. (4). | Lean preserves every sampled/fixed treatment occurrence and the product for each cell. This compiler result concerns the Tian-to-UCA representation. [Tian-to-UCA](papers/jung-tian-bareinboim-2024-unified-adjustment.md#corrected-grouping) |
+| `ancestral_multi_world_network`, `counterfactual_d_separated`, `consistency_rule_applies`, `exclusion_rule_applies` | Correa–Bareinboim Algorithm 1 and Rules 1–3. | Lean proves the unit-wise clamp rules, supported independence substitution, exogenous fork mapping and a fixed-binary-domain example. Full graphical independence soundness and algorithm refinement are tracked in the companion. [AMWN](papers/correa-bareinboim-2025-counterfactual-calculus.md) |
+| Recanting-district witnesses (OCS reference for a planned CGA API) | Shpitser, Definition 2 and Figures 4–5. | Lean checks the literal proper-path criterion and the figures. The Appendix A.3/A.6 comparison concerns the path-selection and edge-coloring conventions. [Recanting districts](papers/shpitser-2013-longitudinal-mediation.md#path-selection-and-edge-coloring) |
 
 ## Reference results for published algorithms
 
@@ -249,6 +260,8 @@ python replay/compare_cga_separators.py mixed-separators.json --cga-checkout /pa
 
 Install CGA from [source revision `61cc073`](https://github.com/snu-causality-lab/cga/tree/61cc073a94cba296da1a539e0325eec16d5e355c) in the Python environment running the comparison. Both searches expand ADMGs into latent DAGs and augment ancestral graphs directly. The comparison checks each result against the full set of minimal outputs, allowing different choices when several minimal sets exist.
 
+Add `--check-search` to compare both separator iterators and the exact rational minimum-cost output on the same queries. The [separator search companion](papers/van-der-zander-et-al-2019-separator-search.md) gives the objective, hard-constraint reduction and limits of the replay.
+
 ## Data fusion and identification extensions
 
 | CGA operation | Lean result |
@@ -284,4 +297,22 @@ project root after `lake build`.
 ```sh
 lake env lean replay/Frontdoor.lean > frontdoor.json
 python replay/compare_cga_frontdoor.py frontdoor.json
+```
+
+## Verification at CGA `61cc073`
+
+The OCS source at `42edd38` built with Lean 4.36.0. All 1,113 axiom
+reports, including 59 additions, used at most the standard Lean axioms.
+The joint-IDA and separator comparisons below used CGA `61cc073`.
+Existing focused CGA Python tests gave 247 passes and one skip.
+The native comparisons checked [MAG equivalence](papers/ali-richardson-spirtes-2009-mag-equivalence.md#appendix-decision-procedure)
+and [LEG enumeration](papers/zhang-spirtes-2005-legitimate-mark-changes.md#class-legs-and-reverse-search)
+against independent finite oracles.
+
+## Compare joint-IDA counts
+
+With CGA at `61cc073` installed, run the standalone [DAG enumeration](../replay/compare_cga_joint_ida.py). It groups labelled DAGs by skeleton and unshielded colliders and counts the joint parent tuples in each class directly. It also checks Nandy et al.'s Figure 2.
+
+```sh
+python replay/compare_cga_joint_ida.py
 ```

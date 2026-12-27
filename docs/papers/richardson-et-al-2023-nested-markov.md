@@ -29,8 +29,49 @@ a bidirected edge cannot meet one.
   fixing order, any currently fixable vertex outside that target can
   be chosen first and the rest of the target remains reachable.
 
-The probability-kernel part of Theorem 31 and the nested factorization
-characterizations require additional results. [Version of record, §3.1](https://doi.org/10.1214/22-AOS2253)
+## Probability-kernel fixing
+
+Definition 19 moves a random coordinate to the fixed inputs and divides
+the current kernel by its conditional at the Markov blanket. Marginal
+sums range over random coordinates. The values of already fixed inputs
+are held fixed. Theorem 31 gives order invariance of the resulting kernel
+under the nested Markov premise. Definition 27 imposes the global Markov
+property at every valid fixing prefix. Definition 28 supplies the
+alternative district factorization at every prefix.
+[Version of record, §§2.11 and 3.1](https://doi.org/10.1214/22-AOS2253) ·
+[arXiv v6, Appendix A.7](https://arxiv.org/pdf/1701.06686v6#page=50)
+
+[KernelFixing.lean](../../OpenCausalScience/Papers/RichardsonEtAl2023/KernelFixing.lean)
+computes the conditional as a ratio of two finite rational marginals
+and proves positive tables supply positive divisors.
+`cadmg_fix_preserves_positive_cells` propagates that support.
+`PairDivisors.quotient_eq` proves the algebra in Lemma 30.
+For two vertices in one district, the four divisors give both chain
+decompositions of their common joint conditional. For vertices in
+different districts, each fixing leaves the other's divisor unchanged.
+`cadmg_kernel_order_invariant` then proves Theorem 31's order argument
+for the finite quotient and the graphical fixability test, using the
+two conditional identities at valid fixing prefixes.
+
+The remaining probability obligation is to derive those local
+identities and kernel normalization from the global nested Markov
+or district factorization premises. The Lean theorem also uses the
+full fixed input assignment in the quotient. Suppression of fixed
+parameters outside the blanket follows from the source's Markov
+property and is a separate graph-to-probability step.
+
+At [CGA source `61cc073`](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/python/src/causal_graph_algorithms/fixing.py),
+`CADMGKernel` stores a symbolic expression with explicit roles for
+random and fixed variables. `fix_kernel` checks the graph sequence
+and forms the same ratio of random-coordinate marginals. Normalization,
+positivity and nested-Markov membership are caller premises. Two
+equal evaluated kernels can have different symbolic expressions.
+The [CGA fixing tests](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/tests/python/test_cadmg_fixing.py)
+include a finite probability replay. The Lean results concern the
+reference operations.
+
+The arXiv v6 PDF used for the statements and Appendix A.7 has SHA-256
+`029922595ad1304095ebb72e3d973eee4aa85c5ed6a79e7657f802d1734a0250`.
 
 ## Reachable closures
 
