@@ -66,10 +66,11 @@ the displayed hypothesis probabilities and bound separately. Candidate
 (f) is discarded in the example before scoring. At order two the point
 bounds are $0.317$ and $0.683$. Ranking by the upper bound as in the
 CGA score comparison gives (b) above (a), (c) above (d) above (e),
-and (h) above (g). The authors' R search sorts by several columns,
-including products of per-round scores, and can combine the bounds
-with the complement of mean squared error.
-[Accepted manuscript, Example 1 and Figure 2](https://www.researchgate.net/publication/404992781_dcFCI_Robust_Causal_Discovery_Under_Latent_Confounding_Unfaithfulness_and_Mixed_Data/fulltext/6a70cd7788c14164ad2bc78f/dcFCI-Robust-Causal-Discovery-Under-Latent-Confounding-Unfaithfulness-and-Mixed-Data.pdf#page=8) · [R ranking implementation](https://github.com/adele/dcFCI/blob/a27c495acc28810a1e8e95878d535d90f82faaaf/R/dcFCI.R#L914-L968)
+and (h) above (g). The authors' R search aggregates scores across rounds
+by multiplication. With the default `combine_mse = TRUE`, it sorts
+first by the products of aggregated bounds and aggregated `1−MSE`
+scores.
+[Accepted manuscript, Example 1 and Figure 2](https://www.researchgate.net/publication/404992781_dcFCI_Robust_Causal_Discovery_Under_Latent_Confounding_Unfaithfulness_and_Mixed_Data/fulltext/6a70cd7788c14164ad2bc78f/dcFCI-Robust-Causal-Discovery-Under-Latent-Confounding-Unfaithfulness-and-Mixed-Data.pdf#page=8) · [R default](https://github.com/adele/dcFCI/blob/a27c495acc28810a1e8e95878d535d90f82faaaf/R/dcFCI.R#L835-L847) · [R ranking](https://github.com/adele/dcFCI/blob/a27c495acc28810a1e8e95878d535d90f82faaaf/R/dcFCI.R#L914-L968)
 
 The [Lean replay](../../replay/DcFciCompatibility.lean) emits exact
 fractions for the [candidate-score fixture](../../replay/fixtures/dcfci-compatibility.json).

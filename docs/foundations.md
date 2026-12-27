@@ -21,7 +21,7 @@ The topics below follow their mathematical dependencies.
 
    The [dynamic-plan companion](papers/tian-2008-dynamic-plans.md) reduces policy identification to an atomic kernel using ancestors in the policy graph.
 4. **Observational ID.** The [joint ID companion](papers/shpitser-pearl-2006-joint-id.md) proves that intervening on additional nonancestors leaves the query unchanged. The [graphical fixing companion](papers/richardson-et-al-2023-nested-markov.md) proves the persistence of fixable choices. A [later note by Shpitser](papers/shpitser-2023-id-failure.md) characterizes failure using the exact input query. [Huang and Valtorta, AAAI, 2006](https://cdn.aaai.org/AAAI/2006/AAAI06-180.pdf) · [Huang and Valtorta, UAI, 2006](https://www.cse.sc.edu/~mgv/papers/HuangValtortaUAI06.pdf)
-5. **Conditional and partial-graph identification.** The [Tian companion](papers/tian-2004-conditional-effects.md) proves agreement with joint ID after IDC's Rule 2 exchanges on finite ADMGs. The [IDC companion](papers/shpitser-pearl-2006-conditional-idc.md) checks an exchange and normalization step and the example in the 2007 Appendum. The [MPDAG companion](papers/perkovic-2020-partial-causal-order.md) verifies bucket order. The [2019 PAG companion](papers/jaber-zhang-bareinboim-2019-idp.md) checks the recursive decomposition. The [2022 PAG companion](papers/jaber-et-al-2022-marginal-idp.md) checks the marginal bucket quotient, CIDP's single-vertex exchanges under explicit premises, and the exact reduced-joint hedge in Figure 4(c).
+5. **Conditional and partial-graph identification.** On finite ADMGs with a topological rank, the [Tian companion](papers/tian-2004-conditional-effects.md#failure-agreement-with-idc) proves that Tian's failure decision agrees with joint ID on the exact reduced query after any exhausted sequence of IDC Rule 2 exchanges. The [IDC companion](papers/shpitser-pearl-2006-conditional-idc.md) checks an exchange and normalization step and the example in the 2007 Appendum. The [MPDAG companion](papers/perkovic-2020-partial-causal-order.md) verifies bucket order. The [2019 PAG companion](papers/jaber-zhang-bareinboim-2019-idp.md) checks the recursive decomposition. The [2022 PAG companion](papers/jaber-et-al-2022-marginal-idp.md) checks the marginal bucket quotient, CIDP's single-vertex exchanges under explicit premises, and the exact reduced-joint hedge in Figure 4(c).
 6. **Covariate sets.** The [confounding-equivalence companion](papers/pearl-paz-2014-confounding-equivalence.md) proves Theorem 1, Corollary 1 and Theorem 4 of Pearl and Paz for finite distributions with overlap, and the sufficiency of condition 1 of Theorem 2 under the Markov property. It checks the claims about Figures 1 and 2.
 7. **Transportability.** The [Pearl–Bareinboim companion](papers/pearl-bareinboim-2014-external-validity.md) uses Rule 1 and observed target covariate weights to transport effects with source support. The [statistical transportability companion](papers/correa-bareinboim-2019-statistical-transportability.md) proves c\*-factor invariance (Lemma 3) under explicit kernel hypotheses, derives Equation (25) of Example 3 in exact models, and gives a chain on which Lemma 4 fails as printed.
 
@@ -145,9 +145,11 @@ analysis package. The
 [minimum-cost skeleton companion](papers/kocaoglu-et-al-2017-cost-optimal-graph-learning.md)
 checks when a design distinguishes every orientation and derives its cost
 from vertex covers. The [budgeted orientation companion](papers/ghassami-et-al-2018-budgeted-experiment-design.md)
-proves that the number of resolved directions increases when more singleton
-experiments become available. Interventional essential-graph characterization
-and budgeted submodularity remain proof targets.
+proves monotonicity for singleton experiments and derives diminishing
+returns from the singleton union identity. Lean checks the identity and
+diminishing returns on a three-vertex path. The reverse inclusion of the
+union identity on general graphs and agreement with the paper's Meek
+closure remain open.
 
 The [IDA](papers/maathuis-kalisch-buhlmann-2009-ida.md) and
 [joint-IDA](papers/nandy-maathuis-richardson-2017-joint-ida.md) companions

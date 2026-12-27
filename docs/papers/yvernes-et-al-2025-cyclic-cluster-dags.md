@@ -62,3 +62,12 @@ from this proof.
 - In Figure 8, a putative connection given $Z$ in the unfolded graph
   requires a path from $A_1$ to $Z_1$, incompatible with the required
   $Z_1\to A_1$. [Figure 8](https://proceedings.neurips.cc/paper_files/paper/2025/file/69078488008b859a347ed36bc6531453-Paper-Conference.pdf#page=21)
+
+From the Open Causal Science repository root, build the Lean module.
+
+```sh
+lake build +OpenCausalScience.Papers.YvernesEtAl2025.RuleThreeMonotonicity
+```
+
+The CGA regressions cover Figures 2(c,f), 4 and 8 and the order of the
+Rule 3 cuts. [CGA tests at `a55e664`](https://github.com/snu-causality-lab/cga/blob/a55e6643a0b0ff882cd49c9649d0bb91c4e316d0/tests/python/test_cyclic_cluster_dag.py)

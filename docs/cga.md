@@ -84,16 +84,19 @@ availability, input restrictions, and release coverage.
 | `check_cyclic_cluster_do_rule`, Yvernes et al. (NeurIPS 2025), Theorems 2–3 | Fixed cuts and the micro-ancestry-dependent Rule 3 cut preserve marked-edge inclusion and active walks. The topological-order saturation argument uses these facts. Lean checks the edge-inclusion step. [Cyclic C-DAG companion](papers/yvernes-et-al-2025-cyclic-cluster-dags.md) |
 
 The finite separation checks expand each cluster to all of its members.
-Each companion gives its build command, source version, and CGA regression path.
-The Lean checks specify the graph facts exercised by the regressions.
+Each companion gives its Lean build command, source version, and regression
+path in [CGA `a55e664`](https://github.com/snu-causality-lab/cga/tree/a55e6643a0b0ff882cd49c9649d0bb91c4e316d0).
 
 ## Conditional identification and expert-assisted discovery
+
+The API comparisons use [CGA `a55e664`](https://github.com/snu-causality-lab/cga/tree/a55e6643a0b0ff882cd49c9649d0bb91c4e316d0). The paper companions
+give the Lean replay exporters for the fixtures below.
 
 | CGA operation | Lean reference and finite comparison |
 | --- | --- |
 | `identify_pag_conditional_effect` | R-86 Rule 2 exchange and normalization under the stated support and independence premises. Figure 4(b) gives a line 7 path, Figure 5(a) gives both exchanges, and a separate Figure 5(a) query gives a line 10 failure frame. The Appendix E record gives the remaining exact-query obligations. [CIDP](papers/jaber-et-al-2022-marginal-idp.md) · [Fixture](../replay/fixtures/cidp-figures.json) |
 | `anchor_fci_graph_stage` | Non-ancestry gives the target-side arrowhead on a directed/bidirected adjacency. Figure 1(A) checks oracle votes and the three selected cross-group marks. The record gives the vote-count and skeleton conventions of CGA and the authors' RFCI wrapper. [AnchorFCI](papers/ribeiro-et-al-2024-anchor-fci.md) · [Fixture](../replay/fixtures/anchor-fci.json) |
-| `score_dc_fci_pag`, `rank_dc_fci_candidates` | Fréchet bounds for a finite conjunction and score examples with supplied posteriors. Conditioning on common hypotheses requires conditional marginals or the certainty premise. The examples distinguish CGA's upper-bound ranking from the official R tie-break tuple. [dcFCI](papers/ribeiro-heider-2026-dcfci.md) · [Fixture](../replay/fixtures/dcfci-compatibility.json) |
+| `score_dc_fci_pag`, `rank_dc_fci_candidates` | Fréchet bounds for a finite conjunction and score examples with supplied posteriors. Conditioning on common hypotheses requires conditional marginals or the certainty premise. CGA ranks by the upper bound. By default, the authors' R search first ranks by products of the aggregated bounds and `1−MSE` scores. [dcFCI](papers/ribeiro-heider-2026-dcfci.md) · [Fixture](../replay/fixtures/dcfci-compatibility.json) |
 | `ancestral_relation_posterior`, `rank_ancestral_expert_queries` | Fixed-accuracy report likelihoods, posterior normalization, and prior-predictive weights for the expected-entropy calculation. The fixture gives the exact weights and updated posterior rows used for the finite ranking. [AGFN](papers/da-silva-et-al-2026-agfn.md) · [Fixture](../replay/fixtures/expert-feedback.json) |
 
 ## Active causal discovery fixtures
@@ -238,8 +241,8 @@ direct coefficients, including two zeroes. The fixture encodes each
 effect and coefficient as a source label, a destination label, and a
 rational string.
 
-With CGA in the Python environment, run from the OCS root after
-`lake build`.
+Install CGA from [source revision `a55e664`](https://github.com/snu-causality-lab/cga/tree/a55e6643a0b0ff882cd49c9649d0bb91c4e316d0) in the Python
+environment. Run from the OCS root after `lake build`.
 
 ```sh
 fixture_dir=$(mktemp -d)

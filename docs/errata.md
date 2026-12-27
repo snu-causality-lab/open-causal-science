@@ -25,6 +25,14 @@ These reviews cover author-posted corrections marked with ✦ on Sanghack Lee’
 
 The homepage separately links a DF-PC revision. Lean verifies the Proposition 2 query history for a concrete frozen-adjacency schedule and Algorithms 3–4 with the cache-soundness and exact-oracle results in Appendix D under the stated conditional independence laws. [Review](errata-reviews/df-pc-revision.md) · [Homepage revision](https://www.sanghacklee.me/assets/2026-UAI-dfpc-paper-2026-09-14.pdf) · [Proceedings](https://proceedings.mlr.press/v337/kim26a.html)
 
+## Homepage corrections without an OCS review record
+
+| Paper | Homepage correction |
+| --- | --- |
+| Ahn and Lee, On Predicting Post-Click Conversion Rate via Counterfactual Inference, ICDM 2025 | [2026-12-10](https://www.sanghacklee.me/ai-corrected/ESCIM_AI_corrected_2026-12-10.pdf) |
+| Cho and Lee, Learning to ignore: Single Source Domain Generalization via Oracle Regularization, NeurIPS 2023 Causal Representation Learning Workshop | [2026-12-10](https://www.sanghacklee.me/ai-corrected/LearningToIgnore_erratum_2026-12-10.pdf) |
+| Lee and Honavar, Lifted Representation of Relational Causal Models Revisited: Implications for Reasoning and Structure Learning, UAI 2015 Workshop on Advances in Causal Inference | [2026-12-10](https://www.sanghacklee.me/ai-corrected/LiftedRCM_Revisited_AI_corrected_2026-12-10.pdf) |
+
 ## Review history
 
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |

@@ -101,7 +101,9 @@ def render_findings(papers: list[Paper]) -> list[str]:
         return []
     lines = ["## Corrections and counterexamples", "",
              "| Source statement | Finding |", "| --- | --- |"]
-    entries.sort(key=lambda entry: (FINDING_LABELS.index(entry[1].label), entry[0].title.casefold()))
+    entries.sort(key=lambda entry: (
+        entry[0].year, entry[0].title.casefold(), entry[0].slug,
+    ))
     for paper, finding in entries:
         authors_year, separator, _ = paper.title.partition("), ")
         short_title = authors_year + ")" if separator else paper.title
