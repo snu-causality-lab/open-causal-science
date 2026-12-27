@@ -36,6 +36,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 | [Park and Lee (2026) · Corollary 3 and Theorem 2, empty border](papers/park-lee-2026-ctf-scb.md#the-proceedings-statements) | **Verified counterexample** · Under the published regime-graph convention, a dominated action can have an empty border. |
 | [Saadati and Tian (2019) · Theorem 2, completeness of Algorithm 1](papers/saadati-tian-2019-m-adjustment.md#runs-of-algorithm-1-without-output) | **Verified counterexample** · On `X → M → Y` with an isolated indicator for `M`, the empty set satisfies Definition 8, but no run of Algorithm 1 outputs any set. |
 | [Shpitser and Pearl (2006) · UAI Corollary 2 with empty conditioning](papers/shpitser-pearl-2006-conditional-idc.md#later-hedge-criterion) | **Verified counterexample** · With empty conditioning, the corollary inherits the refuted arbitrary-subquery hedge condition. |
+| [Tikka et al. (2023) · Theorem 32 with standard districts](papers/tikka-et-al-2023-transit-clusters.md#theorem-32-with-standard-districts) | **Verified counterexample** · The congested condition can hold under standard districts even when contraction loses identifiability. |
 | [Witte et al. (2020) · Figure 2B, adjustment claim](papers/witte-et-al-2020-efficient-adjustment.md#figure-2b) | **Verified counterexample** · The drawn graph admits no valid adjustment set for the stated treatment and outcome. |
 | [Chickering (2002) · Appendix C, potential sinks](papers/chickering-2002-greedy-equivalence-search.md#potential-sink-condition) | **Author correction** · The erratum replaces the clique test on neighbors and parents with adjacency requirements for the undirected neighbors. |
 | [Eberhardt, Glymour and Scheines (2005) · Theorem 3.7](papers/eberhardt-et-al-2005-experiment-counts.md#bounded-interventions) | **Author correction** · The author's erratum withdraws the worst-case necessity claim for bounded intervention sets. |
@@ -74,6 +75,8 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 | [Pearl and Paz (2014) · Figure 1 caption, journal p. 79](papers/pearl-paz-2014-confounding-equivalence.md#figure-1) | **Verified discrepancy** · The pair in the caption, `T = {V₁, W₂}` and `Z = {V₂, W₂}`, satisfies Theorem 1's conditions. The pair in the text uses `Z = {V₂, W₁}` and fails them. |
 | [Sharifian, Salehkaleybar and Kiyavash (2025) · §4.2, bipartite edge rule](papers/sharifian-et-al-2025-matching-intervention-design.md#matching-support) | **Verified discrepancy** · The printed entry test uses $W_{\mathrm{ICA}}$. The nonzero-diagonal requirement and Appendix A.4 use $I-W_{\mathrm{ICA}}$. |
 | [Sun et al. (2026) · Appendix C, Algorithm 2](papers/sun-et-al-2026-vista.md#progress-of-the-printed-fas-loop) | **Verified discrepancy** · The printed loop makes no progress on a directed triangle because it omits the prose branch for graphs with neither a source nor a sink. |
+| [Tikka and Karvanen (2025) · Appendix A, closed form for a response path](papers/tikka-karvanen-2025-monotone-missing-data.md#the-appendix-weight) | **Verified discrepancy** · The exponent omits the transition to the first missing response. |
+| [Tikka et al. (2023) · Original Definition 29](papers/tikka-et-al-2023-transit-clusters.md#definition-29-and-standard-districts) | **Verified discrepancy** · The printed path condition is broader than the standard district criterion and admits a counterexample to Theorem 32. |
 | [Van der Zander, Textor and Liśkiewicz (2015) · Section 3 example](papers/van-der-zander-textor-liskiewicz-2015-conditional-instruments.md#graph-examples) | **Verified discrepancy** · The text says that $Z_1$ and $X$ are initially independent, but the DAG has $Z_1 \to X$; the marginally independent pair is $Z_2$ and $X$. |
 | [Witte et al. (2020) · Figure 2F, projection and O-set](papers/witte-et-al-2020-efficient-adjustment.md#figure-2f) | **Verified discrepancy** · The printed projection contains two extra arrows, and the box marks a variable outside the O-set. The panel’s adjustment conclusion still follows. |
 | [Zhou and Kocaoglu (2026) · Appendix C, Algorithm 8](papers/zhou-kocaoglu-2026-soft-intervention-completeness.md#outer-endpoints-in-the-printed-r0-step) | **Verified discrepancy** · The printed R0 step fixes outer tails and can exclude a valid I-MAG. |
@@ -203,6 +206,10 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Hu and Evans (2020), ADMG to MAG conversion](papers/hu-evans-2020-admg-to-mag.md)
 - [Wienöbst, Bannach and Liśkiewicz (2023), counting and sampling Markov equivalent DAGs](papers/wienobst-et-al-2023-clique-picking.md)
 
+## Graph operations
+
+- [Tikka et al. (2023), Clustering and structural robustness](papers/tikka-et-al-2023-transit-clusters.md)
+
 <a name="finite-dag-and-ancestral-graph-separation"></a>
 
 ## Graph separation
@@ -247,6 +254,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Shpitser and Pearl (2006), joint interventional identification](papers/shpitser-pearl-2006-joint-id.md)
 - [Tian (2008), identifying dynamic sequential plans](papers/tian-2008-dynamic-plans.md)
 - [Pearl and Bareinboim (2014), external validity](papers/pearl-bareinboim-2014-external-validity.md)
+- [Tikka and Karvanen (2017), simplifying probabilistic expressions](papers/tikka-karvanen-2017-expression-simplification.md)
 - [Miao, Geng and Tchetgen Tchetgen (2018), identification with confounder proxies](papers/miao-geng-tchetgen-tchetgen-2018-proxy-identification.md)
 - [Tikka and Karvanen (2018), identification by pruning](papers/tikka-karvanen-2018-pruning.md)
 - [Correa and Bareinboim (2019), statistical transportability](papers/correa-bareinboim-2019-statistical-transportability.md)
@@ -293,6 +301,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Mohan and Pearl (2021), graphical models for processing missing data](papers/mohan-pearl-2021-missing-data-factorization.md)
 - [Li, Miao and Tchetgen Tchetgen (2023), mean identification with a shadow variable](papers/li-miao-tchetgen-tchetgen-2023-shadow-variable-mean.md)
 - [de Aguas et al. (2025), recovery under missingness-specific independence](papers/de-aguas-et-al-2025-missingness-specific-recovery.md)
+- [Tikka and Karvanen (2025), monotone missing data](papers/tikka-karvanen-2025-monotone-missing-data.md)
 
 ## Path-specific effects
 

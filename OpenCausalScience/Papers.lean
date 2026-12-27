@@ -427,3 +427,10 @@ public import OpenCausalScience.Papers.KumorEtAl2019.InstrumentalCutsets
 public import OpenCausalScience.Papers.WienobstEtAl2024.FrontdoorSearch
 public import OpenCausalScience.Papers.WienobstEtAl2024.ForbiddenArrivals
 public import OpenCausalScience.Papers.WienobstEtAl2024.Figure2
+
+public import OpenCausalScience.Papers.TikkaKarvanen2017.Figure3
+public import OpenCausalScience.Papers.TikkaEtAl2023.Figure4A
+public import OpenCausalScience.Papers.TikkaEtAl2023.CComponentDefinition
+public import OpenCausalScience.Papers.TikkaEtAl2023.Theorem32Printed
+public import OpenCausalScience.Papers.TikkaEtAl2023.Theorem32Standard
+public import OpenCausalScience.Papers.TikkaKarvanen2025.SelfCensoring
