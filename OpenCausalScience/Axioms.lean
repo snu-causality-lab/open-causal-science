@@ -2710,3 +2710,10 @@ open OpenCausalScience.Papers.WienobstEtAl2024.ForbiddenArrivals
 #print axioms OpenCausalScience.SeparatorBoundary.MinimumCost.feasible_cut_cost_iff
 #print axioms OpenCausalScience.SeparatorBoundary.MinimumCost.cut_capacity_lt_infinity_iff
 #print axioms OpenCausalScience.MixedGraph.MinimumCost.m_separator_cost_at_most_iff_split_cut
+
+#print axioms OpenCausalScience.Papers.FoygelEtAl2012.PositiveSearch.positive_path_iff
+#print axioms OpenCausalScience.Papers.FoygelEtAl2012.PositiveSearch.positive_flow_iff
+#print axioms OpenCausalScience.Papers.FoygelEtAl2012.PositiveSearch.can_solve_of_parentless
+#print axioms OpenCausalScience.Papers.FoygelEtAl2012.PositiveSearch.htc_of_complete_search
+#print axioms OpenCausalScience.Papers.FoygelEtAl2012.PositiveSearch.not_htc_of_stalled_search
+#print axioms OpenCausalScience.Papers.FoygelEtAl2012.PositiveSearch.instrument_outcome_positive_flow

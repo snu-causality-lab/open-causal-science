@@ -69,6 +69,23 @@ General theorems:
   `not_identifiable_of_witness` turn decidable descriptions of explicit families
   and covers into the three graph conditions.
 
+## The positive flow test and search order
+
+[PositiveSearch.lean](../../OpenCausalScience/Papers/FoygelEtAl2012/PositiveSearch.lean)
+checks the integral walk formulation of the per-vertex network in Theorem 6.
+`positive_path_iff` decodes a walk from an allowed left node to a parent
+on the right. `positive_flow_iff` proves that internally disjoint walks
+covering every parent exist exactly when an allowed half-trek system exists.
+`can_solve_of_parentless` handles the empty system, and
+`instrument_outcome_positive_flow` checks the outcome step of Example 1.
+
+The order argument of Theorem 7 uses Algorithm 1's allowed set.
+`htc_of_complete_search` combines the local systems in a completed order.
+`not_htc_of_stalled_search` rules out any valid order when some vertex
+remains unsolved and no unsolved vertex admits a local system. A complete
+order would supply an allowed system at its earliest unsolved position.
+[§6.1, Theorems 6–7 and Algorithm 1](https://arxiv.org/pdf/1107.5552v2#page=17)
+
 ## The flow test of Theorem 8
 
 Section 6.2 builds a network $G_{\mathrm{flow}}$ and Theorem 8 states that a graph
@@ -96,8 +113,8 @@ with pairwise disjoint internal nodes. `edgeCount G` is $|D|$.
 
 The step from real-valued flows to disjoint paths uses the integrality theorem and
 path decomposition of Ford and Fulkerson, which the source cites and Lean does not
-formalize. The complexity bound of Theorem 8 and the per-node networks and
-Algorithm 1 of §6.1 are not formalized either.
+formalize. The complexity bounds and correspondence with an executable
+residual-flow solver remain open.
 
 ## Negative, inconclusive and positive conditions
 
@@ -150,5 +167,6 @@ of a figure is `vk`.
 Not formalized: the algebraic conclusions of Theorems 1, 2 and 3; recovery of
 $\Lambda$ and of the full error covariance matrix; the claim of Example 7 that all
 four graphs of Figure 4 are generically infinite-to-one; Proposition 2; the
-G-criterion; graph decomposition; the identifiability algorithm of §6.1; and the
-complexity bounds.
+G-criterion; graph decomposition; and solver correctness and complexity
+for the flow algorithms in §6. The per-target walks and the ordering step
+have the graphical scope described above.

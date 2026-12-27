@@ -452,3 +452,5 @@ public import OpenCausalScience.Papers.RichardsonEtAl2023.KernelFixing
 public import OpenCausalScience.Papers.Shpitser2013.EdgeColoring
 public import OpenCausalScience.Papers.WangDuZhou2025.Branching
 public import OpenCausalScience.Papers.ZhangSpirtes2005.LEGReverseSearch
+
+public import OpenCausalScience.Papers.FoygelEtAl2012.PositiveSearch
