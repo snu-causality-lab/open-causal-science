@@ -107,6 +107,13 @@ public import OpenCausalScience.Papers.TianPearl2003.IdentifyFixing
 public import OpenCausalScience.Papers.WangQinZhou2023.CircleChordality
 public import OpenCausalScience.Papers.WangQinZhou2023.CircleUpdates
 public import OpenCausalScience.Papers.WangQinZhou2023.Step2CircleSafety
+public import OpenCausalScience.Papers.WangZhou2026.CliqueOrder
+public import OpenCausalScience.Papers.WangZhou2026.EndpointSearch
+public import OpenCausalScience.Papers.WangZhou2026.Hypergraph
+public import OpenCausalScience.Papers.WangZhou2026.LocalConflict
+public import OpenCausalScience.Papers.WangZhou2026.Reset
+public import OpenCausalScience.Papers.WangZhou2026.TailCompleteness
+public import OpenCausalScience.Papers.WangZhou2026.TailOnly
 public import OpenCausalScience.Papers.Zhang2008OrientationRules.CircleStructure
 public import OpenCausalScience.Papers.AnderssonEtAl1997.EssentialGraph
 public import OpenCausalScience.Papers.AnderssonEtAl1997.Condensation

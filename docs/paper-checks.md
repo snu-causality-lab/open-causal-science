@@ -162,6 +162,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Park et al. (2026), Breaking Bad](papers/park-et-al-2026-component-parent-deletion.md)
 - [Ribeiro and Heider (2026), dcFCI compatibility scores](papers/ribeiro-heider-2026-dcfci.md)
 - [Sun et al. (2026), VISTA modular subgraph integration](papers/sun-et-al-2026-vista.md)
+- [Wang and Zhou (2026), background knowledge in partial ancestral graphs](papers/wang-zhou-2026-background-knowledge.md)
 - [Zhou and Kocaoglu (2026), towards completeness under known soft targets](papers/zhou-kocaoglu-2026-soft-intervention-completeness.md)
 
 ## Experimental design
