@@ -10,6 +10,7 @@ The [notation guides](notation/README.md) explain how paper symbols map to CGA k
 | `m_separated`, `m_separated_sets` | The active edge-path criterion for ancestral graphs and ADMGs. | On finite mixed graphs with the stated endpoint restriction, the incoming-arrowhead search returns separation exactly when no vertex-simple active path joins the query sets. Distinct directed and bidirected edges stay distinct on a bow. [Worklist theorem and scope](papers/richardson-spirtes-2002-ancestral-graphs.md#arrival-state-search) |
 | `find_m_separator`, `find_minimal_m_separator`, `m_separator_is_minimal` | Van der Zander, Liśkiewicz and Textor (2019), the 2023 corrigendum, and van der Zander and Liśkiewicz (2020). | Lean checks both executable finders and the minimality test for finite fully specified mixed graphs. The ADMG minimal finder proves correctness through CGA's latent-root expansion. [Corrected loop analysis](papers/van-der-zander-et-al-2019-ancestral-graphs.md) · [DAG and mixed-graph FindMinSep](papers/van-der-zander-liskiewicz-2020-minimal-separators.md) |
 | `adjustment_set_is_valid`, `find_adjustment_set`, `find_minimal_adjustment_set` | Perković et al. (2018), Definitions 3 and 6. | On finite DAGs, first-arrow reachability computes the forbidden set and deletes exactly the proper back-door edges. For fully oriented graphs under the companion's amenability and forbidden-set assumptions, active proper noncausal paths exist exactly when the proper back-door graph has an active connection. [DAG construction](papers/perkovic-et-al-2018-dag-adjustment.md#dag-back-door-construction) · [Mixed-graph blocking](papers/perkovic-et-al-2018-dag-adjustment.md#blocking-and-separation-on-fully-oriented-graphs) · [Figure 2B](papers/witte-et-al-2020-efficient-adjustment.md#figure-2b) · [Figure 2F](papers/witte-et-al-2020-efficient-adjustment.md#figure-2f) |
+| `find_frontdoor_adjustment_set`, `frontdoor_adjustment_set_is_valid` | Wienöbst, van der Zander and Liśkiewicz (2024), Algorithms 1–2 and Theorem 2. | Two-state rule closure and finite DAG reference search. [Proof and Figure 2](papers/wienobst-et-al-2024-frontdoor-adjustment.md) · [Replay](#compare-constrained-front-door-search) |
 | `dag_markov_equivalent` | Verma–Pearl (1990), Lemmas 1–2 and Theorem 1. | The finite Lean signature test returns true exactly when every graphical d-separation query agrees. A mismatch yields a distinguishing query. [DAG equivalence](papers/verma-pearl-1990-dag-equivalence.md) |
 | `CPDAG.from_dag`, `find_consistent_dag_extension` | Andersson–Madigan–Perlman Proposition 4.1 and the potential-sink criterion from Dor–Tarsi and Wienöbst et al. | The semantic essential graph has ordered chordal components, and a consistent DAG extension exists exactly when a potential-sink elimination order exists. Removing any potential sink preserves extendability. [Essential graphs](papers/andersson-madigan-perlman-1997-essential-graphs.md) · [PDAG extension](papers/wienobst-bannach-liskiewicz-2021-pdag-extension.md) |
 | `mag_markov_equivalent` | Ali–Richardson–Spirtes (2009), Proposition 3.6 and Figures 4 and 6. | Equivalent maximal graphs agree on adjacencies and unshielded colliders. The finite figure checks include two graphs with the same order-zero signature and different m-separations, and equivalent graphs in which the displayed vertex sequence has different discriminating-path status. [MAG equivalence](papers/ali-richardson-spirtes-2009-mag-equivalence.md) |
@@ -266,4 +267,21 @@ and run these commands from the OCS root.
 ```sh
 lake env lean replay/StochasticMonotoneRules.lean > /tmp/ocs-stochastic-monotone-rules.json
 python3 replay/compare_cga_stochastic_monotone_rules.py /tmp/ocs-stochastic-monotone-rules.json
+```
+
+## Compare constrained front-door search
+
+The replay compares Lean and CGA on 12,416 queries over the 64 four-vertex
+DAGs in one fixed topological order. Each vertex is a treatment, an outcome,
+a required mediator, an optional mediator, or excluded. Queries have nonempty
+treatment and outcome sets. The comparison distinguishes an empty set from
+the absence of a set.
+
+Install a CGA checkout that exports `find_frontdoor_adjustment_set` in the
+Python environment running the comparison. Run the replay from the Lean
+project root after `lake build`.
+
+```sh
+lake env lean replay/Frontdoor.lean > frontdoor.json
+python replay/compare_cga_frontdoor.py frontdoor.json
 ```

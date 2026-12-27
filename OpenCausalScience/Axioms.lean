@@ -2567,3 +2567,19 @@ open OpenCausalScience.Papers.VermaPearl1990.ExecutableQuery
 #print axioms OpenCausalScience.Papers.WangZhou2026.TailOnly.tail_witness
 #print axioms OpenCausalScience.Papers.WangZhou2026.TailOnly.exact_of_both
 #print axioms OpenCausalScience.Papers.WangZhou2026.TailOnly.theorem3
+
+open OpenCausalScience.Papers.WienobstEtAl2024.FrontdoorSearch
+#print axioms cut_connection_mono
+#print axioms treatment_separated_iff_no_path
+#print axioms outcome_separated_iff_no_path
+#print axioms mem_treatment_candidates
+#print axioms greatest_candidates_eligible
+#print axioms eligible_included_in_greatest
+#print axioms intercepts_eq_true_iff
+#print axioms find_frontdoor_set_correct
+#print axioms find_frontdoor_set_eq_none_iff
+
+open OpenCausalScience.Papers.WienobstEtAl2024.ForbiddenArrivals
+#print axioms fd3_connection_yields_trek
+#print axioms arrived_excludes_eligible
+#print axioms greatest_candidates_iff_not_arrived

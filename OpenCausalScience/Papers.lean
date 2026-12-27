@@ -423,3 +423,7 @@ public import OpenCausalScience.Papers.JahnKarnikSchulman2025.PeriodicSegments
 public import OpenCausalScience.Papers.CorreaBareinboim2020StochasticInterventions.RuleTwo
 public import OpenCausalScience.Papers.MaitiEtAl2025.MonotonicityReduction
 public import OpenCausalScience.Papers.KumorEtAl2019.InstrumentalCutsets
+
+public import OpenCausalScience.Papers.WienobstEtAl2024.FrontdoorSearch
+public import OpenCausalScience.Papers.WienobstEtAl2024.ForbiddenArrivals
+public import OpenCausalScience.Papers.WienobstEtAl2024.Figure2
