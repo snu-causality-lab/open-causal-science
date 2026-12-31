@@ -25,6 +25,30 @@ equality of skeletons and unshielded colliders.
 [AncestralRestriction.lean](../../OpenCausalScience/Papers/SchubertEtAl2025/AncestralRestriction.lean) ·
 [Verma and Pearl (1990)](verma-pearl-1990-dag-equivalence.md)
 
-This formalizes the graph statement. The interpretation using a marginal
-observational distribution, Figure 1's truncated orientation examples and
-the end-to-end SNAP guarantees remain separate.
+This formalizes the graph statement. Its interpretation using a marginal
+observational distribution is separate.
+
+## Order-zero retention
+
+[MarginalPruning.lean](../../OpenCausalScience/Papers/SchubertEtAl2025/MarginalPruning.lean)
+checks the marginal round of Algorithm 1 and its collider orientations from
+Algorithm 3. A true arrow out of a vertex can extend any marginally open walk
+to that vertex. An estimated collider head at the source of that true arrow
+would require a marginal separation that this extended walk contradicts.
+`arrow_retains_forward_mark` then guarantees a traversable edge for every
+true arrow. `retained_parent_closed` and `retains_ancestors_of_targets`
+give ancestry preservation for the underlying graph and any graph with the
+same marginal CI answers. The graph condition is stronger than checking a
+single fitted representative, since it covers all members of the DAG
+equivalence class. This is the order-zero part of Theorem 3.1.
+
+CGA's `snap_zero` uses these graphical operations as a prefilter. Higher
+rounds require separate orientation and pruning results, including the
+RFCI checks at conditioning order two or higher.
+[Algorithms 1 and 3 and Theorem 3.1](https://raw.githubusercontent.com/mlresearch/v258/main/assets/schubert25a/schubert25a.pdf)
+
+## Review history
+
+| Reviewed (YYYY-MM-DD) | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-31 | AISTATS 2025 proceedings | SNAP(0), Algorithm 3 collider orientation and order-zero retention | not recorded | not recorded | `MarginalPruning.lean` and CGA tests against finite DAGs |

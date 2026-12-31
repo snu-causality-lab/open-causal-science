@@ -14,4 +14,10 @@ Figure 4(b) shows a maximal ancestral graph in which every separator for `X,Y` n
 
 Definition 5 builds a hierarchy by repeatedly adding recorded separator vertices for pairs already reached. The same module proves the closure and leastness of this construction in `hierarchy_is_closed` and `hierarchy_is_least`. Given the endpoint-or-selection ancestry premise from Lemma 2(2), `hierarchy_ancestry` derives that members of the hierarchy are ancestors of the seed or of selection variables. [Definition 5 and Lemma 7](https://raw.githubusercontent.com/mlresearch/r11/main/assets/claassen13a/claassen13a.pdf#page=6)
 
-The ancestry property of minimal separators is a premise here. The general separation claim in Lemma 7, the augmented-skeleton pattern in Lemma 4, and the FCI+ oracle algorithm's correctness and independence-test bound remain open in this formalization.
+`hierarchy_mono` shows why a new separator may change which vertices a previously tried seed can reach. `Figure4B.z_in_neighbor_hierarchy` adds `Z` to the hierarchy seeded by `X,Y,U,V` from the `U,V` separation with `{Z}`. `Figure4B.augmentation_witnesses` checks that `X,Z` separate given `{V}` and become connected after adding `Y`, while `Y,Z` separate given `{U}` and become connected after adding `X`. These are the two applications of Lemma 2(1) for the arrowheads at the spurious `X–Y` link. `deleted_pair_is_nonadjacent` proves that an actual adjacency survives every exact separator test.
+
+The ancestry property of minimal separators is a premise here. The general separation claim in Lemma 7, the general augmented-skeleton pattern in Lemma 4, and the FCI+ oracle algorithm's correctness and independence-test bound remain open in this formalization.
+
+## Figure 5(a) separator
+
+The drawn MAG keeps `X ← V ↔ Z` open given the caption's `{S,T,W}` because `V` is an unconditioned noncollider. `Figure5A.printed_xz_open_path` proves this with the explicit marked path. Adding `V` gives the separator `{S,T,V,W}`. Removing any one element from this corrected set reopens a path, as checked by `Figure5A.corrected_xz_single_deletions`. The caption's `{S,T,U,V,W,Z}` still separates `X,Y`. Both positive separation queries are checked by `Figure5A.corrected_and_printed_separate`. [Figure 5(a), p. 6](https://raw.githubusercontent.com/mlresearch/r11/main/assets/claassen13a/claassen13a.pdf#page=6)

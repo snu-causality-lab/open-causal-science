@@ -41,6 +41,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 | [Ahmaditeshnizi, Salehkaleybar, and Kiyavash (2020) · Algorithm 4, the batch search](papers/ahmaditeshnizi-et-al-2020-lazyiter.md#algorithm-4) | **Verified discrepancy** · The output header gives one target, but §5.2 chooses a batch of separate singleton experiments. The printed recursion also lacks the empty-target case and calls LazyIter on the original graph. |
 | [Witte et al. (2020) · Figure 2B, adjustment claim](papers/witte-et-al-2020-efficient-adjustment.md#figure-2b) | **Verified counterexample** · The drawn graph admits no valid adjustment set for the stated treatment and outcome. |
 | [Witte et al. (2020) · Figure 2F, projection and O-set](papers/witte-et-al-2020-efficient-adjustment.md#figure-2f) | **Verified discrepancy** · The printed projection contains two extra arrows, and the box marks a variable outside the O-set. The panel’s adjustment conclusion still follows. |
+| [Claassen and Bucur (2022) · Endpoint condition in Algorithm 2](papers/claassen-bucur-2022-greedy-pag-search.md#endpoint-condition-in-algorithm-2) | **Verified discrepancy** · The proceedings' R4′ would replace a head with a tail on the paper's own Figure 1. The supplement requires a circle. |
 | [Henckel, Perković and Maathuis (2022) · Pruning example, variance comparison](papers/henckel-et-al-2022-dag-o-set.md#variance-comparison-in-the-pruning-example) | **Verified counterexample** · The asserted graphical variance ordering between $\{A,B,D\}$ and the empty set can reverse. |
 | [Jeong, Tian and Bareinboim (2022) · Lemma 4, directed blocking implies d-separation](papers/jeong-tian-bareinboim-2022-front-door.md#lemma-4-counterexample) | **Verified counterexample** · A set that intersects every directed path can activate a collider in the causal-path graph. |
 | [Kivva et al. (2022) · Example 2, two probabilities](papers/kivva-et-al-2022-general-identifiability.md#the-two-printed-probabilities) | **Verified discrepancy** · The printed probabilities are twice the exact cell masses. The two models still disagree on the target. |
@@ -80,6 +81,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 | [Park and Lee (2026) · Proposition 1, no-conflict test](papers/park-lee-2026-ctf-scb.md#the-proceedings-statements) | **Verified counterexample** · The test can reject an action with a realizable reward. |
 | [Park and Lee (2026) · Proposition 2, equivalent specifications](papers/park-lee-2026-ctf-scb.md#the-proceedings-statements) | **Verified counterexample** · Distinct possibly optimal specifications can be equivalent. |
 | [Park and Lee (2026) · Corollary 3 and Theorem 2, empty border](papers/park-lee-2026-ctf-scb.md#the-proceedings-statements) | **Verified counterexample** · Under the published regime-graph convention, a dominated action can have an empty border. |
+| [Schubert, Claassen and Magliacane (2026) · Lemma 4.4, CPDAG conclusion](papers/schubert-et-al-2026-load.md#the-literal-projection-can-retain-a-reversible-arrow) | **Verified counterexample** · The authors' identifiable example has a reversible treatment–outcome shortcut after projection. |
 | [Sun et al. (2026) · Appendix C, Algorithm 2](papers/sun-et-al-2026-vista.md#progress-of-the-printed-fas-loop) | **Verified discrepancy** · The printed loop makes no progress on a directed triangle because it omits the prose branch for graphs with neither a source nor a sink. |
 | [Zhou and Kocaoglu (2026) · Appendix C, Algorithm 8](papers/zhou-kocaoglu-2026-soft-intervention-completeness.md#outer-endpoints-in-the-printed-r0-step) | **Verified discrepancy** · The printed R0 step fixes outer tails and can exclude a valid I-MAG. |
 
@@ -102,6 +104,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Wienöbst, van der Zander and Liśkiewicz (2024), front-door search](papers/wienobst-et-al-2024-frontdoor-adjustment.md)
 - [Li et al. (2025), local covariate selection](papers/li-et-al-2025-lsas.md)
 - [Kim et al. (2026), uniformly optimal nonparametric adjustment](papers/kim-et-al-2026-uniform-nonparametric-adjustment.md)
+- [Schubert, Claassen and Magliacane (2026), local optimal adjustment](papers/schubert-et-al-2026-load.md)
 
 ## Causal decision making
 
@@ -159,6 +162,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Claassen and Bucur (2022), Greedy PAG Search](papers/claassen-bucur-2022-greedy-pag-search.md)
 - [Lam, Andrews and Ramsey (2022), GRaSP](papers/lam-et-al-2022-grasp.md)
 - [Andrews et al. (2023), BOSS and grow–shrink trees](papers/andrews-et-al-2023-boss.md)
+- [Claassen and Mooij (2023), Markov equivalence in cyclic directed graphs](papers/claassen-mooij-2023-cyclic-equivalence.md)
 - [Wang, Qin and Zhou (2023), local background knowledge](papers/wang-qin-zhou-2023-local-background-knowledge.md)
 - <a name="kim-hwang-and-lee-2024-deduce-dep-correction"></a>[Kim, Hwang and Lee (2024), DEDUCE-DEP correction](papers/kim-hwang-lee-2024-deduce-dep.md)
 - [Ribeiro et al. (2024), AnchorFCI](papers/ribeiro-et-al-2024-anchor-fci.md)
@@ -171,6 +175,7 @@ Each paper record gives the source version, statement, assumptions, and Lean pro
 - [Liu et al. (2026), local discovery from multiple hard interventions](papers/liu-et-al-2026-milcs.md)
 - [Park et al. (2026), Breaking Bad](papers/park-et-al-2026-component-parent-deletion.md)
 - [Ribeiro and Heider (2026), dcFCI compatibility scores](papers/ribeiro-heider-2026-dcfci.md)
+- [Schubert et al. (2026), background knowledge during causal discovery](papers/schubert-et-al-2026-background-knowledge.md)
 - [Sun et al. (2026), VISTA modular subgraph integration](papers/sun-et-al-2026-vista.md)
 - [Wang and Zhou (2026), background knowledge in partial ancestral graphs](papers/wang-zhou-2026-background-knowledge.md)
 - [Zhou and Kocaoglu (2026), towards completeness under known soft targets](papers/zhou-kocaoglu-2026-soft-intervention-completeness.md)
