@@ -127,3 +127,9 @@ parametrization $\varphi_G$, Theorem 1, the stepwise inversion of
 Section 3, Lemmas 1–9, Propositions 1–4 and the rational inverse in
 Theorem 2. Corollaries 2 and 3 are also not formalized. The four-vertex part of Corollary 1 additionally depends on
 the relabelling facts listed above.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Ann. Statist. 39 (2011), arXiv 1003.1146v3 | Source comparison of Theorem 2 and Corollary 1 | `gpt-6.3-astra` | `persistent` | The noninjectivity criterion uses an induced subgraph with both directed and bidirected conditions and assumes acyclicity. |

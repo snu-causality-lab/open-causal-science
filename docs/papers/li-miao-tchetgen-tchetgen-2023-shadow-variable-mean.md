@@ -15,3 +15,9 @@ The outcome `Y` is observed when `R = 1`. The covariates `X` and shadow variable
 ## A finite analogue of Example 1
 
 `FiniteIllustration.same_observed_different_full_laws` checks two different probability tables on `Y ∈ {0, 1/2, 1}` and binary `Z`. They share respondent outcome masses `1/6` at each value and `P(Z=1 | Y) = 1/4 + Y/2`. The nonrespondent outcome masses are `(1/6, 1/6, 1/6)` and `(1/8, 1/4, 1/8)`, respectively. The observed tables agree, and the representer `δ(0) = −1/2, δ(1) = 3/2` recovers `E[Y] = 1/2` in each model. The respondent mean also happens to be `1/2` in this symmetric example. [Lean verification](../../OpenCausalScience/Papers/LiEtAl2023/FiniteShadowRepresenter.lean)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JRSS B 85 (2023), published §2 | Source comparison of Assumptions 1(i) and 2, Eq. (3) and Corollary 1 | `gpt-6.3-astra` | `persistent` | The representer equation conditions on response and the outcome. Identification of the mean need not recover the joint distribution. |

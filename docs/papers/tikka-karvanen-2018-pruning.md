@@ -35,3 +35,9 @@ for observational and interventional events that read only retained
 vertices. This retains the original unit law with arbitrary shared
 noise. The semi-Markovian latent-source conditions of Theorem 9
 and intervention reduction in Corollary 10 remain open.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JMLR 18(194), 2018 | Source comparison of Definition 2, Corollary 11 and its projection premise | `gpt-6.3-astra` | `persistent` | Connectivity is computed after cutting treatment inputs. Removing the selected vertices also requires equality of the induced graph and the projection. |

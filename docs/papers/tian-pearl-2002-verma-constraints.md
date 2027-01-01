@@ -33,3 +33,9 @@ using normalization and factors the result into V₃ and V₄ terms.
 depends only on V₄ and its parent V₃, so it is invariant to V₂.
 Correctness of the full recursive constraint generator in §4.2
 remains open.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2002, UCLA R-305 | Source comparison of Figure 1(a), Eq. (1) and the district example | `gpt-6.3-astra` | `persistent` | The first panel shows the hidden common cause of B and D. The weighted sum over B removes dependence on A. |

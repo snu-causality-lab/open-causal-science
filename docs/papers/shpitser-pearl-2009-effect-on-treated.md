@@ -44,3 +44,9 @@ same unit noise is used on both sides and may be shared among equations.
 Recovering the conditional from the original observational law, and
 characterizing nonidentification, still require the graphical part of
 Theorem 2.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2009, PMLR R7 | Source comparison of Figure 1(a), Theorem 2 and the binary reduction | `gpt-6.3-astra` | `persistent` | The front-door expression conditions on the factual treatment in the outcome term. Binary subtraction requires support for the other treatment. |

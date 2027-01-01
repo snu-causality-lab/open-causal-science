@@ -25,9 +25,11 @@ a bidirected edge cannot meet one.
   Theorem 31. Two sequences with the same fixed set leave the same
   edges. `fixings_retain_random_complement` gives the final random
   set as the complement within the initial random set.
-- `reachable_after_fixable_choice` proves that when a target has a valid
-  fixing order, any currently fixable vertex outside that target can
-  be chosen first and the rest of the target remains reachable.
+- `reachable_after_fixable_choice` concerns a retained random set.
+  A valid order fixes its complement within the current random set.
+  A random vertex is fixable when it has no other descendant in its
+  district. Any currently fixable vertex in the complement can be
+  chosen first while keeping the retained set reachable.
 
 ## Probability-kernel fixing
 
@@ -90,4 +92,5 @@ Richardson (2018) and are described in
 
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-19 | [arXiv:1701.06686v6](https://arxiv.org/abs/1701.06686v6) | Definitions 17/19, Lemma 22, Figure 3 and the graph part of Theorem 31. Independently enumerated the three valid orders. General kernel equality remains separate. | `gpt-6.2-sol` | `ultra` | [Graphical fixing](#graphical-fixing) |
+| 2026-12-19 | [arXiv:1701.06686v6](https://arxiv.org/abs/1701.06686v6) | Definitions 17/19, Lemma 22, Figure 3 and the graph part of Theorem 31. Independent enumeration for Figure 3(iv) found the orders `(1,3,2)`, `(3,1,2)` and `(3,2,1)` for fixing `{1,2,3}`. General kernel equality remains separate. | `gpt-6.2-sol` | `ultra` | [Source figure](https://arxiv.org/pdf/1701.06686v6#page=9) · [CGA fixture](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/tests/fixtures/papers/richardson_2023_fixing.json) |
+| 2027-01-01 | Annals of Statistics 51 (2023) and arXiv 1701.06686v6 | Source comparison of §2.11, Definition 19 and Lemma 22 | `gpt-6.3-astra` | `persistent` | Fixing removes incoming arrowheads, and every other vertex that was fixable stays fixable. The kernel operation has additional premises. |

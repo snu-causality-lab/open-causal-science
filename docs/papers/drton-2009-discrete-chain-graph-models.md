@@ -18,3 +18,9 @@ Mathias Drton, *Discrete Chain Graph Models*, Bernoulli 15(3), 736–753. Sectio
 The description of `nd_D(τ)` on p. 739 prints a path directed from the candidate `τ̄` to `τ`. The outgoing-path reading agrees with the adjacent Example 1, where the nondescendants of `{1}` are `{2}` and omit the downstream components. The formalization uses that reading.
 
 The paper's smoothness and curved-exponential-family results remain open in Lean. The witness check concerns the four interpretations on the graph in Fig. 3.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Bernoulli 15 (2009), arXiv 0909.0843v1 | Source comparison of §2.2, Example 3 and Figure 3 | `gpt-6.3-astra` | `persistent` | The four sets of independence constraints belong to the source. The distinguishing rational distributions are local examples. |

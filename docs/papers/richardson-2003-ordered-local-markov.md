@@ -32,3 +32,9 @@ open in this formalization.
 
 Source checked against technical report 353, PDF SHA-256
 `f82baf82692a0bb0bfb71f3e25963545ef623140f11d8715ccaae89abf795422`.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Scandinavian Journal of Statistics 30 (2003) and UW report 353 | Source comparison of §3 of the technical report | `gpt-6.3-astra` | `persistent` | The ordered local property quantifies over ancestral subsets of the predecessors including the queried vertex. The companion proves the implication from global to ordered local. |

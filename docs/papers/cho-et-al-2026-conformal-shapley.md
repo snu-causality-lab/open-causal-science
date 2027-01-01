@@ -6,8 +6,14 @@
 
 The source is the public OpenReview paper *Decomposing Conformal Uncertainty:
 Calibration- and Instance-Driven Feature Attribution*, listed as a NeurIPS 2026
-poster. The PDF used for the checks has SHA-256
+poster. The PDF used for the original checks has SHA-256
 `410d13eef4ae3172fd069b9133051691e98ec8c5b1eaac807ce53f5d75de523c`.
+The [OpenReview PDF](https://api2.openreview.net/notes/attachment?id=lZavBaxJ68&name=pdf)
+retrieved on 2027-01-01 has SHA-256
+`b9c979214d2370f8ab16d57961b3177c2c138ea160d85360d932996dcb97bf1d`.
+The two versions agree on the allocation in Eq. (1), the decomposition in
+Theorem 1 and the masking conditions in Propositions 1–2.
+
 [Public paper](https://openreview.net/forum?id=lZavBaxJ68) ·
 [NeurIPS listing](https://neurips.cc/virtual/2026/poster/149998)
 
@@ -40,3 +46,9 @@ with supplied fitted endpoints, scales and calibration quantiles. The
 implementation uses the same factorization in its LACP and Mondrian examples.
 [LACP check](https://github.com/snu-causality-lab/CP-SHAP/blob/d19c098229cd00a2905a3ea19e77cdd7cc32385b/experiments/cp_families/lacp_concrete/main.py#L142-L150) ·
 [Mondrian check](https://github.com/snu-causality-lab/CP-SHAP/blob/d19c098229cd00a2905a3ea19e77cdd7cc32385b/experiments/cp_families/mondrian_folktables/main.py#L184-L196)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | OpenReview lZavBaxJ68, archived and current PDFs | Source comparison of Eq. (1), Theorem 1 and Propositions 1–2 | `gpt-6.3-astra` | `persistent` | **Corrected.** The PDFs differ. The Shapley decomposition, common masking and fixed-group conditions agree in the two texts. |

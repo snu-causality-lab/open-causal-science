@@ -53,3 +53,4 @@ Reviewed proceedings or journal PDF SHA-256 `08afcaabcfbca25a29d14923eebea9858cd
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-18 | [CLeaR 2025 proceedings](https://proceedings.mlr.press/v275/jahn25a.html) | Definition 9, Lemma 1 and Figure 3. Checked the two inner forests and the isolated-treatment example. | `gpt-6.2-sol` | `ultra` | [Figure 3](#figure-3-and-the-pre-intervention-layer) · [Definition 9](#the-all-treatment-condition-in-definition-9) |
+| 2027-01-01 | CLeaR 2025, PMLR 275 | Source comparison of Definition 9 and Figure 3 | `gpt-6.3-astra` | `persistent` | The text says the hedge is unique. The alternate inner forest addresses that uniqueness claim, leaving the displayed witness available. |

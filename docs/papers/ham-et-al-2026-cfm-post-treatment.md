@@ -55,3 +55,9 @@ shows in `trainingKL_lintegral_eq_zero_iff` that zero expected KL is equivalent
 to recovery almost everywhere under the training-query measure, assuming
 the KL integrand is measurable almost everywhere. The PEHE limits use
 convergence of the query contrast as a separate hypothesis.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | OpenReview ULoLF1aOo1 | Source comparison of Proposition 3.1 and Appendix C | `gpt-6.3-astra` | `persistent` | The structural bias decomposition is a population statement. The finite examples do not evaluate trained foundation models. |

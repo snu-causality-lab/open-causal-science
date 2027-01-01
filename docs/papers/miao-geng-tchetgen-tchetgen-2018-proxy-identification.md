@@ -17,3 +17,9 @@ The finite rational model expresses the two conditional independences through ma
 ## A binary example
 
 In `BinaryIllustration`, treatment and each proxy match the uniform binary confounder with probability `3/4`. Given the confounder, treatment and `Z` are independent. The outcome risks for confounder levels 0 and 1 are `(1/5, 2/5)` under treatment 0 and `(3/5, 4/5)` under treatment 1. `proxy_determinant` checks that the observed determinant is `1/5` in both treatment arms. `recovered_outcome_masses` applies Equation (5) to recover risks of `3/10` and `7/10`. [Lean verification](../../analysis/OpenCausalScienceAnalysis/Identification/FiniteProxyIdentification.lean)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Biometrika 105 (2018) and arXiv 1609.08816v4 | Source comparison of §2, Eqs. (1), (2) and (5) | `gpt-6.3-astra` | `persistent` | The finite inverse formula requires the stated proxy support and invertibility. It does not supply a continuous bridge solver. |

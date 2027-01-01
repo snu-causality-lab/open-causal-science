@@ -129,3 +129,9 @@ correspondence of intrinsic sets in Proposition 26 and
 $\mathcal{P}_n(G) = \mathcal{P}_n(G^\dagger)$ in Theorem 30. The SEM results of
 §§5–6, including Theorems 34 and 35 and the identifiability statement
 of Theorem 6, are also not formalized.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2018, proceedings PDF | Source comparison of Propositions 2–4, Definition 7 and Theorem 19 | `gpt-6.3-astra` | `persistent` | Closure uses intersections of reachable sets. Preservation under maximal arid projection is separate from the linear SEM conclusion. |

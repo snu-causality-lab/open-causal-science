@@ -74,3 +74,4 @@ The AAAI proceedings PDF has SHA-256
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [AAAI 2006 proceedings](https://aaai.org/Papers/AAAI/2006/AAAI06-191.pdf) | Corollary 3's hedge-for-a-subquery criterion, checked against the positive binary countermodels for the strict subquery and the identified full query. | `gpt-6.2-sol` | `ultra` | [Exact-query evidence](shpitser-2023-id-failure.md) |
+| 2027-01-01 | AAAI 2006 and arXiv 2307.03750v1 | Source comparison of Lemma 6, Corollary 3 and Proposition 1 of the later note | `gpt-6.3-astra` | `persistent` | The replacement concerns the exact-query hedge criterion. It leaves the ancestor reduction used in line 3 distinct. |

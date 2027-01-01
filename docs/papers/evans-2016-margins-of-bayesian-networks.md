@@ -9,7 +9,7 @@ The latent projection $\mathrm{p}(G, V)$ turns each directed path
 through the projected-out vertices $U$ into an edge and each set with a
 hidden common cause into a face. Proposition 4.9 and Theorem 4.10 give
 the graph properties of this operation. Theorem 4.13 states that DAGs
-with the same latent projection have the same marginal model. The
+with the same mDAG latent projection have the same marginal model. The
 article appeared in the Scandinavian Journal of Statistics 43(3),
 625–648, [doi:10.1111/sjos.12194](https://doi.org/10.1111/sjos.12194).
 The statements were checked against arXiv:1408.1809v2 (21 August 2015).
@@ -164,4 +164,5 @@ Markov properties for ADMGs.
 
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-19 | [arXiv:1408.1809v2](https://arxiv.org/abs/1408.1809v2) | Proposition 4.9 and Figure 12. Checked the equal pairwise projection and the fair all-equal binary law, which is impossible with the three independent pairwise latent sources. | `gpt-6.2-sol` | `ultra` | [Example 6.6 and Figure 12](#example-66-and-figure-12) |
+| 2026-12-19 | [arXiv:1408.1809v2](https://arxiv.org/abs/1408.1809v2) | Proposition 4.9 and Figure 12. Checked the equal pairwise projection and reviewed the exclusion of the fair all-equal binary law by the model with three independent pairwise latent sources. | `gpt-6.2-sol` | `ultra` | [Lean graph comparison](#example-66-and-figure-12) · [Probability claim in the source](https://arxiv.org/pdf/1408.1809v2#page=21) |
+| 2027-01-01 | arXiv 1408.1809v2 and SJOS 43 | Source comparison of Proposition 4.9, Theorem 4.10 and Figure 12 | `gpt-6.3-astra` | `persistent` | The mDAG projection retains higher-order bidirected faces. A pairwise projection can lose that information. |

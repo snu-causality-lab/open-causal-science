@@ -54,3 +54,9 @@ cost optimum is $\{1,2,3\}$. Its transformed cost for
 $\alpha=\beta=1$ is $6$.
 [Lean replay](../../replay/ActiveVerificationAndComponentProduct.lean) ·
 [Expected output](../../replay/fixtures/active-verification-and-component-product.json)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2022 | Source comparison of Theorems 9, 11 and 13, Lemma 17 | `gpt-6.3-astra` | `persistent` | The vertex-cover characterization applies to verification with atomic interventions. The star values describe a particular cost instance. |

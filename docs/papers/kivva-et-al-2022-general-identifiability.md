@@ -27,7 +27,7 @@ identifies its causal factor in the corresponding induced graph.
 Algorithm 2 applies the test to every district of the outcome ancestors
 after removing treatment vertices. It assembles a product of the
 district factors and marginalizes retained nonoutcomes.
-[Definition 5, Theorems 1–2 and Algorithm 2](https://proceedings.mlr.press/v180/kivva22a/kivva22a.pdf#page=5)
+[Definition 5](https://proceedings.mlr.press/v180/kivva22a/kivva22a.pdf#page=3) · [Theorem 1](https://proceedings.mlr.press/v180/kivva22a/kivva22a.pdf#page=5) · [Theorem 2 and Algorithm 2](https://proceedings.mlr.press/v180/kivva22a/kivva22a.pdf#page=6)
 
 [SourceAssembly.lean](../../OpenCausalScience/Papers/KivvaEtAl2022/SourceAssembly.lean)
 uses the [existing declared-source search](correa-lee-bareinboim-2021-counterfactual-identification.md#ctfidu-source-selection)
@@ -62,3 +62,4 @@ documents the positive conditional extension.
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [UAI 2022 proceedings](https://proceedings.mlr.press/v180/kivva22a.html) | Example 2. Enumerated all 16 observational cells and the two targets. Eight cells are zero and the target values are $2/9$ and $5/18$. | `gpt-6.2-sol` | `ultra` | [Paper record](kivva-et-al-2022-general-identifiability.md) |
+| 2027-01-01 | UAI 2022, PMLR 180 | Source comparison of Example 2 and Definition 5 | `gpt-6.3-astra` | `persistent` | Averaging over the two equally weighted latent states halves the two printed masses. The intervention still separates the models outside strict positivity. |

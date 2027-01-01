@@ -114,3 +114,9 @@ required choice is open in this verification.
 
 The checked R-79 PDF, last revised March 2025, has SHA-256
 `bb83cda13f060923fd7fca7b52602737b2ea886e028fece66b16c76da8451409`.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2021 and R-79, March 2025 | Source comparison of Theorem 4, CTFIDU and report Eqs. (22), (25) | `gpt-6.3-astra` | `persistent` | The unnesting and conditional identities have different numbers in the report. Supported normalization remains a separate condition. |

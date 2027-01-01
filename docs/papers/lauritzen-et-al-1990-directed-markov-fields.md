@@ -40,3 +40,9 @@ for a supplied Cartesian enumeration of the fixed-condition slice.
 unused coordinates are fixed. Relating this enumeration and the
 elimination order to an arbitrary supplied joint law is a separate
 obligation. The measure-theoretic version is outside the finite model.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Networks 20 (1990) | Source comparison of Directed Markov properties and recursive factorization | `gpt-6.3-astra` | `persistent` | The source works with densities. The finite argument allows zero cells and retains its conditional normalization assumptions. |

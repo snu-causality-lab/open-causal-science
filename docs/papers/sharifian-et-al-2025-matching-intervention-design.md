@@ -50,3 +50,9 @@ gives one matching and zero expected eliminations
 (`diagonal_only_intervention`). For $W_{\mathrm{ICA}}=0$, this is the
 support of $I-W_{\mathrm{ICA}}$. The printed $W_{\mathrm{ICA}}$ test
 gives empty support and the same fixture checks that it has no matching.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2025 and supplement | Source comparison of §4.2, Figure 3(a), Appendix A.4 and Eq. (8) | `gpt-6.3-astra` | `persistent` | The edge test on p. 5 prints W_ICA. The matching example marks nonzero entries of I − W_ICA. The model uses the example's support. |

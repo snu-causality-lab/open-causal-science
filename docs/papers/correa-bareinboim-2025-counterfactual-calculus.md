@@ -40,3 +40,9 @@ This distinguishes the fixed binary domain from completeness when the
 model class permits enlarged domains. The latter completeness and
 completeness of the calculus remain open.
 [CGA calculus assumptions and independent replay](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/docs/reference/COUNTERFACTUAL_CALCULUS.md)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | R-115, July 2025 | Source comparison of Rules 1–3 | `gpt-6.3-astra` | `persistent` | The consistency and exclusion substitutions are distinct from the graphical independence argument with independent roots. |

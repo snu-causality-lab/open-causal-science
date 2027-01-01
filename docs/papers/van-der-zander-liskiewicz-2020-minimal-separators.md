@@ -4,7 +4,7 @@
 
 [Paper index](../paper-checks.md)
 
-Section 3 and Figure 3 describe `FindMinSepInDAG`. Given endpoint sets X and Y, required vertices I, and allowed vertices R, it starts with the allowed ancestors of X ∪ Y ∪ I. The two directional searches prune this set from opposite sides while retaining I. When a permitted separator exists, the algorithm returns a separator Z with I ⊆ Z ⊆ R and no proper subset still separating X and Y while containing I. [PMLR 115, pp. 637–647](https://proceedings.mlr.press/v115/van-der-zander20a.html) · [§3, Figure 3](https://proceedings.mlr.press/v115/van-der-zander20a/van-der-zander20a.pdf#page=4)
+Section 3 gives the pseudocode for `FindMinSepInDAG` on PDF p. 5. Figure 3 on the preceding page shows the modified Bayes-ball rules. Given endpoint sets X and Y, required vertices I, and allowed vertices R, it starts with the allowed ancestors of X ∪ Y ∪ I. The two directional searches prune this set from opposite sides while retaining I. When a permitted separator exists, the algorithm returns a separator Z with I ⊆ Z ⊆ R and no proper subset still separating X and Y while containing I. [PMLR 115, pp. 637–647](https://proceedings.mlr.press/v115/van-der-zander20a.html) · [§3, FindMinSepInDAG](https://proceedings.mlr.press/v115/van-der-zander20a/van-der-zander20a.pdf#page=5)
 
 `FindMinSepInDAG.find_min_sep_in_dag_correct` proves this characterization for the finite DAG procedure with set-valued endpoints, I ⊆ R, and R disjoint from both endpoints. The proof also shows that `none` rules out every permitted separator, including candidates with non-ancestral vertices. `FindMinSepInDAG.dag_reach_iff_moral_reach` equates the directed arrival-state search with boundary reachability in the fixed ancestral moral graph. Each optional vertex of the output has a witness from both sides, so omitting it in any allowed subset of the output would connect the endpoints. [FindMinSepInDAG.lean](../../OpenCausalScience/Papers/VanDerZanderLiskiewicz2020/FindMinSepInDAG.lean)
 
@@ -23,3 +23,9 @@ Proposition 5.2 gives the two-sided pruning construction for mixed graphs. CGA m
 `MixedGraph.find_m_separator_correct` verifies the constrained existence search. `MixedGraph.m_separator_is_minimal_correct` verifies the minimality check for a supplied set, including rejection of sets with a vertex outside the anterior closure of the query endpoints and required vertices. [§5, Proposition 5.1](https://proceedings.mlr.press/v115/van-der-zander20a/van-der-zander20a.pdf#page=6) · [MixedSeparatorChecks.lean](../../OpenCausalScience/Graph/MixedSeparatorChecks.lean)
 
 The [2019 companion](van-der-zander-et-al-2019-separator-search.md) uses these results to verify constrained enumeration and the cost-preserving cut reduction.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2019, PMLR 115 (2020) | Source comparison of §3, Figure 3 and the separator pseudocode | `gpt-6.3-astra` | `persistent` | **Corrected.** Figure 3 gives the Bayes-ball rules on PDF p. 4. The algorithm link now goes directly to the function on PDF p. 5. |

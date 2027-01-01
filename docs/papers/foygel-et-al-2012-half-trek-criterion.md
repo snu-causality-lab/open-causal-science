@@ -84,7 +84,7 @@ The order argument of Theorem 7 uses Algorithm 1's allowed set.
 `not_htc_of_stalled_search` rules out any valid order when some vertex
 remains unsolved and no unsolved vertex admits a local system. A complete
 order would supply an allowed system at its earliest unsolved position.
-[§6.1, Theorems 6–7 and Algorithm 1](https://arxiv.org/pdf/1107.5552v2#page=17)
+[§6.1](https://arxiv.org/pdf/1107.5552v2#page=17) · [Theorem 6](https://arxiv.org/pdf/1107.5552v2#page=18) · [Theorem 7 and Algorithm 1](https://arxiv.org/pdf/1107.5552v2#page=19)
 
 ## The flow test of Theorem 8
 
@@ -170,3 +170,9 @@ four graphs of Figure 4 are generically infinite-to-one; Proposition 2; the
 G-criterion; graph decomposition; and solver correctness and complexity
 for the flow algorithms in §6. The per-target walks and the ordering step
 have the graphical scope described above.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Ann. Statist. 40 (2012), arXiv 1107.5552v2 | Source comparison of Examples 1–2, Theorems 1–2 and 6–8 | `gpt-6.3-astra` | `persistent` | **Corrected.** The positive half-trek and negative flow tests have different conclusions. Failure of the positive search can be inconclusive. Theorems 6 and 7 are on PDF pp. 18–19. |

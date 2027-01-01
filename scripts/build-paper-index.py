@@ -13,7 +13,9 @@ PAPERS = DOCS / "papers"
 INDEX = DOCS / "paper-checks.md"
 METADATA = re.compile(r"<!-- (topic|index-anchor|topic-anchor): (.+) -->")
 PUBLICATION_YEAR = re.compile(r"\((\d{4})(?:, \d{4})*\), ")
-FINDING_LABELS = ("Verified counterexample", "Author correction", "Verified discrepancy")
+FINDING_LABELS = (
+    "Verified counterexample", "Author correction", "Proposed AI correction", "Verified discrepancy",
+)
 FINDING = re.compile(
     r"^> \*\*(.+?)\*\* · \[([^\[\]]+)\]\(#([\w-]+)\) · (.+)$"
 )

@@ -44,3 +44,9 @@ and has two incoming arrows, yet no simple endpoint path goes through
 both arrows at $k$. These are finite graph checks on supplied DAGs.
 The general correctness of the path enumerator, the CGA search
 budget, and recovery from interventional distributions remain open.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | ICML 2020 | Source comparison of §3 and Definition 4.2 | `gpt-6.3-astra` | `persistent` | The ordered-pair design and the collider ancestry test are separate. The incidence argument does not establish weighted optimality. |

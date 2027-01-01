@@ -26,3 +26,4 @@ Zhang and Spirtes, Theorem 2, gives a root-directed sequence when the two equiva
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [arXiv:1207.1419v1 and CMU author PDF](https://arxiv.org/abs/1207.1419v1) | Lemma 2 and Figure 5 of the eight-page arXiv deposit. Checked the two-step reversal and all ten pairwise CI facts, and the alternate directed-path obstruction. The linked CMU PDF states the same lemma with different figure numbering. | `gpt-6.2-sol` | `ultra` | [Local criterion](../../OpenCausalScience/Papers/ZhangSpirtes2005/ReversalCriterion.lean) |
+| 2027-01-01 | UAI 2005 | Source comparison of §2.2, Lemmas 1–2 and Theorem 2 | `gpt-6.3-astra` | `persistent` | A legitimate single mark change and an edge reversal have different conditions. The reversal compares external parents and spouse sets. |

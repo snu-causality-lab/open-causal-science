@@ -60,3 +60,9 @@ The chordality theorem assumes that final circle edges stay within either the ac
 Proposition 1 replaces FCI's R4 with R′4 for local background knowledge. `exists_minimal_collider_subpath` proves that any collider path contains a minimal collider subsequence with the same endpoints. `r4_prime_sound` proves R′4 given the initial PAG's definite arrowheads on minimal collider paths, using the implication from [Zhao, Zheng and Liu's Theorem 2.1](https://files.sciengine.com/pdfs/1006-9283/RwHHFBSrAywG9iMad.pdf) and initial PAG completeness as an explicit premise. If the final edge were bidirected, every earlier possible predecessor of its endpoint would have a tail pointing to that endpoint. The minimal collider subsequence must therefore still contain the discriminated vertex as its last interior collider, forcing a head where the current graph has a circle. [Lean source](../../OpenCausalScience/Papers/WangQinZhou2023/DiscriminatingRule.lean)
 
 Theorem 1 still requires correspondence with Algorithm 1's saturation and propagation, the remaining Balanced cases, and the Complete witnesses. The latter include the MAG constructions in Lemmas 16.1 and 16.2.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Artificial Intelligence 322 (2023), 103964 | Source comparison of Algorithm 1, Theorem 1 and Appendix B, Lemma 2 | `gpt-6.3-astra` | `persistent` | The path-shortening argument concerns the intermediate graph satisfying the five properties. It is used under the stated local-knowledge hypotheses. |

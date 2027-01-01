@@ -60,3 +60,4 @@ Reviewed proceedings or journal PDF SHA-256 `128bc40220a61e06bf3bc12bdbd1fd664ea
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-18 | [UAI 2024 proceedings](https://proceedings.mlr.press/v244/lee24b.html) | Definitions 1–2, Theorem 2 and Appendix A. Checked the parent-overlap counterexample and finite substitution. | `gpt-6.2-sol` | `ultra` | [Parent-overlap counterexample](#marginal-selector-support-and-parent-overlap) |
+| 2027-01-01 | UAI 2024, PMLR 244 | Source comparison of Theorem 2 and §5.2 | `gpt-6.3-astra` | `persistent` | A marginal selector probability differs from conditional support at each required parent configuration. The example tests that distinction. |

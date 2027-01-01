@@ -8,3 +8,9 @@ John Moussouris, *Gibbs and Markov Random Systems with Constraints*, Journal of 
 - `pairwise_markov_not_clique_factorization` combines the checked determinants with the support argument. A finite clique factor can depend only on its own scope, so the projected supported configuration forces that factor to be nonzero at `0010`. The product is then nonzero, contradicting the zero joint probability.
 
 This example makes the direction that needs positivity in the [Markov-to-clique-factorization theorem](grimmett-1973-random-fields.md) concrete. The Lean statements use pairwise determinants and arbitrary clique-local rational factors. [Lean toolchain](../../lean-toolchain)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | J. Stat. Phys. 10 (1974) and Ann. Statist. 34 (2006) | Source comparison of Figure 3(a), p. 22 and the reconstruction in Eq. (4.12) | `gpt-6.3-astra` | `persistent` | The later paper gives eight masses of 1/8 and excludes 0010. The zero cells are essential to the obstruction. |

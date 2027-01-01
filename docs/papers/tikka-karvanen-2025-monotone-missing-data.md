@@ -17,3 +17,9 @@ Lean uses the Appendix A pair at \(\gamma=1/4\) and computes both laws directly 
 ## The appendix weight
 
 On page 18, the displayed closed forms for \(f_1\) and \(f_2\) count observed successors in the exponent of \(1/2\). The listed transition kernels contribute a factor of \(1/2\) for each observed predecessor. With \(\gamma=1/4\) and \((X_k^{(1)},R_{X_1},R_{X_2})=(0,1,0)\) on a two-indicator path, the product of the stated kernels is \(3/32\), while the displayed closed form gives \(3/16\). `appendix_first_drop_discrepancy` checks those two numbers. `tail_weight_closed_form` proves the corrected factor \(2^{-\sum_{j=1}^{k-1}r_{X_j}}\) on monotone response patterns and zero on patterns that violate monotonicity. The corrected factor is common to both models, and Lean checks observed-law equality directly from the stated transition kernels. [Source, p. 18](https://arxiv.org/pdf/2411.03848v2#page=18) · [Lean source](../../OpenCausalScience/Papers/TikkaKarvanen2025/SelfCensoring.lean)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | TMLR November 2025 and arXiv 2411.03848v2 | Source comparison of Theorem 6, Figure 3(b) and Appendix A, printed p. 18 | `gpt-6.3-astra` | `persistent` | Both copies use the same displayed exponent. Under the stated transition kernels the first drop also contributes a factor of one half. |

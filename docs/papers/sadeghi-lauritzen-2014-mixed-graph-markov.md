@@ -34,3 +34,9 @@ implication of Theorem 3 remain open.
 
 Source checked against the published PDF, SHA-256
 `a7cda56df9c5ca07c13a001516d4d6f49bc4805b9b2b6577fa3cf276d289bc81`.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Bernoulli 20 (2014) | Source comparison of Theorem 1 and Lemma 6 | `gpt-6.3-astra` | `persistent` | The compositional graphoid claim uses loopless mixed graphs. The separator construction has the additional graph and inducing-path restrictions. |

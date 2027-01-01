@@ -37,3 +37,9 @@ latent-projection form. The checked equality of constrained and
 projected POMISs converts a projected POMIS to a constrained POMIS,
 whose intervention set is minimal in the original diagram.
 [Projection equivalence](lee-bareinboim-2019-scb-non-manipulable.md#pomis-equivalence)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2026, PMLR 337 | Source comparison of Eqs. (10)–(11), Appendix C.1 and Eq. (47) | `gpt-6.3-astra` | `persistent` | The bounds use nested intervention sets. The finite proof treats the intersection of response events separately from a bound using its marginal. |

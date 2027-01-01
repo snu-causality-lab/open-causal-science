@@ -29,7 +29,7 @@ Corollary 1 adds no labels. The label set is therefore maximal-regular under
 Definitions 5 and 6. Definition 2's structural compatibility makes the
 treatment mechanism independent of $U$ at $C=0$, and the outcome has
 parents $X,U$ in both strata.
-[AISTATS 2022 proceedings, Definitions 2–6](https://proceedings.mlr.press/v151/mokhtarian22a/mokhtarian22a.pdf#page=4)
+[AISTATS 2022 proceedings, Definitions 2–6 (PDF pp. 4–5)](https://proceedings.mlr.press/v151/mokhtarian22a/mokhtarian22a.pdf#page=4)
 
 Because $C,U$ are independent roots, the outcome distribution under
 $\mathrm{do}(X=x)$ has the same $U$-weighted sum at both values of $C$.
@@ -68,3 +68,9 @@ identification checks still give a sufficient condition in Theorem 1's
 setting. Its lines 12–13 can return non-identifiable on this identifiable
 labelled graph.
 [AISTATS 2022 proceedings, Eqs. (9) and (12), Algorithm 1](https://proceedings.mlr.press/v151/mokhtarian22a/mokhtarian22a.pdf#page=6)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AISTATS 2022, PMLR 151 | Source comparison of Theorem 1, Eqs. (9), (12) and Algorithm 1 | `gpt-6.3-astra` | `persistent` | Context-wise recovery suffices. The necessity objection uses a mechanism shared between contexts and does not invalidate the mixture step. |

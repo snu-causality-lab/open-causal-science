@@ -1,6 +1,6 @@
 # Homepage corrections for bandits, mixed policies, and graph search
 
-The locations below follow the change summaries in the dated, author-hosted PDFs. Lean results are linked to their source files. Comparisons of text and reported computations identify the evidence in the cited versions. The last column names the mathematical or computational work still open for each item.
+The locations below follow the change summaries in the dated PDFs. These [AI-assisted proposals](../errata.md) are awaiting author review. Lean results are linked to their source files. Comparisons of text and reported computations identify the evidence in the cited versions. The last column names the mathematical or computational work still open for each item.
 
 ## Kwon et al. 2025 — Non-Stationary Structural Causal Bandits
 
@@ -46,7 +46,7 @@ Baseline and correction. The corrected PDF SHA-256 is `3d0454a6940b66651cfdf67e4
 
 ## Lee and Bareinboim 2018 — Structural Causal Bandits
 
-The November 2026 PDF supersedes the September 2026 corrected text on the homepage. The public separate Lean package is pinned to `49b6c9f285135afafe533913c07c25f8e4db54bc`. It specifies the finite, independent-root SCM class and reports the standard Lean axioms for the checked results. The corrected PDF SHA-256 is `f87db2226ed99d69675d666013cdb019877edc0d0a31b3bd70bd66cd4a5c4293`. [Proceedings](https://papers.neurips.cc/paper_files/paper/2018/hash/c0a271bc0ecb776a094786474322cb82-Abstract.html) · [R-36 with appendices](https://causalai.net/r36.pdf) · [2026-11-23 corrected PDF](https://www.sanghacklee.me/ai-corrected/SCB2018_AI_corrected_2026-11-23.pdf) · [Pinned Lean scope](https://github.com/sanghack81/SCMMAB-NIPS2018/blob/49b6c9f285135afafe533913c07c25f8e4db54bc/lean/README.md)
+The November 2026 PDF supersedes the September 2026 corrected text on the homepage. The public separate Lean package is pinned to `49b6c9f285135afafe533913c07c25f8e4db54bc`. It specifies the finite, independent-root SCM class and reports the standard Lean axioms for the checked results. The corrected PDF SHA-256 is `f87db2226ed99d69675d666013cdb019877edc0d0a31b3bd70bd66cd4a5c4293`. [Proceedings](https://papers.neurips.cc/paper_files/paper/2018/hash/c0a271bc0ecb776a094786474322cb82-Abstract.html) · [R-36-L with appendices](https://causalai.net/r36.pdf) · [2026-11-23 corrected PDF](https://www.sanghacklee.me/ai-corrected/SCB2018_AI_corrected_2026-11-23.pdf) · [Pinned Lean scope](https://github.com/sanghack81/SCMMAB-NIPS2018/blob/49b6c9f285135afafe533913c07c25f8e4db54bc/lean/README.md)
 
 | Location | Change and evidence | Open work |
 | --- | --- | --- |

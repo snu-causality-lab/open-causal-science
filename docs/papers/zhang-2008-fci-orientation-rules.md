@@ -58,3 +58,9 @@ proves equality of the unshielded colliders under completion when the
 R1 and R7 restrictions hold and the chosen circle–circle orientation
 creates no unshielded collider within those edges. Ancestrality,
 maximality and colliders with order still need separate arguments.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Artificial Intelligence 172 (2008), pp. 1873–1896 | Source comparison of §§3–4, augmented rules and Theorem 1 | `gpt-6.3-astra` | `persistent` | Soundness of propagated marks and the subsequent construction of complete representatives are distinct statements. The rules allow selection. |

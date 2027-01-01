@@ -23,7 +23,7 @@ mechanism and reads its parents through the representative map, as in
 Lemma 25. `merge_preserves_mass` proves that the resulting rewiring and
 renaming preserve any finite rational query mass on the evidence event.
 Equal copies assigned distinct values give an empty conjunction.
-[Figure 10 and Lemmas 24–25](https://www.jmlr.org/papers/volume9/shpitser08a/shpitser08a.pdf#page=18)
+[Lemmas 24–25](https://www.jmlr.org/papers/volume9/shpitser08a/shpitser08a.pdf#page=18) · [Figure 10](https://www.jmlr.org/papers/volume9/shpitser08a/shpitser08a.pdf#page=19)
 
 [Figure9.lean](../../OpenCausalScience/Papers/ShpitserPearl2008/Figure9.lean)
 checks every merge in Figure 11. In particular, the factual `Z`, `Z_x`,
@@ -31,7 +31,7 @@ and `Z_d` have the same response when the observed `D` equals the value
 given to `D` in the intervention world. The proof checks this equality
 on that evidence event for every unit. The relabelled query replaces
 `Z_d` by factual `Z` and has the same joint mass with `D = d`.
-[Figures 9 and 11](https://www.jmlr.org/papers/volume9/shpitser08a/shpitser08a.pdf#page=20)
+[Figure 9](https://www.jmlr.org/papers/volume9/shpitser08a/shpitser08a.pdf#page=17) · [Figure 11](https://www.jmlr.org/papers/volume9/shpitser08a/shpitser08a.pdf#page=20)
 
 ## The worked ID* and IDC* trace
 
@@ -50,7 +50,7 @@ calls produce the settings for the single-world terms `P_x(w)` and
 checks the final ratio of the sum of their products to `P(x′)` for
 binary endogenous outcomes, finite rational independent noise blocks,
 and nonzero original evidence mass.
-[Worked example and Figure 12](https://www.jmlr.org/papers/volume9/shpitser08a/shpitser08a.pdf#page=23)
+[Worked example](https://www.jmlr.org/papers/volume9/shpitser08a/shpitser08a.pdf#page=23) · [Figure 12](https://www.jmlr.org/papers/volume9/shpitser08a/shpitser08a.pdf#page=21)
 
 ## Base cases and a nonidentification example
 
@@ -74,3 +74,9 @@ and `3/4`. The single-district test reports the conflict between the
 two settings of `X`. The full `make-cg` construction and the general
 soundness and completeness theorems in §4 are separate from these
 checked steps. [Lemmas 27 and 42, and Theorems 26 and 31](https://www.jmlr.org/papers/volume9/shpitser08a/shpitser08a.pdf)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JMLR 9 (2008) | Source comparison of §4, Figures 9–12 and Lemmas 24–27 | `gpt-6.3-astra` | `persistent` | The input consists of single-world intervention distributions. The worked trace and the nonidentification example use separate arguments. |

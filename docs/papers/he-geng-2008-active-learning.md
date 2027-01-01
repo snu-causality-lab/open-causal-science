@@ -46,7 +46,7 @@ $V_3$. Substituting the exact masses for $V_4$ into the paper's entropy
 formula gives approximately $1.357977855$. The printed $1.3480$ in
 Table 5 and the preceding paragraph leaves the target ranking unchanged.
 The Lean checks use exact masses and integers. The logarithm evaluation
-is a separate numerical check. [Figures 3–4](https://www.jmlr.org/papers/volume9/he08a/he08a.pdf#page=7) ·
+is a separate numerical check. [Figure 3](https://www.jmlr.org/papers/volume9/he08a/he08a.pdf#page=7) · [Figure 4](https://www.jmlr.org/papers/volume9/he08a/he08a.pdf#page=8) ·
 [Tables 3–6](https://www.jmlr.org/papers/volume9/he08a/he08a.pdf#page=14)
 
 ## The tree component and Table 7
@@ -67,7 +67,7 @@ needs this additional term to match the table.
 enumeration, parent-key correspondence, rows and root singletons on
 this fixture. `table7_objectives` gives maximum block sizes
 $(2,2,3,3)$ and entropy products $(4,4,27,27)$ in target order.
-[Figures 1–2](https://www.jmlr.org/papers/volume9/he08a/he08a.pdf#page=3) ·
+[Figure 1](https://www.jmlr.org/papers/volume9/he08a/he08a.pdf#page=3) · [Figure 2](https://www.jmlr.org/papers/volume9/he08a/he08a.pdf#page=4) ·
 [Table 7](https://www.jmlr.org/papers/volume9/he08a/he08a.pdf#page=15)
 
 ## Replay
@@ -88,3 +88,9 @@ lake env lean -DwarningAsError=true replay/HeGengSingleton.lean
 The new Lean results are finite computations. The general analysis of
 sequential designs, statistical orientation tests and sampling
 approximation in the paper remains outside these checks.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JMLR 9 (2008) | Source comparison of §4.3, Tables 5 and 7 | `gpt-6.3-astra` | `persistent` | The sizes 6, 1, 1, 2, 2 give 1.357978 nats. Table 5 prints 1.3480. The tree formula separately omits the target-root case. |

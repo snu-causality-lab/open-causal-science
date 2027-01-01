@@ -38,3 +38,9 @@ exogenous roots. The checks cover the represented structural actions.
 The structural statements and fixed-input conventions follow Sections 6.2–6.5
 of the authors' later treatment. The public source chapter matches the scope
 checked here. [Park and Lee, arXiv:2611.14066v1](https://arxiv.org/html/2611.14066v1)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | ICLR 2026 and arXiv 2611.14066v1 | Source comparison of Propositions 1–2, Corollary 3, Theorem 2 and the later §§6.2–6.5 | `gpt-6.3-astra` | `persistent` | The published test and the later parent-input construction use different regime graphs. The examples concern the published conventions. |

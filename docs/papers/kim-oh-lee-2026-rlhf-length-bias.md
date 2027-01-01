@@ -66,3 +66,9 @@ version ordered by score. The statements concern the printed
 inequality and the idealized score model. Classifier accuracy and
 the behavior of trained reward models are empirical questions.
 [arXiv v1 Appendix E](https://arxiv.org/html/2511.12573v1#A5)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AAAI 2026 and arXiv 2511.12573v1 | Source comparison of §§4.2–4.3 and preprint Appendices D–E | `gpt-6.3-astra` | `persistent` | The signed comparison is in the preprint appendix. The algebraic objection uses both orderings and exact length invariance. |

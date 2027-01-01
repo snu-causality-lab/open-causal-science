@@ -34,3 +34,4 @@ Reviewed proceedings or journal PDF SHA-256 `7ebffb33a418f11b011ed000919930bd18b
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-18 | [AAAI 2025 proceedings](https://doi.org/10.1609/AAAI.V39I25.34888) | Lemma 2 for two ordered binary potential responses and the resulting event masses. | `gpt-6.2-sol` | `ultra` | [Binary monotonicity reduction](#binary-monotonicity-reduction) |
+| 2027-01-01 | AAAI 2025 and R-116, December 2024 | Source comparison of Lemma 2, monotonicity reduction | `gpt-6.3-astra` | `persistent` | The two responses share all nonmonotone parents and order the positive monotone parents. The reduction uses that pointwise ordering. |

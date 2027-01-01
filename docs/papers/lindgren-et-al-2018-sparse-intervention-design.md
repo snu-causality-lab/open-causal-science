@@ -78,3 +78,9 @@ and Corollary 12 are outside this formalization. [Graph-separating design and un
 lake build OpenCausalScience.Papers.LindgrenEtAl2018.SparseDesign
 lake env lean replay/LindgrenSparseDesign.lean
 ```
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2018 and supplement | Source comparison of Algorithm 2, Theorem 11 and Appendix C | `gpt-6.3-astra` | `persistent` | The printed denominator counts all vertices. At n=37 and k=Δ=3 the factor is 73/37, below the example's ratio of two. |

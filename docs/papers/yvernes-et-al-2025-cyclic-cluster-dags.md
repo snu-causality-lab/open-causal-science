@@ -53,12 +53,12 @@ from this proof.
   $A_1\to B_2$ and $B_2\to Z_1$ together make a cycle with the required
   $Z_1\to A_1$. The unfolded graph can show a connection after the
   outgoing cut at $Z_1$ even though the Rule 2 premise holds across
-  compatible graphs. [Figures 2(c,f) and Example 3](https://proceedings.neurips.cc/paper_files/paper/2025/file/69078488008b859a347ed36bc6531453-Paper-Conference.pdf#page=5)
+  compatible graphs. [Figures 2(c,f)](https://proceedings.neurips.cc/paper_files/paper/2025/file/69078488008b859a347ed36bc6531453-Paper-Conference.pdf#page=5) · [Example 3](https://proceedings.neurips.cc/paper_files/paper/2025/file/69078488008b859a347ed36bc6531453-Paper-Conference.pdf#page=8)
 - Figure 4(b) connects $X_1$ and $Y_1$ via
   $X_1\to A_2\leftarrow A_1\to Y_1$ given $Z^1_1,Z^2_1$. With two
   micro vertices in $A$, Figure 4(c) has a single compatible graph up to
   relabeling within $A$, in which that conditioning separates them.
-  [Figure 4 and Example 4](https://proceedings.neurips.cc/paper_files/paper/2025/file/69078488008b859a347ed36bc6531453-Paper-Conference.pdf#page=9)
+  [Figure 4](https://proceedings.neurips.cc/paper_files/paper/2025/file/69078488008b859a347ed36bc6531453-Paper-Conference.pdf#page=9) · [Example 4](https://proceedings.neurips.cc/paper_files/paper/2025/file/69078488008b859a347ed36bc6531453-Paper-Conference.pdf#page=8)
 - In Figure 8, a putative connection given $Z$ in the unfolded graph
   requires a path from $A_1$ to $Z_1$, incompatible with the required
   $Z_1\to A_1$. [Figure 8](https://proceedings.neurips.cc/paper_files/paper/2025/file/69078488008b859a347ed36bc6531453-Paper-Conference.pdf#page=21)
@@ -71,3 +71,9 @@ lake build +OpenCausalScience.Papers.YvernesEtAl2025.RuleThreeMonotonicity
 
 The CGA regressions cover Figures 2(c,f), 4 and 8 and the order of the
 Rule 3 cuts. [CGA tests at `a55e664`](https://github.com/snu-causality-lab/cga/blob/a55e6643a0b0ff882cd49c9649d0bb91c4e316d0/tests/python/test_cyclic_cluster_dag.py)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2025 and technical appendix | Source comparison of Definition 1 and Appendix Proposition 4 | `gpt-6.3-astra` | `persistent` | **Corrected.** The proof excludes directed cycles among singleton clusters. A bidirected self-loop likewise needs distinct micro endpoints under the definition. Example 4 is on PDF p. 8 and Figure 4 on p. 9. |

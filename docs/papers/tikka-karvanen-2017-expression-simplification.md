@@ -4,7 +4,7 @@
 
 [Paper index](../paper-checks.md)
 
-[JMLR 18, article 16-166](https://jmlr.org/papers/v18/16-166.html) · [Journal PDF](https://www.jmlr.org/papers/volume18/16-166/16-166.pdf) · [Author's R implementation](https://github.com/santikka/causaleffect/blob/master/R/simplify.R)
+[JMLR 18(36), pp. 1–30](https://jmlr.org/papers/v18/16-166.html) · [Journal PDF](https://www.jmlr.org/papers/volume18/16-166/16-166.pdf) · [Author's R implementation](https://github.com/santikka/causaleffect/blob/master/R/simplify.R)
 
 ## Insertion and elimination in Figure 3
 
@@ -17,3 +17,9 @@ Section 5, pp. 14–15, simplifies the effect of `W` on `X` by summing out `Y`. 
 - `positive_binary_example` computes both expressions as \(1/2\). With `Y → W`, `dependent_treatment_example` keeps the original effect at \(1/2\) while the proposed reduction gives \(3/5\). In both examples, the reduced expression uses an observational conditional calculated from joint weights.
 
 The graph checks and table proofs meet at the stated independence identity. The soundness and completeness of Algorithm 1 with respect to simplification sets (Theorem 7) remain open in this formalization. The rewrite covers one observational distribution, with one fixed treatment value and outcome value at a time.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JMLR 18(36), 2017 | Source comparison of the publication identifier and the insertion in Figure 3 | `gpt-6.3-astra` | `persistent` | **Corrected.** The journal gives article 36, pp. 1–30. The URL uses manuscript identifier 16-166. The inserted ratio is one on the stated support. |

@@ -59,10 +59,10 @@ arrow from the same treatment into the district. In the journal's
 Figure 5(b), the two proper paths used for the singleton district
 `{M₁}` share the green first arrow `A₀ → M₁`. They differ in the
 color of their continuations. Which additional argument covers this
-case in the probability-level proof is open here. The published Data S1
-supplement uses the same edge-color recursion in A.3 and the same
-two-arrow premise for Eq. (4) and Lemma 2 in A.6 as arXiv v2. The Wiley
-PDF checked has SHA-256
+case in the probability-level proof is open here. An earlier comparison of the published
+Data S1 supplement recorded the same edge-color recursion in A.3 and the
+same two-arrow premise for Eq. (4) and Lemma 2 in A.6 as arXiv v2.
+That comparison recorded this SHA-256 for the Wiley PDF
 `612a4cd2299d8aebf99c0c9be654eec090bd3b218f009609ce283ffa076dbcbf`.
 [Published supplement, pp. 6 and 10–15](https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Fcogs.12058&file=cogs12058-sup-0001-supplement.pdf#page=10)
 · [arXiv v2, Appendix A.6](https://arxiv.org/pdf/1205.0241v2#page=52)
@@ -106,3 +106,9 @@ live directed suffixes agree with the same edge setting.
 `path_marginal_eq_observed_formula` identifies the sum over supported
 full rows extending an outcome assignment. The general district
 formula in the presence of hidden confounding remains open.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Cognitive Science 37 (2013), arXiv 1205.0241v2 and 2020 review | Source comparison of Definition 2, Appendix A.6 and the shared-first-edge example | `gpt-6.3-astra` | `persistent` | **Open.** The preprint and the later review support the path distinction. The Wiley supplement was unavailable. Recheck the recorded supplement hash and its two-arrow premise. |

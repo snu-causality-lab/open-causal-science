@@ -75,7 +75,7 @@ vertex is a definite non-collider outside the conditioning set or a
 collider that is an ancestor of a member of it. `ruleTwoApplies` is Rule 2's
 separation test. Visibility labels come from the drawing and are kept in
 manipulated and induced subgraphs.
-[R-86, Definitions 3 and 5 and Proposition 2](https://causalai.net/r86.pdf#page=5)
+[R-86, Definition 3](https://causalai.net/r86.pdf#page=5) · [Definition 5 and Proposition 2](https://causalai.net/r86.pdf#page=6)
 
 ## Author implementation and finite comparison
 
@@ -145,9 +145,15 @@ target `{C,E,F,G}`. After removing `Y`, the kernel vertex set is
 `{A,B,C,E,F,G}`. Proposition 2 cannot remove `{A,B}` and every
 singleton region in the target is the whole target. This checks the
 terminal frame of that marginal call. CGA reports it as an unresolved
-conditional query. [R-86, Algorithms 1 and 2](https://causalai.net/r86.pdf#page=7)
+conditional query. [R-86, Algorithm 1](https://causalai.net/r86.pdf#page=7) · [Algorithm 2](https://causalai.net/r86.pdf#page=8)
 
 ## Figure 4(b–c) and the exact reduced joint
+
+CIDP stops on Figure 4(b). A two-model witness in the diagram of
+Figure 4(c) shows disagreement on the queried conditional effect under
+allowed-parent semantics, using the source's claim that the diagram is
+compatible with the PAG. The general completeness argument is treated
+separately in [the Appendix E review](#appendix-e-and-exact-reduced-joints).
 
 [Figure4C.lean](../../OpenCausalScience/Papers/JaberEtAl2022/Figure4C.lean)
 runs CIDP for `P_x(y | z)` on the PAG `P₂` of Figure 4(b).
@@ -171,9 +177,11 @@ The module also gives a direct two-model witness under allowed-parent
 semantics: each equation may ignore some inputs of `G`. Both models have
 a fair `W`, an unused fair `T`, a
 fair latent shared by `X` and `Z`, and private noises of `Z` and `Y` that
-take the value 1 with probability `1/4`. `X` copies the shared latent and
-`Y` reads `W`. `Z` reads the shared latent and `W` in the first model, and
-`X` and `W` in the second. `positive_observational_agreement` checks
+take the value 1 with probability `1/4`. The five exogenous bits are
+mutually independent. Write `H` for the shared
+latent and `N_Z,N_Y` for the private bits. Both models have `X = H`
+and `Y = W xor N_Y`. The first has `Z = H xor W xor N_Z`, while the second
+has `Z = X xor W xor N_Z`. `positive_observational_agreement` checks
 equal and strictly positive observational distributions.
 `reduced_joint_disagrees` gives `P_{x=0}(Y=1, Z=0) = 1/4` and `3/16`, and
 `conditional_effect_disagrees` gives `P_{x=0}(Y=1 | Z=0) = 1/2` and `3/8`.
@@ -244,7 +252,7 @@ retained while the singleton test for $A$ succeeds given $B$ and the
 actions $\{E,F\}$. Lean checks both tests in
 `Figure5.retained_bucket_and_exchangeable_member`. Figure 5 succeeds
 at line 10 and illustrates only the distinction between the two tests.
-[R-86, Figure 5 and pp. 24–25](https://causalai.net/r86.pdf#page=24)
+[R-86, Figure 5](https://causalai.net/r86.pdf#page=9) · [Proof, pp. 24–25](https://causalai.net/r86.pdf#page=24)
 
 In Cases (2a–c), a P-hedge for the input to marginal IDP precedes the
 additional exchanges in the chosen causal diagram. Keeping the selected
@@ -266,13 +274,14 @@ remain outside these checks.
 
 ## Query and compatible diagrams
 
-The [CGA marginal IDP contract at `61cc073`](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/docs/reference/PUBLISHED_IDENTIFICATION.md#equivalence-classes)
-uses the possible-descendant test of Algorithm 1. Its input is a
-no-selection causal PAG and the full observational law. A successful
-result denotes the marginal intervention table `P(Y | do(X))` at
-the requested treatment and outcome assignments for every compatible
-causal diagram. Each quotient requires support for its conditioning
-cell and the computed bucket mechanism.
+CGA's `identify_pag_causal_effect(graph, *, outcomes, interventions=())`
+takes a no-selection `CausalPAG` and uses the possible-descendant test
+of Algorithm 1. An `IdentifiedPAGEffect` carries a symbolic formula
+for `P(Y | do(X))` across compatible causal diagrams. The caller supplies
+the observational law when evaluating the formula at the requested
+treatment and outcome assignments. Each quotient requires support
+for its conditioning cell and the computed bucket mechanism.
+[CGA marginal IDP contract at `61cc073`](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/docs/reference/PUBLISHED_IDENTIFICATION.md#equivalence-classes)
 
 The [ICML 2019 IDP record](jaber-zhang-bareinboim-2019-idp.md)
 covers the earlier bucket-removal criterion and its worked expression.
@@ -291,3 +300,4 @@ The May 2022 R-86 PDF has SHA-256
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [May 2022 R-86](https://causalai.net/r86.pdf) | Theorem 5, Figures 4–5 and Appendix E Propositions 6–7. Exact reduced-query checks in the shown cases and source comparison of remaining proof branches. | `gpt-6.2-sol` | `ultra` | [Figure 4](#figure-4bc-and-the-exact-reduced-joint) · [Appendix E](#appendix-e-and-exact-reduced-joints) |
+| 2027-01-01 | R-86, May 2022 and NeurIPS 2022 | Source comparison of Example 3, Algorithms 1–2 and Appendix E | `gpt-6.3-astra` | `persistent` | The first removal concerns a whole bucket. The conditional normalization and the marginal identification argument have distinct assumptions. |

@@ -1,6 +1,6 @@
 # Errata reviews
 
-These reviews cover author-posted corrections marked with ✦ on Sanghack Lee’s publications page. Each review identifies the corrected source and states which results Lean proves, which examples it checks, and which changes were reviewed in the text. [Publications page](https://www.sanghacklee.me/publications/)
+The ✦ links on [Sanghack Lee’s publications page](https://www.sanghacklee.me/publications/) lead to unofficial AI-assisted corrections. As of 2027-01-01, all 20 links list author review as pending. The reviews below distinguish Lean results, finite examples and changes checked only against the text. The R-46e erratum and DF-PC revision have separate sources.
 
 | Published paper | Correction | Selected Lean results and full review |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ These reviews cover author-posted corrections marked with ✦ on Sanghack Lee’
 | [Lee and Honavar, A Characterization of Markov Equivalence Classes of Relational Causal Models under Path Semantics, UAI 2016](https://proceedings.mlr.press/r14/university16d.html) | [2026-11-27](https://www.sanghacklee.me/ai-corrected/RpCD_CUT_AI_corrected_2026-11-27.pdf) | CUT counterexample and correctness of the corrected RpCD reference learner under an exact relational CI oracle. [Proofs and scope](papers/lee-honavar-2016-rpcd.md) |
 | [Lee and Honavar, On Learning Causal Models from Relational Data, AAAI 2016](https://faculty.ist.psu.edu/vhonavar/Papers/AAAI2016.pdf) | [2026-11-27](https://www.sanghacklee.me/ai-corrected/RCDLight_AI_corrected_2026-11-27.pdf) | Corrected Lemma 5 under bridge burning and soundness of Algorithm 1 under the exact ground CI oracle. [Proofs and scope](papers/lee-honavar-2016-rcd-light.md) |
 
-The homepage separately links a DF-PC revision. Lean verifies the Proposition 2 query history for a concrete frozen-adjacency schedule and Algorithms 3–4 with the cache-soundness and exact-oracle results in Appendix D under the stated conditional independence laws. [Review](errata-reviews/df-pc-revision.md) · [Homepage revision](https://www.sanghacklee.me/assets/2026-UAI-dfpc-paper-2026-09-14.pdf) · [Proceedings](https://proceedings.mlr.press/v337/kim26a.html)
+The homepage also links the DF-PC revision. Lean proves Proposition 2's query-history property for a concrete frozen-adjacency schedule. It proves cache soundness and exact-oracle agreement for the reference deduction in Algorithms 3–4 under the stated conditional independence laws. Refinement to the published Python implementation and its finite-sample behavior remain outside these proofs. [Review](errata-reviews/df-pc-revision.md) · [Homepage revision](https://www.sanghacklee.me/assets/2026-UAI-dfpc-paper-2026-09-14.pdf) · [Proceedings](https://proceedings.mlr.press/v337/kim26a.html)
 
 ## Homepage corrections without an OCS review record
 
@@ -37,7 +37,7 @@ The homepage separately links a DF-PC revision. Lean verifies the Proposition 2 
 
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-19 | [DF-PC, 2026-09-14 revision](https://www.sanghacklee.me/assets/2026-UAI-dfpc-paper-2026-09-14.pdf) | Proposition 2 and Algorithm 3–4. Checked required query history on a star and exact-oracle deduction and fallback on a collider and a chain. | `gpt-6.2-sol` | `ultra` | [Source editions and scope](errata-reviews/df-pc-revision.md) |
+| 2026-12-19 | [DF-PC, 2026-09-14 revision](https://www.sanghacklee.me/assets/2026-UAI-dfpc-paper-2026-09-14.pdf) | Proposition 2 and Algorithms 3–4. The review recorded query-history checks on a star and exact-oracle deduction and fallback on a collider and a chain. | `gpt-6.2-sol` | `ultra` | The record retains the finite check descriptions only. [Source editions and separate Lean results](errata-reviews/df-pc-revision.md) |
 | 2026-12-19 | [Hwang et al., 2026-09-20 positivity correction](https://www.sanghacklee.me/ai-corrected/positivity_AI_corrected_2026-09-20.pdf) | Lemma 4.1, Equation (8) and Appendix D.2. Checked both Rule 3 denominators, corrected the Lean graph cuts and replayed two finite support examples. | `gpt-6.2-sol` | `ultra` | [Review](errata-reviews/graphs-and-identification.md#hwang-et-al-2024) |
 | 2026-12-19 | [Kim et al., 2026-09-20 DEDUCE-DEP correction](https://www.sanghacklee.me/ai-corrected/deduce_dep_AI_corrected_2026-09-20.pdf) | Algorithm 3 and Appendix D. Checked removal of a marginally independent pair at order zero and the 25-call uncached recursion at order two. | `gpt-6.2-sol` | `ultra` | [Review](errata-reviews/statistics-and-learning.md#kim-hwang-and-lee-uai-2024-deduce-dep) |
 | 2026-12-19 | [Yi–Lee, 2026-09-19 FRP correction](https://www.sanghacklee.me/ai-corrected/FRP_AI_corrected_2026-09-19.pdf) | Appendix G. Enumerated the 15 fixed-size supports for three vertices and two edges. The expectation before rejection is 2 ordered structural zeros. | `gpt-6.2-sol` | `ultra` | [Review](errata-reviews/bandits-and-search.md#yi-and-lee-2024--filter-rank-and-prune) |

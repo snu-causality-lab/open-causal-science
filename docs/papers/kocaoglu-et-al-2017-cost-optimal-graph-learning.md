@@ -53,3 +53,9 @@ distinct colors. This verifies the distinction in Proposition 1
 between separating the skeleton edges and separating all distinct
 color classes of a proper three-coloring.
 [Proposition 1 and Figure 1](https://proceedings.mlr.press/v70/kocaoglu17a/kocaoglu17a.pdf#page=5)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | ICML 2017, PMLR 70 | Source comparison of Theorems 1–2 and Figure 1 | `gpt-6.3-astra` | `persistent` | The unrestricted additive-cost design separates skeleton edges. Bounding the number of experiments changes the problem. |

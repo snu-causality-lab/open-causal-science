@@ -14,3 +14,9 @@ The checked scope is finite rational mass algebra. Sections 2–3 also discuss c
 For the reverse implication in Section 5, Dawid combines no treatment effect for a fixed individual (5.1) and independence of the response from the individual given treatment and covariates (5.2). He uses the premise that each individual–treatment combination is conceptually possible to deduce response–treatment independence given covariates (5.3). For a finite observational-law analogue, positive mass for each individual–treatment cell within its covariate stratum suffices for intersection. The diagonal-support witness above shows why the two conditional independences alone do not suffice in that analogue. [Original paper, pp. 6–7](https://people.csail.mit.edu/tdanford/discovering-causal-graphs-papers/dawid-79.pdf#page=6)
 
 In the journal discussion, Dawid accepted DeGroot's observation that performance was omitted from the graduate admissions example and proposed conditioning on performance in the no-bias criterion. [Author's reply, p. 30](https://people.csail.mit.edu/tdanford/discovering-causal-graphs-papers/dawid-79.pdf#page=30)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JRSS B 41 (1979), article and discussion | Source comparison of §§4–5 and the author's reply on p. 30 | `gpt-6.3-astra` | `persistent` | Dawid explicitly accepts the performance objection and adds that conditioning variable. The finite support argument is the companion's. |

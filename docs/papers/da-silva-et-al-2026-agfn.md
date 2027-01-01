@@ -72,3 +72,9 @@ prior and one previous report. Those rows are the inputs to the entropy
 calculation. The score uses real logarithms. The GFlowNet training,
 policy refinement and asymptotic consistency are outside this
 formalization.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Information Sciences 756, 123816 | Source comparison of Eq. (4), Lemma 4.1 and Appendix A.3 | `gpt-6.3-astra` | `persistent` | The four-class likelihood distributes error over three wrong labels and uses conditional independence for repeated reports. |

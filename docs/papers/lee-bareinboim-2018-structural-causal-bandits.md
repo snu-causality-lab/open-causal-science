@@ -5,7 +5,9 @@
 
 [Paper index](../paper-checks.md)
 
-> **Author correction** · [Theorem 9, enumeration proof](#the-enumeration-proof) · The revised proof treats nested and excluded territories in the enumeration and keeps the theorem’s conclusion.
+> **Proposed AI correction** · [Theorem 9, enumeration proof](#the-enumeration-proof) · The revised proof treats nested and excluded territories in the enumeration and keeps the theorem’s conclusion.
+
+The [proposed revision](https://www.sanghacklee.me/ai-corrected/SCB2018_AI_corrected_2026-11-23.pdf) is unofficial. The [publications page](https://www.sanghacklee.me/publications/) lists author review as pending.
 
 ## The enumeration proof
 
@@ -30,3 +32,9 @@ assert MUCT_IB(graph, "Y") == (frozenset("WXYZ"), frozenset("ST"))
 assert POMISs(graph, "Y") == {frozenset("ST"), frozenset("TW"), frozenset("TWX")}
 assert len(MISs(graph, "Y")) == 18
 ```
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2018 and 2026-11-23 proof proposal | Source comparison of Theorem 9 and Figure 2 | `gpt-6.3-astra` | `persistent` | **Corrected.** The unofficial proof proposal awaits author review. It revises the enumeration argument and retains the conclusion. |

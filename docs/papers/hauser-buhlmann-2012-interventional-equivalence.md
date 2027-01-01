@@ -65,3 +65,9 @@ invariant and termination at this reference graph remain open.
 The [Hauser and Bühlmann (2014) record](hauser-buhlmann-2014-active-learning.md)
 uses these equivalence classes to check the target count in Corollary 2
 of the follow-up paper.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JMLR 13 (2012) | Source comparison of Theorems 10 and 18, Figure 2 | `gpt-6.3-astra` | `persistent` | The equivalence theorem requires conservative targets. Comparing cut skeletons does not by itself prove distributional equivalence in Lean. |

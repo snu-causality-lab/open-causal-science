@@ -8,7 +8,7 @@
 
 VISTA learns local structures on estimated Markov blankets, merges
 directions by weighted votes, and removes cycles. This record uses
-the explicitly requested preprint arXiv:2601.21014v2.
+the preprint arXiv:2601.21014v2.
 [arXiv v2](https://arxiv.org/abs/2601.21014v2)
 
 ## Blanket coverage and opposite votes
@@ -26,7 +26,7 @@ can pass only if the threshold is at most half the confidence. If the
 vote counts are equal, that condition is sufficient as well. The
 confidence is an input to this result. The exponential model for the
 confidence, concentration bounds and consistency claim are outside the proof.
-[Proposition 3.1 and Eq. (2)](https://arxiv.org/pdf/2601.21014v2#page=4)
+[Proposition 3.1](https://arxiv.org/pdf/2601.21014v2#page=3) · [Eq. (2)](https://arxiv.org/pdf/2601.21014v2#page=5)
 
 ## Progress of the printed FAS loop
 
@@ -41,3 +41,9 @@ pseudocode. Figure 2 passes the threshold to `WV` before calling
 [Appendix C](https://arxiv.org/pdf/2601.21014v2#page=19) ·
 [Figure 2](https://arxiv.org/pdf/2601.21014v2#page=5) ·
 [Algorithm 1](https://arxiv.org/pdf/2601.21014v2#page=17)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | arXiv 2601.21014v2 | Source comparison of Proposition 3.1 and Appendix C, pp. 18–19 | `gpt-6.3-astra` | `persistent` | **Corrected.** Proposition 3.1 and Eq. (2) are on pp. 3 and 5. The prose selects an imbalance maximizer in the residual case. Lines 3–10 of Algorithm 2 update only inside the source-or-sink branch. |

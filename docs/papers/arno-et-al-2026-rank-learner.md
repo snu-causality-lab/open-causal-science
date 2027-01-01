@@ -139,3 +139,9 @@ derivative and minimizer proofs use the pinned Mathlib in `analysis`.
 From that directory run
 `lake build OpenCausalScienceAnalysis.Estimation.RankLearner`. The analysis
 axiom commands are listed in `FocusedAxioms.lean`.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | ICML 2026 and rank-learner 0ef9b6d | Source comparison of Theorems 5.1–5.2 and data_utils.py | `gpt-6.3-astra` | `persistent` | The population result uses the raw pseudo-label. The implementation clamps the orthogonal target to the unit interval. |

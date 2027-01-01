@@ -10,3 +10,9 @@ The essential graph records the skeleton of a DAG and the arrows that have the s
 - [Characterization.lean](../../OpenCausalScience/Papers/AnderssonEtAl1997/Characterization.lean) uses these orientations to show that any adjacency internal to a component is reversible in the original equivalence class. `compelled_has_no_semidirected_return` and `chain_components_chordal` establish both conclusions of Proposition 4.1 for all finite DAGs. `extend_with_initial_clique` supplies the representative used by [Chickering's operator tests](chickering-2002-greedy-equivalence-search.md#the-validity-tests-on-essential-graphs).
 
 The formalized essential graph is defined by common orientations across the class. The algorithmic recognition conditions of Theorem 4.1 and refinement of CGA's `CPDAG.from_dag` are further results. [Public CGA graph operations](https://github.com/snu-causality-lab/cga/blob/v0.2.0a1/docs/reference/GRAPH_OPERATIONS.md)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Ann. Statist. 25 (1997) | Source comparison of Proposition 4.1(i–ii) | `gpt-6.3-astra` | `persistent` | The chain graph and chordal component conclusions are stated separately from the orientation result in Proposition 4.2. |

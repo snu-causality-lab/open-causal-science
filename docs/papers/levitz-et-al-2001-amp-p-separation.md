@@ -10,3 +10,9 @@ Michael Levitz, Michael D. Perlman and David Madigan, *Separation and Completene
 - `flag_separation_comparison` checks that the sole interior vertex on `A → B — C` is inactive unconditionally and active given `B`. The LWF moral separation check gives the opposite answers for the endpoints on the same graph, matching the [positive binary witnesses](andersson-et-al-2001-amp-chain-graphs.md).
 
 The global equivalence between p-separation and augmentation in Theorem 4.1 and the Gaussian completeness result in Theorem 5.1 remain open in Lean.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Ann. Statist. 29 (2001) and 31 (2003) | Source comparison of Corrected Table 2, p. 348 | `gpt-6.3-astra` | `persistent` | The correction replaces the incomplete table on p. 1757. The rule includes the conditioned line–line case with an outside parent. |

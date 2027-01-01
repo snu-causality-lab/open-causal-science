@@ -7,3 +7,9 @@ John Darroch, Steffen Lauritzen and Terry Speed, *Markov Fields and Log-Linear I
 [The shared clique factorization formalization](../../OpenCausalScience/Papers/Grimmett1973/CliqueFactorization.lean) proves `pairwise_markov_iff_unit_nonclique_interactions`. A positive rational table satisfies the pairwise Markov property exactly when all anchored interactions indexed by noncliques are one. This is the multiplicative form of the zero restrictions on nonclique log-linear interactions. The reverse direction reconstructs the table from the clique interactions.
 
 This proof concerns the positive-table representation. The paper also studies decomposability, dimensions, and estimation. [Grimmett companion](grimmett-1973-random-fields.md) · [Lean toolchain](../../lean-toolchain)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Ann. Statist. 8 (1980) and 1978 preprint | Source comparison of Bibliography and graphical log-linear models | `gpt-6.3-astra` | `persistent` | The preprint supplies the contingency-table construction. The finite factorization result has its own positivity and scope conditions. |

@@ -19,3 +19,9 @@ The paper's criterion for a pair requires a directional test and either an adjac
 ## Bounded interventions
 
 Theorem 3.7 gives the experiment count $(n/k-1)+(n/(2k))\log_2 k$ for recovering the full causal DAG under a target-size cap $k<n/2$. The author's erratum retains sufficiency, withdraws worst-case necessity, and refers readers to Hyttinen et al. (2013). The Lean module covers the incidence counts and the displayed tests. Causal recovery from test outcomes and the bounded-intervention theorem are outside its scope. [Author erratum](https://www.its.caltech.edu/~fehardt/publications.html)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2005 and Eberhardt's erratum | Source comparison of Lemmas 3.1–3.2 and Theorem 3.7 | `gpt-6.3-astra` | `persistent` | The author withdraws necessity for bounded intervention sets and retains sufficiency. Pair testing alone cannot supply that lower bound. |

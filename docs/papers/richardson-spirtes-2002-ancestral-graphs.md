@@ -34,3 +34,4 @@ gives the replay against the released Python API and an independent path search.
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [Annals of Statistics 30(4)](https://doi.org/10.1214/aos/1031689015) | Section 3.4 and Figure 9. Checked that every legal conditioning set leaves the missing-adjacency pair connected and that both displayed graphs have empty singleton separation signatures. | `gpt-6.2-sol` | `ultra` | [Figure 9](../../OpenCausalScience/Papers/RichardsonSpirtes2002/Figure9.lean) |
+| 2027-01-01 | Annals of Statistics 30 (2002), errata and 2023 Supplement A (arXiv 1701.06686v6) | Source comparison of §§3.1 and 3.4, Figure 9 and the errata | `gpt-6.3-astra` | `persistent` | The corrections on pp. 976 and 1013 concern other passages. Supplement A of the later work allows both edge types on one pair. |

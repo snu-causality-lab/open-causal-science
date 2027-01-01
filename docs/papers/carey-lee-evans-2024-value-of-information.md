@@ -105,7 +105,7 @@ expected utilities of $3$ and $2$, respectively. The same empty
 dependency set fails the exact conditional-kernel equality in the
 cited result, as checked by `WeakLB2.no_empty_exact_kernel`.
 [Supplement §A, p. 24](https://openreview.net/attachment?id=0RUzRV05Jn&name=supplementary_material#page=1) ·
-[Lee and Bareinboim (2020), Theorems 1–2](https://proceedings.neurips.cc/paper_files/paper/2020/file/61a10e6abb1149ad9d08f303267f9bc4-Paper.pdf#page=5)
+[Lee and Bareinboim (2020), Theorem 1](https://proceedings.neurips.cc/paper_files/paper/2020/file/61a10e6abb1149ad9d08f303267f9bc4-Paper.pdf#page=5) · [Theorem 2](https://proceedings.neurips.cc/paper_files/paper/2020/file/61a10e6abb1149ad9d08f303267f9bc4-Paper.pdf#page=7)
 
 ## Reproduce the Lean checks
 
@@ -120,3 +120,9 @@ The article PDF has SHA-256
 `86767e137c23fc8994c4c6e9fbb8b37b31fb223637f3a747da69e82f15478aa2`.
 The supplement has SHA-256
 `00091a106164b85e086e2706b23a0b5790a4934e42c73155b35b2a09c30085f6`.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | TMLR, December 2024 and supplement | Source comparison of Lemmas 13, 21, 23, 26, Definition 16, Figure 11 and LB-2 | `gpt-6.3-astra` | `persistent` | The cited premises and the supplementary independence condition occur in the specified texts. The local objections do not establish a counterexample to Theorem 8. |

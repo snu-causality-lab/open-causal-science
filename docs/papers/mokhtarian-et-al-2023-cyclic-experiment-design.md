@@ -23,3 +23,9 @@ The paper studies fully observed simple SCMs and independently randomized full-s
 Remark 33 permits a skeleton supergraph, including the complete graph when observational information is unavailable. The $H=G$ shortcut of Remark 34 uses the exact observational skeleton in the acyclic case. `acyclic_supergraph_shortcut` uses $A\to B\to C$ and the complete undirected supergraph. Under the colored batch, $H$ also contains $A\to C$ while remaining acyclic. With an arbitrary supergraph, the lifted batch for singleton SCCs contains the empty target set, allowing Stage 2 to query observational CI to distinguish direct arrows from descendant shortcuts. [JMLR Remarks 33–34](https://jmlr.org/papers/volume24/22-1425/22-1425.pdf#page=17)
 
 The finite checks use the directed reachability characterization of Lemma 29 as the Stage 1 oracle. The general passage from the probabilistic assumptions to the two inclusions of Lemma 30, and the Stage 2 parent characterization in Lemmas 38–39, remain to be formalized.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JMLR 24 (2023), 22-1425 | Source comparison of Algorithm 1, Figure 5 and Examples 5–7 | `gpt-6.3-astra` | `persistent` | The text links Example 6 to the four experiments in Example 5. The companion distinguishes these from twelve singleton interventions. |

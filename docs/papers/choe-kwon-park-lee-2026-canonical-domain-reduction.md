@@ -25,3 +25,9 @@ problems realize exactly the same objective values, so every attainable value
 on either side has a feasible witness on the other. `sharp_bounds_eq` gives
 equality of the lower and upper bounds. The verification concerns the linear
 program once the factorization premises hold. [Lean proof](../../analysis/OpenCausalScienceAnalysis/Identification/CanonicalDomainReduction.lean)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2026, PMLR 337 | Source comparison of Proposition 3.1 | `gpt-6.3-astra` | `persistent` | The sharp-bound comparison uses the stipulated factorization and constraints. The Lean result concerns the corresponding linear programs. |

@@ -4,7 +4,9 @@
 
 [Paper index](../paper-checks.md)
 
-> **Author correction** · [Proposition 3 and Theorem 4](#pomis-equivalence) · The projected and constrained POMIS sets agree. Each projected POMIS uses one original-graph witness for all strict comparisons.
+> **Proposed AI correction** · [Proposition 3 and Theorem 4](#pomis-equivalence) · The projected and constrained POMIS sets agree. Each projected POMIS uses one original-graph witness for all strict comparisons.
+
+The [proposed revision](https://www.sanghacklee.me/ai-corrected/SCB2019_AI_corrected_2026-09-19.pdf) is unofficial. The [publications page](https://www.sanghacklee.me/publications/) lists author review as pending.
 
 ## POMIS equivalence
 
@@ -63,3 +65,9 @@ agreement on the product support forces the common output to be constant.
 `no_common_fair_bit` proves this obstruction to restoring every projected model.
 [Lean counterexample](../../OpenCausalScience/Papers/LeeBareinboim2019/RestorationCounterexample.lean) ·
 [Evans, Example 6.6](https://arxiv.org/abs/1408.1809)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AAAI 2019 and 2026-09-19 proposal | Source comparison of Proposition 3 and Theorem 4 | `gpt-6.3-astra` | `persistent` | **Corrected.** The witness-preservation argument belongs to the proposed revision. Author review is pending. |

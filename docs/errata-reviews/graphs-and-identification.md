@@ -1,6 +1,6 @@
 # Graphs, representation learning and identification
 
-These records follow the correction summaries attached to four author-hosted revisions and the authors’ R-46e erratum. Each declaration is tied to the statement it checks. Source comparison, inspection of a software revision, and numerical checks reported by a correction are described at their respective locations.
+The four [AI-assisted proposals](../errata.md) are awaiting author review. The authors’ R-46e erratum has a separate publication history. Each declaration is tied to the statement it checks. Source comparison, inspection of a software revision, and numerical checks reported by a correction are described at their respective locations.
 
 ## Yeom et al. (2026)
 

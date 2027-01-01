@@ -34,3 +34,9 @@ guarantees are separate from this compiler theorem.
 The [Tian–Pearl Q-decomposition](tian-pearl-2003-q-decomposition.md)
 concerns district kernels, whereas the UCA grouping rewrites the
 conditional factors of the specified Eq. (4) functional.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2024 | Source comparison of Algorithm 1, Proposition 1 and Appendix D.1 | `gpt-6.3-astra` | `persistent` | The printed grouping test reads the preceding block. The local construction chooses the run from the next unprocessed vertex. |

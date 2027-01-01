@@ -23,3 +23,9 @@ and the explicit MPDAG/PAG adjustment-set constructions of Theorems 5 and
 10 are open in OCS. The public CGA checker and constructor have separate
 tests against source examples, PAG visibility controls and finite laws.
 [CGA contract and tests at `61cc073`](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/docs/reference/CONDITIONAL_ADJUSTMENT.md)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AISTATS 2024, PMLR 238 | Source comparison of Definitions 1, 2 and 7 and Theorems 3 and 9 | `gpt-6.3-astra` | `persistent` | The weights condition on Z. The MPDAG and PAG criteria restrict possible descendants and require the stated support. |

@@ -6,7 +6,7 @@ A candidate consists of a causal DAG with latent variables and an
 ordered tuple of proposed intervention regimes. Each targeted variable
 has a mechanism label. When two regimes both target a variable but
 assign different mechanisms, that variable enters the difference used
-in the augmentation. [Definitions 1–4](https://proceedings.neurips.cc/paper/2020/file/6cd9313ed34ef58bad3fdd504355e72c-Paper.pdf#page=4)
+in the augmentation. [Definitions 1–2](https://proceedings.neurips.cc/paper/2020/file/6cd9313ed34ef58bad3fdd504355e72c-Paper.pdf#page=4) · [Definitions 3–4](https://proceedings.neurips.cc/paper/2020/file/6cd9313ed34ef58bad3fdd504355e72c-Paper.pdf#page=5)
 
 ## Mechanism comparisons
 
@@ -30,10 +30,16 @@ candidate pairs in the figure. The augmented DAGs have different direct
 The third pair separates them unconditionally. Example 3 checks the
 addition of `F₁ → Z` when the two regimes change `Z` to different
 mechanisms, along with the ordinary and cross-regime separation queries
-shown in the paper. [Figure 1 and Examples 3–5](https://proceedings.neurips.cc/paper/2020/file/6cd9313ed34ef58bad3fdd504355e72c-Paper.pdf#page=5)
+shown in the paper. [Figure 1 and Examples 3–4](https://proceedings.neurips.cc/paper/2020/file/6cd9313ed34ef58bad3fdd504355e72c-Paper.pdf#page=5) · [Example 5](https://proceedings.neurips.cc/paper/2020/file/6cd9313ed34ef58bad3fdd504355e72c-Paper.pdf#page=6)
 
 The [public CGA routine](https://github.com/snu-causality-lab/cga/blob/main/docs/reference/SOFT_INTERVENTION.md)
 marginalizes the latent vertices of each augmented DAG and compares the
 resulting MAGs. The general cross-regime d-separation equivalence in
 Equation (3), the probability interpretation of Ψ-Markov equivalence,
 and Ψ-FCI's soundness and completeness remain open in Lean.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2020 | Source comparison of Definitions 1–4, Proposition 1 and Figure 1 | `gpt-6.3-astra` | `persistent` | A shared target may still count as changed if the two mechanisms differ. The example compares specified regimes. |

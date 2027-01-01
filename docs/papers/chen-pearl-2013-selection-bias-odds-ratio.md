@@ -4,10 +4,11 @@
 
 [Paper index](../paper-checks.md)
 
-> **Verified discrepancy** · [Figure 9(c)](#figures) · The text describes Figure 9 as free of resilient paths, but Figure 9(c) contains the Type 2 path `X → Y ← W₃ → W₂ → S`. The paper's Theorem 1 therefore rules out Equation 1 for this diagram.
+> **Verified discrepancy** · [Figure 9(c)](#figures) · The text describes Figure 9 as free of resilient paths. Figure 9(c) contains the Type 2 path `X → Y ← W₃ → W₂ → S`, so Theorem 1 gives non-recoverability. Lean also checks that no ordered covariate set satisfies Equation 1.
 
-These checks use the AISTATS 2013 paper, PMLR 31:170–177. Page numbers
-below are proceedings pages; PDF page 1 is p. 170. The paper assumes a DAG
+These checks use the AISTATS 2013 paper, PMLR 31:170–177, with PDF SHA-256
+`ac06533855c862c4341b4029ba4677c7e2c7f33b13ed3e91701e39b4e2865b41`.
+PDF page 1 is proceedings p. 170. The paper assumes a DAG
 in which `S` is a sink and the edge `X → Y` is present, binary `X` and `Y`,
 and a set `C` of `X`-independent covariates.
 [PMLR page](https://proceedings.mlr.press/v31/chen13b.html) ·
@@ -102,7 +103,8 @@ satisfies Equation 1: `{W}` for Figure 2; `{W₁, W₂, W₄}`, `{W₁, W₃, W�
 [Figure 9](https://proceedings.mlr.press/v31/chen13b.pdf#page=5)
 
 For Figure 9(c), `type_two_straight` exhibits the Type 2 resilient path
-`X → Y ← W₃ → W₂ → S` built from straight arrows only. The figure also draws
+`X → Y ← W₃ → W₂ → S` built from straight arrows only. The path has a
+collider at `Y` and is open given `Y` (with `C = ∅`). The figure also draws
 two crossing arcs. Read as `W₁ → Y` and `W₃ → X`, they make `W₁`, `W₂` and
 `W₃` resilient, which matches the text's remark on `W₁` and `W₃`, and they
 create resilient paths of all three types (`all_types_with_arcs`). With the
@@ -111,11 +113,15 @@ drainage graph, which Figure 9(d) omits; Figure 9(d) is the drainage graph of
 the straight arrows (`drainage_straight`). Under either reading the DAG has
 a resilient path, so Theorem 1 still gives the conclusion that `OR(Y, X)` is
 not recoverable, and no ordered candidate set satisfies Equation 1
-(`agreement_with_arcs`, `straight_test`). Without the arcs, `W₁` is
-non-resilient and the separation test of Theorem 2 accepts `{W₁}`
-(`straight_test`). The text's claim that no non-resilient set passes the
-test therefore holds only with the arcs, while Figure 9(d) is drawn without
-them.
+(`agreement_with_arcs`, `straight_test`). Theorem 2 requires absence of
+resilient paths. In the straight-arrow graph, its drainage separation
+predicate alone accepts `{W₁}` (`straight_test`). The Type 2 path puts
+that graph outside the theorem's domain. The text's claim that no
+non-resilient set passes the predicate holds for the graph with the
+crossing arcs, while Figure 9(d) draws the drainage graph without them.
+
+From the Open Causal Science checkout, check the Figure 9 declarations with
+`lake build +OpenCausalScience.Papers.ChenPearl2013.Figures`.
 
 In Section 3.2 the text justifies the last step for Figure 2 by
 `(X ⊥ W | Y, S)_G`. Conditioning on the collider `S` opens `X → S ← W`, so
@@ -141,8 +147,9 @@ replaces it, when there is no resilient path, by one d-separation test on
 the drainage graph over unordered sets of observed non-resilient covariates
 in $\mathrm{An}(C \cup S)$; resilient paths alone decide non-recoverability by
 Theorem 1. In Lean both criteria are executable. On Figures 1, 2, 7(a), 8(a)
-and 9(a), which have no resilient path, and on Figure 9(c) with its arcs,
-they accept the same covariate sets. The general equivalence, which the
+and 9(a), which have no resilient path, they accept the same covariate
+sets. In Figure 9(c) with the arcs, both raw predicates reject every
+candidate. This last comparison falls outside Theorem 2's domain. The general equivalence, which the
 Appendix derives from Theorem 4 through Theorem 5 and Lemma 3, is not
 proved. Related selection records:
 [Bareinboim, Tian and Pearl (2014)](bareinboim-tian-pearl-2014-selection-recovery.md),
@@ -158,3 +165,9 @@ on the paper's figures. The necessity direction of Theorem 4 and the global
 Markov property behind `VertexMarkov` are not formalized. Neither are
 covariates with more than two values in the recovery theorem or the
 linear-time algorithms of Section 4.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AISTATS 2013, PMLR 31 | Source comparison of Figure 9(c), p. 174 and Theorem 1 | `gpt-6.3-astra` | `persistent` | The drawing contains X→Y←W₃→W₂→S despite the accompanying exclusion of resilient paths. The issue concerns the example. |

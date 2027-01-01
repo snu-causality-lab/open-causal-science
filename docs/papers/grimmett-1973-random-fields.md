@@ -8,3 +8,9 @@ Geoffrey Grimmett, *A Theorem about Random Fields*, Bulletin of the London Mathe
 - `pairwise_markov_iff_clique_factorization` proves that all conditional 2×2 determinants at nonedges vanish exactly when the table factors over cliques. The potential factors are constructed by ratios. The state type may vary by vertex, and the algebra allows unnormalized tables. `clique_factors_imply_pairwise_markov` also holds for tables with zeros.
 
 The pairwise property uses determinants at fixed configurations of the other vertices. Analytic Gibbs energies and the separate equivalence to a global graphical separation property are outside this module. [Lean toolchain](../../lean-toolchain) · [Four-cycle example at zero cells](moussouris-1974-gibbs-markov-constraints.md)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Bull. Lond. Math. Soc. 5 (1973) | Source comparison of pp. 82–84 | `gpt-6.3-astra` | `persistent` | The construction uses positivity. The finite rational version supplies its own ordering and reference assignment. |

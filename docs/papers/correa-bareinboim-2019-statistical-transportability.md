@@ -93,7 +93,7 @@ with nonzero target mass at `(w, x)`. In case C1, `P(w)` must be nonzero for
 every such `w`. Given the shared tables, both premises say that
 `P(w, x) ≠ 0` wherever `P*(w, x) ≠ 0`. With Lean's `q / 0 = 0`, the other
 cells contribute zero to both sides.
-[IJCAI-19, Example 1 and Equation (1)](https://www.ijcai.org/proceedings/2019/0230.pdf#page=2) ·
+[IJCAI-19, Example 1](https://www.ijcai.org/proceedings/2019/0230.pdf#page=1) · [Equation (1)](https://www.ijcai.org/proceedings/2019/0230.pdf#page=2) ·
 [Equations (17)–(18)](https://www.ijcai.org/proceedings/2019/0230.pdf#page=4)
 
 ## Example 3
@@ -166,3 +166,9 @@ The [Park–Lee record](park-lee-2026-scb-transportability.md) uses
 source–target factor equalities for partial transportability bounds. The
 [gID erratum](lee-correa-bareinboim-2019-gid.md) concerns identification
 from several experimental distributions.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | IJCAI 2019 | Source comparison of Lemma 4 and Transport* lines 6–8 | `gpt-6.3-astra` | `persistent` | The two choices of H meet the displayed chain example’s set conditions. The objection is to the claimed factor identity. |

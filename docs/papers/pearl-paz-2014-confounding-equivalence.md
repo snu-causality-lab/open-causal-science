@@ -146,3 +146,9 @@ converse. Theorem 5, the separate partition test for Theorem 4 in Appendix A, an
 polynomial-time claims are also open. The generalized back-door
 construction of [Perković et al. (2018)](perkovic-et-al-2018-dag-adjustment.md)
 is formalized separately.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | R-343w (October 2013) and journal reprint (2014) | Source comparison of Theorem 1 and Figure 1 in both copies | `gpt-6.3-astra` | `persistent` | The second caption pair repeats W₂ in both sets. The nearby example instead uses W₁ in Z. The discrepancy survives in the reprint. |

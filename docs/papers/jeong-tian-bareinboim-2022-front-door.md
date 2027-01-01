@@ -16,3 +16,9 @@ The forward implication in Lemma 4 asserts that blocking every causal path impli
 ## Directed path blocking
 
 For every finite DAG, `FrontDoorPathBlocking.deleted_graph_iff_avoiding_walk` proves that a directed walk remains after deleting edges incident to the blocked vertices if and only if the original graph has a directed walk avoiding those vertices. This is the path condition used by the directed search in the later finder. The verified statement addresses the first front-door condition. Testing a full front-door set also requires the two back-door path conditions. [Wienöbst, van der Zander and Liśkiewicz (2024), Algorithm 2](https://arxiv.org/pdf/2211.16468v4)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2022 and arXiv 2211.16468v4 | Source comparison of Lemma 4 and later Algorithm 2 | `gpt-6.3-astra` | `persistent` | Blocking directed paths and testing d-separation in the causal-path graph differ when conditioning opens a collider. The remaining front-door conditions are separate. |

@@ -92,3 +92,9 @@ show the authors' simulated-sample results for 1,000 observations.
 [Published Figure 1 and §2.4.2](https://public-pages-files-2025.frontiersin.org/journals/genetics/articles/10.3389/fgene.2024.1436947/pdf#page=6) ·
 [Lean replay](../../replay/AnchorFCI.lean) ·
 [JSON fixture](../../replay/fixtures/anchor-fci.json)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Frontiers in Genetics 15 (2024), author code f9328d1 | Source comparison of Figure 1, §2.4.2 and endpoint assignments | `gpt-6.3-astra` | `persistent` | The description of step 3 interchanges the set labels. The diagram, allowed marks and code place the forced arrowhead at the target. |

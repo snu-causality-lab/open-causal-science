@@ -13,3 +13,9 @@ Theorem 1 permits a different observation stratum for every factor of an ordered
 The Lean module checks the separations in Figure 4(a) needed by the factorization `P(Y | X) P(X)`, including the failure of the marginal separation of `Y` from its response indicator. It also formalizes the joint-cell identity in Corollary 2. Conditional on observed covariates, an independent complete-case response permits recovering the joint cell by multiplying a manifest conditional by the observed covariate marginal. [Theorem 1, Example 3, Figure 4(a) and Corollary 2](https://arxiv.org/pdf/1801.03583#page=15)
 
 The article's cross-censoring example appears earlier in [Mohan, Pearl and Tian (2013), Figure 3(b)](mohan-et-al-2013-missing-data.md#recovery-with-cross-censoring).
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JASA 116 (2021) and arXiv 1801.03583v2 | Source comparison of §3.1 and Theorem 1 | `gpt-6.3-astra` | `persistent` | Different factors may use different response strata. Each must observe its variables and meet the corresponding support condition. |

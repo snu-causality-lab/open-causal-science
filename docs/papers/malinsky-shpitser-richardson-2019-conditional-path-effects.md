@@ -66,3 +66,9 @@ atoms and arbitrary finite outcome values. The conditions supply an
 identified reduced joint and positive mass for the remaining evidence.
 The success and failure traces above concern Figure 1. The general
 PS-IDC completeness theorem requires separate results.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AISTATS 2019, PMLR 89 | Source comparison of Algorithm 1, Figure 1 and Proposition 10 | `gpt-6.3-astra` | `persistent` | The conditional construction exchanges variables on the extended graph before normalizing. It needs positive mass for the retained evidence. |

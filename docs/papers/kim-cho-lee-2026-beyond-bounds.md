@@ -54,3 +54,9 @@ Hit-and-Run implementation and simulation estimates are separate.
 
 From the optional `analysis/` package, run `lake build` and
 `lake env lean FocusedAxioms.lean` with Lean and Mathlib v4.36.0.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2026, PMLR 337 | Source comparison of Lemma 2, Proposition 3, Lemma 4 and Appendix B | `gpt-6.3-astra` | `persistent` | The reduction uses the specified probability blocks and product assumptions. The local statements keep those inputs explicit. |

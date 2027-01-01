@@ -65,7 +65,7 @@ three blocks. The iteration ends at MAR+ only if every variable of `V_m`
 is missing in some possible pattern. This is the paper's definition of
 `V_m`, and the proof's last sentence uses it. The Lean theorems state it as
 the hypothesis `MissingSomewhere`.
-[Lemma 1](https://proceedings.mlr.press/v38/tian15.pdf#page=7)
+[Lemma 1](https://proceedings.mlr.press/v38/tian15.pdf#page=8)
 
 `mar_plus_of_mar_star_positive` proves Proposition 1, item 2, from
 `SubstantivePositive`, which requires positive probability for every
@@ -96,3 +96,9 @@ m-graph and the testability results of Section 5 are not formalized.
 their definition of MAR. Related records:
 [Mohan and Pearl (2014)](mohan-pearl-2014-missing-data-testability.md) ·
 [Saadati and Tian (2019)](saadati-tian-2019-m-adjustment.md)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AISTATS 2015, PMLR 38 | Source comparison of Definitions 1, 2 and 4 and Theorem 1 | `gpt-6.3-astra` | `persistent` | **Corrected.** Lemma 1 is in the appendix on PDF p. 8. The graphical and variable-level conditions have different premises. The cited implications are interpreted in the m-graph model. |

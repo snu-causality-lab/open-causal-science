@@ -74,3 +74,9 @@ the marginal inequality for all nested target sets and additional vertices.
 The reverse inclusion in Lemma 2 for general graphs and equality with the
 paper's Meek closure remain open. The Lean implication from the union identity to
 submodularity does not depend on a Meek implementation.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | ICML 2018, PMLR 80 and supplement | Source comparison of Lemma 1 and Appendix B | `gpt-6.3-astra` | `persistent` | The displayed main-text inequality reverses the monotonicity direction used by the proof. |

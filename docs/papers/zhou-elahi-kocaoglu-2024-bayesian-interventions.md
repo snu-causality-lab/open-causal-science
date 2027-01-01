@@ -30,3 +30,9 @@ after the cut orientations have been identified. The source's class
 enumeration by Meek closure, component product in Eq. (7), interventional
 likelihood, posterior bound and sampling policy have separate obligations.
 [Definition 4 and Algorithm 3](https://proceedings.neurips.cc/paper_files/paper/2024/file/113e6f1d94af5df4f306fbcb3f82339f-Paper-Conference.pdf#page=18)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2024 | Source comparison of Definition 4 and Algorithm 3 | `gpt-6.3-astra` | `persistent` | The separating system covers the graph edges. Counting list entries describes the finite update under the specified prior and observation model. |

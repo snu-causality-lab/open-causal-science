@@ -51,3 +51,9 @@ projection when the transition factors exactly through it.
 These statements address exact transitions, finite search-node
 calculations, and finite-horizon values. Learned-mask accuracy and
 empirical sample efficiency have a separate experimental scope.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2024, PMLR 244 | Source comparison of Definition 2.1 and §3.3 | `gpt-6.3-astra` | `persistent` | Independence on the behavior support does not constrain rewards for the unobserved action combinations in the finite example. |

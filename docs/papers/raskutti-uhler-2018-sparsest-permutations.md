@@ -23,3 +23,9 @@ The orders `(1,2,3,4)` and `(1,4,3,2)` produce the drawn DAGs with distinct skel
 ## Statistical inference
 
 A finite-query lemma proves that an oracle estimator inherits consistency when the error probability of each fixed query tends to zero. This supplies the reduction from sample CI decisions to the oracle theorem. The convergence of a particular CI test's error is a premise. The paper's high-dimensional rates also require additional uniform bounds for its statistical tests. [Finite-query reduction](../../OpenCausalScience/Discovery/OracleConsistency.lean)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Stat 7 (2018), arXiv 1307.0366v3 | Source comparison of the order construction and Theorems 2.4–2.5 | `gpt-6.3-astra` | `persistent` | SMR concerns a unique sparsest equivalence class. The theorem numbers follow the manuscript. |

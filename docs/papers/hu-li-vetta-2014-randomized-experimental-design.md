@@ -38,3 +38,9 @@ Theorem 3.1 are outside the Lean scope.
 ```sh
 lake build OpenCausalScience.Papers.HuLiVetta2014.SingleExperimentRuns
 ```
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2014 | Source comparison of Theorem 3.1 and §3.1 | `gpt-6.3-astra` | `persistent` | The deterministic run partition is a step of the randomized proof. The expected experiment count is outside the finite replay. |

@@ -27,3 +27,4 @@ four-vertex inputs, covering 3,045 MAGs in 251 equivalence classes.
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [Annals of Statistics 37(5B)](https://doi.org/10.1214/08-AOS626) | Proposition 3.6, Theorem 3.7 and Figures 4 and 6. Compared all singleton separation signatures and checked the Figure 4 order-one collider and Figure 6 discriminating-path distinction. | `gpt-6.2-sol` | `ultra` | [Figures 4 and 6](../../OpenCausalScience/Papers/AliRichardsonSpirtes2009/Figures4And6.lean) |
+| 2027-01-01 | Ann. Statist. 37 (2009), author reprint | Source comparison of Proposition 3.6, Theorem 3.7 and Definition 3.11 | `gpt-6.3-astra` | `persistent` | Adjacencies and unshielded colliders are necessary. The equivalence criterion uses colliders with order. |

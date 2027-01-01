@@ -142,3 +142,9 @@ lake env lean OpenCausalScienceAnalysis/Papers/ParkLee2026CounterfactualPAG/Resu
 [factual]: ../../analysis/OpenCausalScienceAnalysis/Papers/ParkLee2026CounterfactualPAG/Graphical/Factual.lean
 [reduction]: ../../analysis/OpenCausalScienceAnalysis/Papers/ParkLee2026CounterfactualPAG/Graphical/Reduction.lean
 [one-value]: ../../analysis/OpenCausalScienceAnalysis/Papers/ParkLee2026CounterfactualPAG/Support/MixedGraphs/PAGOneValue.lean
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | arXiv 2612.36892v1 | Source comparison of Theorems 1–3 and Algorithm 3 | `gpt-6.3-astra` | `persistent` | The identification results concern a PAG without selection and a strictly positive observational distribution. A structural zero is a separate case. |

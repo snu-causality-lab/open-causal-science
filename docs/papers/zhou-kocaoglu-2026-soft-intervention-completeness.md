@@ -104,3 +104,9 @@ whole, the search and the exhaustive completion guarantee remain
 outside the Lean checks in this record.
 [Appendix B.2–B.5](https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhou26s/zhou26s.pdf#page=14) ·
 [2019 controlled soft-intervention characterization](kocaoglu-et-al-2019-controlled-soft-interventions.md)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | ICML 2026, PMLR 306 | Source comparison of Figure 1 and Appendix C, Algorithm 8 | `gpt-6.3-astra` | `persistent` | Phase III fixes tails at both outer endpoints of the unshielded triple. That is stronger than fixing arrowheads at the center alone. |

@@ -7,6 +7,8 @@
 · [Corrected edition, arXiv:2309.03092v1](https://arxiv.org/abs/2309.03092v1)
 · [Authors' correction notice](https://staff.science.uva.nl/j.m.mooij/publications.html)
 
+> **Author correction** · [Theorem 1(iv) and Algorithm 2](#corrected-theorem-1-and-algorithm-2) · The revised rule requires the second triple to be a virtual v-structure. The revision also changes the edge-copy test in Algorithm 2.
+
 The verified edition is the September 2023 PDF with SHA-256
 `ce548787b3420c22e13bc1dfe25102815754aea2d768e0650840d2e6bb0b0edc`.
 The original proceedings PDF has SHA-256
@@ -56,22 +58,32 @@ the entering and leaving adjacencies.
 
 ## Corrected Theorem 1 and Algorithm 2
 
-The corrected rule (iv) compares the ancestry of the middle vertices
-of two triples with the same endpoints. Its first triple can be any
-virtual collider triple, including one derived from a u-structure.
-The second must be a dashed-underlined virtual v-structure. The
-proceedings allowed any virtual collider triple in both positions. The
-corrected Algorithm 2 also tests whether the prospective arrow target
-descends from a regular v-structure with the same endpoints.
+For each virtual collider triple `⟨A,B,C⟩` and each
+dashed-underlined virtual v-structure `⟨A,D,C⟩`, corrected rule (iv)
+requires that the two CMAGs agree on whether `B` is an ancestor of
+`D`. The first triple may come from a u-structure. The proceedings
+allowed any virtual collider triple in both positions. In
+part 2 of corrected Algorithm 2, the uncovered ancestral path branch
+requires that the prospective neighbor `W` lie outside the
+descendants of every regular v-structure `X → U ← Y` with the same
+endpoints. The direct virtual-collider branch still copies the edge
+when `⟨X,W,Y⟩` is a virtual collider triple.
 [Corrected theorem](https://arxiv.org/pdf/2309.03092v1#page=6)
 · [Corrected Algorithm 2](https://arxiv.org/pdf/2309.03092v1#page=8)
 · [Authors' MATLAB implementation](https://github.com/tomc-ghub/CET_uai2023/blob/0bc4ee48dab3e7285a5235dd60f77e9f4867d4ec/cg_to_cpag_new.m)
 
-CGA represents the dashed underlines alongside the endpoint topology.
-Its independent d-separation comparisons use the directed arcs of the
-input, where each orientation of an edge on a directed two-cycle is
-available separately. The Lean results here concern the specific graph
-lemmas and examples. The full Theorems 1 and 2, including d-separation
+CGA's `cyclic_partial_ancestral_graph` accepts a `DAG` or a
+`DirectedBidirectedGraph` containing only directed edges. It returns
+the endpoint topology in `.topology` and the dashed-underlined virtual
+v-structures in `.virtual_v_structures`.
+`cyclic_markov_equivalent` compares directed graphs using ordinary
+d-separation. In Figure 2, the middles `D,F` belong to a u-structure,
+and `E` is the only dashed-underlined middle for endpoints `A,B`.
+Although `D` is an ancestor of `F`, only `E` can be the second middle
+in these comparisons. The CGA regression checks these entries.
+Its independent d-separation comparisons use marked paths in the
+input, with both directed arcs of a two-cycle available separately.
+The Lean results cover the graph lemmas and examples below. The full Theorems 1 and 2, including d-separation
 completeness of the CPAG construction, remain open in OCS.
 
 ## Published examples
@@ -87,8 +99,23 @@ the absence of reverse ancestry by closure of the second cycle.
 · [Figure 2](https://arxiv.org/pdf/2309.03092v1#page=4)
 · [Figure 3](https://arxiv.org/pdf/2309.03092v1#page=6)
 
+From the OCS checkout, build the two graph lemmas and the published
+examples. From the CGA checkout, replay Figures 1–3 and the
+corrected Rule (iv) comparison.
+
+```sh
+lake build +OpenCausalScience.Papers.ClaassenMooij2023.CMAGSkeleton \
+  +OpenCausalScience.Papers.ClaassenMooij2023.UncoveredPaths \
+  +OpenCausalScience.Papers.ClaassenMooij2023.Examples
+```
+
+```sh
+python -m pytest tests/python/test_cyclic_equivalence.py -k 'figure or corrected_rule_four'
+```
+
 ## Review history
 
 | Reviewed (YYYY-MM-DD) | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-31 | UAI proceedings and arXiv:2309.03092v1 | Compared Theorem 1(iv) and Algorithm 2. Checked the graph-search and edge-insertion steps in Lemmas 2–3 and Figures 1–3. | not recorded | not recorded | Lean modules and CGA figure regressions |
+| 2027-01-01 | UAI 2023 and arXiv 2309.03092v1 | Source comparison of Theorem 1(iv) and Algorithm 2 | `gpt-6.3-astra` | `persistent` | The correction restricts the second triple to a virtual v-structure and changes the associated copying test. |

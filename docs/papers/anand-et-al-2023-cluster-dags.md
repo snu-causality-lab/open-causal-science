@@ -64,3 +64,9 @@ From the Open Causal Science repository root, run
 ```sh
 lake build OpenCausalScience.Papers.AnandEtAl2023.ClusterQuotient
 ```
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AAAI 2023, pp. 12172–12179 | Source comparison of Definition 1 and Figure 1(a–d) | `gpt-6.3-astra` | `persistent` | Panel (d) places B with S. The dashed X–Z arc lacks a witness in (a), while Z→X→W→Z still violates acyclicity. |

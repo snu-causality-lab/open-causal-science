@@ -59,3 +59,9 @@ candidate scores, the selected batch and the exact masses as
 lake build OpenCausalScience.Papers.SussexEtAl2021.BatchEntropy
 lake env lean -DwarningAsError=true replay/SussexBatchEntropy.lean
 ```
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2021 | Source comparison of §4.2 and the SSG choice | `gpt-6.3-astra` | `persistent` | The exact entropy calculation starts with a supplied pool and uniform list of compatible DAGs. Candidate generation and stochastic observation models are separate. |

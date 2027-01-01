@@ -81,3 +81,9 @@ to the He–Geng minimax and maximum-entropy criteria for this target.
 [He–Geng singleton criteria](he-geng-2008-active-learning.md)
 [Lean replay](../../replay/ActiveVerificationAndComponentProduct.lean) ·
 [Expected output](../../replay/fixtures/active-verification-and-component-product.json)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JMLR 24 (2023), manuscript 22-0495 | Source comparison of Examples 4–5 and the clique-picking count | `gpt-6.3-astra` | `persistent` | The worked count is 54 distinct DAGs. Duplicate vertex orders are irrelevant to that count. |

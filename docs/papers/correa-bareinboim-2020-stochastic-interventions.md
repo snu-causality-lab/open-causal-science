@@ -45,3 +45,4 @@ Reviewed proceedings or journal PDF SHA-256 `71606d65651536afe916ca3e980179797d7
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-18 | [AAAI 2020 proceedings](https://doi.org/10.1609/AAAI.V34I06.6567) | Theorem 1 Rule 2 and Figure 3. Checked both separation tests and the supported finite exchange identity. | `gpt-6.2-sol` | `ultra` | [Rule 2 and Figure 3](#rule-2-and-figure-3) |
+| 2027-01-01 | AAAI 2020 | Source comparison of Theorem 1, Rule 2 and Figure 3 | `gpt-6.3-astra` | `persistent` | The regime change keeps the specified observations. The figure comparison does not establish a full search procedure. |

@@ -23,3 +23,4 @@ Reviewed proceedings or journal PDF SHA-256 `933201e0ec58009b3d5e891afcdbd69690e
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-18 | [JMLR 27(175)](https://jmlr.org/papers/v27/25-1140.html) | Source comparison of Definition 6, Theorem 7 and its Appendix A extension, and Figure 2(a). | `gpt-6.2-sol` | `ultra` | [Structural equality and Figure 2](#structural-equality-and-figure-2) |
+| 2027-01-01 | JMLR 27, article 175 (2026) | Source comparison of Definition 6, Theorem 7 and Figure 2 | `gpt-6.3-astra` | `persistent` | The non-ancestor pruning theorem places the supplied intervention and conditioning sets among outcome ancestors. The finite extension uses supported cells. |

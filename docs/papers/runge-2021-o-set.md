@@ -34,3 +34,4 @@ The checked comparison concerns the sufficiency argument. The necessity passage 
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [arXiv:2102.10324v4](https://arxiv.org/abs/2102.10324v4) | Definitions 3–4, Algorithm C.1, Theorem 3 examples, Figure S1 and Appendix B.10. Independently checked the fixed-$S$ information comparison and Gaussian estimand example. | `gpt-6.2-sol` | `ultra` | [Comparison of adjustment information](#the-comparison-of-adjustment-information) |
+| 2027-01-01 | NeurIPS 2021 and arXiv 2102.10324v4 | Source comparison of Definitions 3–4, Lemma B.3 and the comparison in Appendix B.10 | `gpt-6.3-astra` | `persistent` | The proof discussion uses the revised appendix. The recorded path challenges one sufficiency step and leaves the general optimality conclusion open. |

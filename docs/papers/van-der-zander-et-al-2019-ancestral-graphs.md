@@ -18,3 +18,4 @@ The authors' corrigendum updates the complexity analysis of step 4 of ancestral-
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [arXiv:1803.00116v3 and 2023 corrigendum](https://arxiv.org/abs/1803.00116v3) | Lemma 2's explicit augmentation work, Figure 5 and its mandatory-vertex variants. Verified the two literal simple paths and independently compared both sets of minimal separators. | `gpt-6.2-sol` | `ultra` | [Step 4 complexity](#step-4-complexity) |
+| 2027-01-01 | Artificial Intelligence 270 (2019), 2023 corrigendum | Source comparison of Lemma 2 and the authors' correction to step 4 | `gpt-6.3-astra` | `persistent` | The original loop visits pairs for each component. The corrigendum names that step. The cubic count concerns repeated visits in the explicit loop. |

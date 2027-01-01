@@ -15,3 +15,9 @@ Bello and Honorio give an interventional method for learning DAGs in *Computatio
 - `figure2_reachability_agrees` shows that the chain and its shortcut extension have the same strict directed reachability. `chain_reduces` verifies the chain output for both answers about the shortcut.
 
 The three-vertex claims use exact Boolean relations. General reduction, the statistical oracle, and the sample-complexity results are outside this proof. The [shared replay](../../replay/PathQueriesAndLLC.lean) exports the positive answers and reduced edges for both choices.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2018 | Source comparison of Definition 3, Figure 2 and Algorithm 1 | `gpt-6.3-astra` | `persistent` | The two graphs agree on reachability. The three-node example does not establish statistical query accuracy. |

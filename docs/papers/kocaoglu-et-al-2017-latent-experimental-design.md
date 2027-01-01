@@ -26,7 +26,7 @@ in at least one experiment. The final transitive closure therefore
 recovers exactly the original observed ancestry. This assumes a
 strongly separating design is supplied. The construction and its
 intervention bound, and subsequent direct-edge and latent-confounder
-recovery, remain open in Lean. [Lemma 2, Theorem 1 and Algorithm 1](https://papers.nips.cc/paper_files/paper/2017/file/291d43c696d8c3704cdbe0a72ade5f6c-Paper.pdf#page=5)
+recovery, remain open in Lean. [Lemma 2 and Theorem 1](https://papers.nips.cc/paper_files/paper/2017/file/291d43c696d8c3704cdbe0a72ade5f6c-Paper.pdf#page=4) · [Algorithm 1](https://papers.nips.cc/paper_files/paper/2017/file/291d43c696d8c3704cdbe0a72ade5f6c-Paper.pdf#page=5)
 
 ## Adjacent latent-test targets
 
@@ -56,3 +56,9 @@ endpoints. The Lean results take each matching as input. CGA forms
 them by greedy strong edge coloring. The coloring procedure and the
 distribution comparisons that identify latent confounding in
 Theorem 6 remain outside these results.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2017 | Source comparison of Lemmas 1–2 and Algorithm 1 | `gpt-6.3-astra` | `persistent` | The pair test uses the stated intervention targets and a faithful oracle with latent roots. It is a subroutine of the larger design. |

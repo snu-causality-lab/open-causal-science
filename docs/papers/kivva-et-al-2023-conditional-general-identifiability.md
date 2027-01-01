@@ -23,7 +23,7 @@ Theorem 3 reduces the conditional query to the joint
 recovered joint cell by its sum over outcomes at the same remaining
 evidence. The converse requires positive models proving
 nonidentification of the conditional when the reduced joint fails.
-[UAI 2023, Definition 6, Theorems 2–4, Eq. (6)](https://proceedings.mlr.press/v216/kivva23a/kivva23a.pdf#page=5)
+[UAI 2023, Definition 6](https://proceedings.mlr.press/v216/kivva23a/kivva23a.pdf#page=4) · [Theorems 2–4 and Eq. (6)](https://proceedings.mlr.press/v216/kivva23a/kivva23a.pdf#page=5)
 
 The [Lean Rule 2 calculation](shpitser-pearl-2006-conditional-idc.md#figure-3-and-the-soundness-of-an-exchange)
 checks a supported exchange with its cellwise independence and a
@@ -63,3 +63,9 @@ The proceedings PDF has SHA-256
 `b2a8c542357b2b0b1a2e6828d118ebf8e21294e8164908a181c23b2979daad56`.
 The supplementary PDF has SHA-256
 `6911beb75ee5e2d9288283f2b819e050fc6bb17d5be70d06240a15360332b594`.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2023, PMLR 216 and supplement | Source comparison of Definition 6, Theorems 2–4 and Algorithm 1 | `gpt-6.3-astra` | `persistent` | MaxBI line 5 uses the evidence set and the complement cut. The singleton exchange in the text tests the candidate itself. |

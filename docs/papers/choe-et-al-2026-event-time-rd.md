@@ -23,7 +23,9 @@ eventual users as specified versions.
 `sharp_assignment` checks the date reorientation and `identification_limits`
 matches the observed limits to the untreated left limit and treated right
 limit. Proposition 1 displays equal left and right limits of each
-potential-outcome mean. Its proof then uses the value at zero.
+potential-outcome mean. The text calls the assumption continuity and the
+proof uses continuity at zero. The discrepancy concerns the displayed
+equalities alone. Continuity at zero also fixes each mean at that point.
 `equal_side_limits_do_not_fix_cutoff_value` keeps both limits and the observed
 mean fixed while changing the untreated mean at zero.
 `latt_identified_one_sided` proves the point contrast when the untreated mean
@@ -78,3 +80,9 @@ lake env lean -DwarningAsError=true FocusedAxioms.lean
 
 The supplement used for the statement comparison has SHA-256
 `42bf7b7d87c8fbe702d5c5f8838788f8047669c3265b0a46efe917f5a488134e`.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AJE kwag243 and Web_Material_kwag243.docx (2026) | Source comparison of Appendix S8, Propositions 1–2 and Lemmas 1–2, and S9.2 | `gpt-6.3-astra` | `persistent` | The supplement hash matches. The two limit equalities omit the value at zero. The proof invokes continuity there. S9.2 reports integer days. |

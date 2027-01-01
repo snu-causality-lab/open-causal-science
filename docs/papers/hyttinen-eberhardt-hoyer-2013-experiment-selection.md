@@ -33,3 +33,9 @@ The results above treat the pair conditions as combinatorial properties of the i
 ## What remains open
 
 Lean does not check the Stirling approximation of $c(n)$ after Eq. (2), the bounds and constructions for limited intervention set sizes in Section 5, or the use of background knowledge in Section 6. The lower bound in Eq. (2) is proved in the analysis package, which depends on Mathlib, and not in the Std library.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JMLR 14 (2013) | Source comparison of Eqs. (1)–(2), Lemmas 8 and 10 and Theorem 11 | `gpt-6.3-astra` | `persistent` | Distinct incidence rows suffice for unordered separation. Ordered separation requires incomparable rows. |

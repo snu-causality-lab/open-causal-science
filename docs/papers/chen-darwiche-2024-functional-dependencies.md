@@ -25,3 +25,4 @@ Reviewed proceedings or journal PDF SHA-256 `3533baa28531e2dc36a9ee4803c320f54e0
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-18 | [NeurIPS 2024 proceedings](https://doi.org/10.52202/079017-2761) | Graph operations and Figures 2–4. Compared Corollary 14’s graph name with Corollary 3 in the journal edition. | `gpt-6.2-sol` | `ultra` | [Graph operations](#graph-operations-and-examples) · [Identification scope](#identification-scope) |
+| 2027-01-01 | NeurIPS 2024 and Entropy 26, 1061 | Source comparison of Theorem 13, Corollary 14 and journal Corollary 3 | `gpt-6.3-astra` | `persistent` | Both corollaries print G in the final tuple despite defining the functional projection G′. The positivity assumption is explicit. |

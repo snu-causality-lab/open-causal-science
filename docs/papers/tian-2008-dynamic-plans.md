@@ -69,3 +69,9 @@ positivity of all 128 observed cells, with total mass one.
   [UAI 2008, Eqs. (42)–(44)](https://raw.githubusercontent.com/mlresearch/r6/main/assets/tian08a/tian08a.pdf#page=8)
 
 [Lean replay and JSON fixture](../cga.md#compare-dynamic-policies-and-transport)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2008, PMLR R6 | Source comparison of Assumption 1, Theorem 1 and Eqs. (15)–(16) | `gpt-6.3-astra` | `persistent` | The atomic kernel on the policy ancestors and outcomes suffices for identification. The statement is directional. |

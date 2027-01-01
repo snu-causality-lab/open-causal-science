@@ -6,7 +6,7 @@ Open Causal Science is a Lean 4 library of formal definitions, proofs, and examp
 
 - [Paper index](docs/paper-checks.md#browse-by-topic) lists the formalizations by topic. Open a paper record to find the theorem, figure, or algorithm it covers.
 - [Foundations](docs/foundations.md) traces how results build on each other. The [notation guides](docs/notation/README.md) match paper symbols to the Lean definitions.
-- [Corrections and counterexamples](docs/paper-checks.md#corrections-and-counterexamples) links the affected statements to their evidence. [Errata reviews](docs/errata.md) describe checks of author-posted revisions.
+- [Corrections and counterexamples](docs/paper-checks.md#corrections-and-counterexamples) links the affected statements to their evidence. [Errata reviews](docs/errata.md) distinguish proposed AI-assisted changes from author corrections.
 - [Causal Graph Algorithms](docs/cga.md) maps operations in the Python and C library to the corresponding Lean results and example comparisons.
 
 ## Try a small example

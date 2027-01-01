@@ -29,3 +29,9 @@ The general twin-graph projection, its inducing-path characterization,
 and CDIS soundness remain open in Lean. The paper conjectures CDIS
 completeness.
 [ICLR 2025, Theorem 3 and following discussion](https://proceedings.iclr.cc/paper_files/paper/2025/file/9edce07129d2ec4c511a8783eb3d81b5-Paper-Conference.pdf#page=9)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | ICLR 2025 | Source comparison of Definition 4, Figure 4 and Theorem 3 | `gpt-6.3-astra` | `persistent` | The projection conditions on the selection node. The text presents CDIS completeness as a conjecture. |

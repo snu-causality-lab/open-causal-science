@@ -19,3 +19,9 @@ For a complete skeleton, [CompleteSkeleton.lean](../../OpenCausalScience/Papers/
 [JoinTreeOrientation.lean](../../OpenCausalScience/Papers/Meek1995/JoinTreeOrientation.lean) formalizes the rooted join-tree construction used in Lemmas 4–5. Bags containing a vertex satisfy running intersection. Ordering vertices by the depth of their first bag makes the earlier neighbors of each vertex appear in its own first bag, so no unshielded collider is introduced. A chosen clique in the root bag can be placed first in a prescribed order.
 
 [ChainComponents.lean](../../OpenCausalScience/Papers/Meek1995/ChainComponents.lean) shows that R1 saturation propagates a fixed parent along an undirected component, given a topological order of the components. It also shows that a collider-free orientation of one component can replace that component in a consistent extension. In this structured setting an open edge has extensions in both directions when a root bag contains its endpoints. Deriving the ordered component structure from arbitrary R1–R3 closure, and orienting chordal components with internal background constraints, remain separate steps.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 1995, arXiv 1302.4972v1 | Source comparison of Figure 1 and Lemma 2 | `gpt-6.3-astra` | `persistent` | Rule application and consistent extension are distinct. Chordality enters the argument for maximal orientation. |

@@ -35,3 +35,4 @@ Both drawings box `V₁` as an O-set member. The causal nodes are `V₂` and `Y`
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [JMLR 21(246)](https://jmlr.org/papers/volume21/20-175/20-175.pdf) | Definitions 1, 4–5, Propositions 6 and 10 and Figure 2B/F. Rechecked the lack of adjustment, the projected arrows and the printed boxes. | `gpt-6.2-sol` | `ultra` | [Figure 2B](#figure-2b) · [Figure 2F](#figure-2f) |
+| 2027-01-01 | JMLR 21(246), 2020 | Source comparison of Figures 2B and 2F, Definition 1 and Propositions 6 and 10 | `gpt-6.3-astra` | `persistent` | Panel B contains Y → X₂. Panel F boxes V₁ and shows extra arrows in the projection. Its adjustment conclusion is separate from these drawing issues. |

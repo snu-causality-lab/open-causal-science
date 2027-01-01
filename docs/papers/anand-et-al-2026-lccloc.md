@@ -103,3 +103,9 @@ From the Open Causal Science repository root, run
 ```sh
 lake build OpenCausalScience.Papers.AnandEtAl2026.SeparatorsAndR1
 ```
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | R-149 (May 2026) and OpenReview SoPlIu3TgX | Source comparison of Definition 2.1, R1 and the order of closure | `gpt-6.3-astra` | `persistent` | R-149 iterates R0–R8 together. The conference text exhausts R0 first. The example tests a local orientation premise. |

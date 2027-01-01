@@ -21,3 +21,4 @@ Reviewed proceedings or journal PDF SHA-256 `01dbf0a167de9a0bb94d2b8752b509da8fb
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-18 | [JSS 99(5)](https://doi.org/10.18637/jss.v099.i05) | Source and derivation review for Table 2 rules 1−, 2+, 4, 5, 6+ and Figure 8. | `gpt-6.2-sol` | `ultra` | [Figure 8](#figure-8) |
+| 2027-01-01 | Journal of Statistical Software 99(5), 2021 | Source comparison of Table 2, Algorithm 2, Theorem 2 and Figure 8 | `gpt-6.3-astra` | `persistent` | The paper gives termination and soundness. The derivation checker covers listed steps and their composition given local validity. |

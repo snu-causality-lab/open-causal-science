@@ -31,3 +31,9 @@ treatment and outcome row.
 The checked formula and witness concern Figure 1. Theorem 1's hardness
 reduction, the general CSI calculus, and the search procedure are outside
 this companion's proof scope.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2019 | Source comparison of Figure 1, §2 and Eq. (1) in §4.2 | `gpt-6.3-astra` | `persistent` | The two labels use opposite levels of A. The second term of the formula averages over the factual treatment. |

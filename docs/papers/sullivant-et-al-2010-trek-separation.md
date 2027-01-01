@@ -19,3 +19,9 @@ zero-length trek boundary when a vertex belongs to both endpoint sets.
 The minimum-cut size and the covariance rank characterization in Theorem 2.8
 remain open here. The [single-factor tetrad companion](silva-et-al-2006-linear-latent-structure.md)
 checks the covariance equality directly in a simple measurement model.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Annals of Statistics 38 (2010) | Source comparison of Definition 2.7 and Proposition 3.5 | `gpt-6.3-astra` | `persistent` | The construction reverses the left copy and links corresponding vertices. It includes treks whose two paths are trivial. |

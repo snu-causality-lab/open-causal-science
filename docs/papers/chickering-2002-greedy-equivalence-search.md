@@ -39,3 +39,9 @@ Lean proves the full graphical transformation with the stated bound `r + 2m`, wh
 ## Eligible parents in Step 8
 
 Figure 2 requires `Y → Z` and chooses a parent `X` of `Z` that is absent from the parents of `Y`. Since a DAG has no self-arrows, that test admits `X = Y`. In the three-vertex example `X → Z ← Y` with target `X → Z → Y` and `X → Y`, the inclusion relation holds and Step 8 is reached. The printed parent test permits the self-insertion `Y → Y`. The eligible tails for this branch are parents of `Z` other than `Y` that are absent from the parents of `Y`. The Appendix A proof and Figure 12 already use distinct vertices for the collider `X → Z ← Y`. [Figure 2](https://www.jmlr.org/papers/volume3/chickering02b/chickering02b.pdf#page=9) · [Appendix A proof and Figure 12](https://www.jmlr.org/papers/volume3/chickering02b/chickering02b.pdf#page=38) · [Lean example](../../OpenCausalScience/Papers/Chickering2002/InsertionAcyclicity.lean)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JMLR 3 (2002) and the author's erratum | Source comparison of Figure 2 step 8 and Appendix C | `gpt-6.3-astra` | `persistent` | The erratum corrects the neighbor test. The separate self-parent issue concerns the printed choice of a parent of Z. |

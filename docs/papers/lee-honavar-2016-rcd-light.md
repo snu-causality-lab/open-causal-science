@@ -17,3 +17,9 @@ The maximal-pivot bound uses `pivots(Q,Q)` where the appendix used `pivots(rever
 [Algorithm1.lean](../../OpenCausalScience/Papers/LeeHonavar2016RCDLight/Algorithm1.lean) proves Theorem 1 in `RCDLight.Learning.algorithm1_sound`. For acyclic, well-typed dependencies within the supplied hop bound, the learner recovers the exact undirected dependency pairs, retains all true directions among its alternatives, and every direction it asserts is sound. The theorem assumes an exact ground d-separation oracle and sound background information. It proves closure under the four class orientation rules and treats the inference at line 19 as strict class ancestry.
 
 [FullAdjacency.lean](../../OpenCausalScience/Papers/LeeHonavar2016RCDLight/FullAdjacency.lean) proves the well-typed case of Lemma 1. [GroundOracle.lean](../../OpenCausalScience/Papers/LeeHonavar2016RCDLight/GroundOracle.lean) proves the canonical parent separator used by the learner. [OrientationWitness.lean](../../OpenCausalScience/Papers/LeeHonavar2016RCDLight/OrientationWitness.lean) proves the representative case of Lemma 2 used in Algorithm 1. These files cover oracle soundness and closure. Noncanonical instances of Lemma 2, maximal orientation, comparison with RCD, and empirical performance are outside the verified scope.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AAAI 2016 and proposed appendix of 2026-11-27 | Source comparison of Maximal pivots and Lemma 5 | `gpt-6.3-astra` | `persistent` | The corrected arguments and unequal-pivot index belong to the unofficial appendix. Its status is already explicit. |

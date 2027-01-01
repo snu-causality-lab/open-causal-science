@@ -23,3 +23,4 @@ Reviewed main paper SHA-256 `80494e93d9f7032339130a833b81ff5d425e59026848018bd1d
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-18 | [NeurIPS 2019 main paper and supplement](https://proceedings.neurips.cc/paper_files/paper/2019/hash/2a845d4d23b883acb632fefd814e175f-Abstract.html) | Theorem 5.1 and Figure 2(b) without known coefficients, and the Appendix A.4 and auxiliary-graph notation comparisons. | `gpt-6.2-sol` | `ultra` | [Figure 2(b)](#figure-2b-and-the-covariance-ratio) · [Notation](#published-notation-and-remaining-proof-scope) |
+| 2027-01-01 | NeurIPS 2019, article and supplement | Source comparison of Theorem 5.1 and Appendix A.4, p. 10 | `gpt-6.3-astra` | `persistent` | The main theorem requires one more source than target. The repeated statement in A.4 prints one fewer. |

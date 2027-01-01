@@ -10,7 +10,7 @@
 
 ## Proxy recovery in a supported stratum
 
-[ConditionalRecovery.lean](../../OpenCausalScience/Papers/MohanPearl2018/ConditionalRecovery.lean) formalizes the deterministic proxy in Equation (1). A recorded value agrees with the underlying value on the observed response event, denoted by `R = 0` in the paper. `proxy_conditional_recovers_target` proves equality between the manifest and target conditionals given the separation-induced independence and nonzero stratum masses. The graph in Figure 1(a) gives this separation after conditioning on `Y`. The replay recovers the joint masses `1/3` and `1/6` for the two values of `X` in each `Y` stratum. [Figure 1(a), Example 1 and Tables 1–2](https://proceedings.mlr.press/v72/mohan18a/mohan18a.pdf#page=3)
+[ConditionalRecovery.lean](../../OpenCausalScience/Papers/MohanPearl2018/ConditionalRecovery.lean) formalizes the deterministic proxy in Equation (1). A recorded value agrees with the underlying value on the observed response event, denoted by `R = 0` in the paper. `proxy_conditional_recovers_target` proves equality between the manifest and target conditionals given the separation-induced independence and nonzero stratum masses. The graph in Figure 1(a) gives this separation after conditioning on `Y`. The replay recovers the joint masses `1/3` and `1/6` for the two values of `X` in each `Y` stratum. [Figure 1(a)](https://proceedings.mlr.press/v72/mohan18a/mohan18a.pdf#page=2) · [Example 1 and Tables 1–2](https://proceedings.mlr.press/v72/mohan18a/mohan18a.pdf#page=3)
 
 ## Conditioning on the response collider
 
@@ -35,3 +35,9 @@ observed incomplete-case rows. Lean verifies that the manifest
 recovers the joint cell in both models and that no function of just
 the complete-case masses gives that joint cell in both. This example
 shows the role of the information retained outside the selected sample.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | PGM 2018, PMLR 72 | Source comparison of Example 2, pp. 287–288 | `gpt-6.3-astra` | `persistent` | The text conditions on the response collider. The recovery calculation uses the different conditional independence identified in the record. |

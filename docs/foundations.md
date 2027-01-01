@@ -69,6 +69,10 @@ combines pattern-specific identification formulas using their population weights
 
 4. **Permutation-based discovery.** A shared [ordered Markov result](../OpenCausalScience/Discovery/OrderedMarkov.lean) derives the global Markov property of the order DAG from a graphoid and the singleton CI oracle. The [sparsest permutation companion](papers/raskutti-uhler-2018-sparsest-permutations.md) proves exhaustive oracle recovery under the sparsest Markov representation condition. The [GRaSP companion](papers/lam-et-al-2022-grasp.md) connects the inclusion transformation to covered tuck paths and MEC recovery. The [BOSS companion](papers/andrews-et-al-2023-boss.md) proves the population projection guarantee and connects it to backward equivalence search. Both greedy recovery proofs use the checked [Chickering transformation](papers/chickering-2002-greedy-equivalence-search.md#the-inclusion-transformation).
 
+The [SNAP companion](papers/schubert-claassen-magliacane-2025-snap.md) shows
+when an induced subgraph preserves the adjacencies and orientations of
+a CPDAG.
+
 ## Latent variables, selection, and FCI
 
 1. **Ancestral graphs and MAG equivalence.** Extend path separation to m-separation. Start by checking one inducing-path or marginalization example, then introduce maximal ancestral graphs (MAGs) and the characterization by adjacencies and colliders with order. Ancestral graphs representing selection can include undirected edges. State the allowed edge types for each example. [Richardson and Spirtes, 2002](https://www.cmu.edu/dietrich/philosophy/docs/spirtes/annals2002.pdf) · [Ali, Richardson, and Spirtes, 2009, Theorem 3.7](https://www.cmu.edu/dietrich/philosophy/docs/spirtes/AOS626.pdf)
@@ -76,16 +80,26 @@ combines pattern-specific identification formulas using their population weights
 
    The [minimal-independence companion](papers/claassen-heskes-2011-logical-causal-discovery.md) proves Lemma 2 of Claassen and Heskes, which reads causal and non-causal relations off minimal (in)dependencies in DAGs with selection nodes. For minimal separating sets it gives the separator ancestry that the [FCI+ closure](papers/claassen-et-al-2013-fci-plus.md) takes as a premise. The completeness of their LoCI algorithm rests on the completeness of augmented FCI, which is not formalized.
 
+The [FCI+ companion](papers/claassen-et-al-2013-fci-plus.md) proves the
+closure construction for recorded separating sets and checks a graph
+where a separator must reach outside both endpoint neighborhoods.
+
+The [GPS companion](papers/claassen-bucur-2022-greedy-pag-search.md)
+checks the ordered-triple recurrence and its published MAG example.
+
 ### Feedback and contexts
 
 The [cyclic FCI companion](papers/mooij-claassen-2020-cyclic-fci.md)
 checks the σ-separation walk search and the published acyclification example.
 Its [acyclic equality theorem](papers/mooij-claassen-2020-cyclic-fci.md#the-acyclic-equality)
 gives the conditions for agreement with ordinary separation.
+
+The [cyclic directed-graph equivalence companion](papers/claassen-mooij-2023-cyclic-equivalence.md) uses ordinary d-separation and checks CMAG edge insertions, the search for u-structure entries and facts from Figures 1–3 of the corrected edition. The general characterization and CPAG construction are separate proof obligations.
+
 The [Joint Causal Inference companion](papers/mooij-magliacane-claassen-2020-joint-causal-inference.md)
-uses that walk criterion for the three-variable LCD graph classification
+uses the σ-separation walk criterion for the three-variable LCD graph classification
 and proves the corresponding intervention formula under a finite
-factorization premise. The [domain-pivot companion](papers/boeken-et-al-2024-domain-pivot.md)
+factorization premise. Its [direct intervention targets](papers/mooij-magliacane-claassen-2020-joint-causal-inference.md#direct-intervention-targets) section checks the Proposition 42 readouts under their graphical premises. The [domain-pivot companion](papers/boeken-et-al-2024-domain-pivot.md)
 checks transport between intervention domains when the conditional mean
 is invariant within a supported pivot cell.
 
@@ -93,14 +107,6 @@ The [cyclic causal calculus companion](papers/forre-mooij-2020-cyclic-causal-cal
 checks the selected-population adjustment example and computes
 consolidated districts as reachability through bidirected edges and
 strongly connected components.
-
-The [FCI+ companion](papers/claassen-et-al-2013-fci-plus.md) proves the
-closure construction for recorded separating sets and checks a graph
-where a separator must reach outside both endpoint neighborhoods. The
-[SNAP companion](papers/schubert-claassen-magliacane-2025-snap.md) shows
-when an induced subgraph preserves the adjacencies and orientations of
-a CPDAG. The [GPS companion](papers/claassen-bucur-2022-greedy-pag-search.md)
-checks the ordered-triple recurrence and its published MAG example.
 
 ## Experiment design and interventional equivalence
 

@@ -27,3 +27,9 @@ an entire conditional probability row.
 The statement concerns local rows. The converse construction in Theorem 3.3,
 the syntactic occurrence criterion in Proposition 3.4, and graph-wide
 CSI-separation soundness in Theorem 2.4 remain separate proof targets.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 1996 | Source comparison of §3.1, Theorems 3.2–3.3 and Proposition 3.4 | `gpt-6.3-astra` | `persistent` | Absence of a test on all consistent paths suffices for vacuity. The tree criterion concerns what the structure forces. |

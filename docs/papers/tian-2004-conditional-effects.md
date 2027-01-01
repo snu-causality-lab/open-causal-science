@@ -17,8 +17,11 @@ to include the members of `S` and their directed parents. [UAI 2004, §3](https:
 
 [`phase_four_fails_iff_idc_joint_fails`](../../OpenCausalScience/Papers/Tian2004/ExactConditionalDecision.lean)
 proves that Tian returns `FAIL` exactly when the joint query after
-IDC's Rule 2 exchanges has a nonintrinsic district in its ancestral
-graph. The result holds for every exhausted exchange sequence on a
+IDC's Rule 2 exchanges fails. This query targets the original outcomes
+and the remaining evidence under intervention on the updated treatment
+set. Find the query districts in the ancestral subgraph after deleting
+those treatments, then test each district for intrinsicness in the
+original ADMG. The result holds for every exhausted exchange sequence on a
 finite acyclic directed mixed graph, including bows. The treatment,
 outcome, and evidence sets are pairwise disjoint. The Lean statement
 supplies a topological rank for the directed edges and excludes
@@ -79,11 +82,13 @@ python3 replay/compare-tian-idc.py --smoke
 python3 replay/compare-tian-idc.py --sample-five 256 --cga
 ```
 
-The first command is a bounded smoke check. The second reproduces the
-table when the CGA wheel is installed.
+The smoke run checks four fixtures and 28 two-vertex queries. The full
+run reproduces both rows using the CGA wheel installed in the Python
+environment. It checks failure decisions and Rule 2 separation tests.
 
 ## Review history
 
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-19 | [UAI 2004, arXiv:1207.4161v1](https://arxiv.org/abs/1207.4161v1) | Section 3, Figure 2 and Equations (8), (17)–(18) and (21). Checked the closed-parent convention and compared two positive finite models over all eight conditional probability cells, including both outcome values in each of four treatment/evidence strata. | `gpt-6.2-sol` | `ultra` | [Finite comparison](#independent-finite-comparison) |
+| 2026-12-19 | [UAI 2004, arXiv:1207.4161v1](https://arxiv.org/abs/1207.4161v1) | Section 3, Figure 2 and Equations (8), (17)–(18) and (21). Checked the closed-parent convention. The independent review recorded a comparison of eight conditional probability cells across two positive models, covering both outcome values in each of four treatment/evidence strata. | `gpt-6.2-sol` | `ultra` | The two models and their output were not retained. [Source derivation of Eq. (21)](https://arxiv.org/pdf/1207.4161v1#page=5) · [Separate graph replay](#independent-finite-comparison) |
+| 2027-01-01 | UAI 2004 and R-329 Appendum (2007) | Source comparison of §3 and Figure 3, Phases 1–4 | `gpt-6.3-astra` | `persistent` | Here Pa(S) includes S itself. The failure test uses the arguments of the enlarged collection of unresolved factors. The Appendum withdraws the earlier unsoundness claim. |

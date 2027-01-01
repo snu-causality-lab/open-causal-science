@@ -17,3 +17,4 @@ The proof covers the graph construction and separation criterion. Equivalence wi
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [arXiv:2004.10521v3](https://arxiv.org/abs/2004.10521v3) | Definition 6, Lemmas 3 and 6, Theorem 2, Algorithms 1–3 and Figures 1–5. Independent paths and cuts reproduce the graphical choices, with Figure 5 instantiated at $K=4$. | `gpt-6.2-sol` | `ultra` | [Paper record](smucler-et-al-2022-adjustment-efficiency-graph.md) |
+| 2027-01-01 | Biometrika 109 (2022), arXiv 2004.10521v3 | Source comparison of Definition 6 and Lemma 3 | `gpt-6.3-astra` | `persistent` | The reduction joins the policy covariates to both endpoints. The separation comparison conditions on a set containing those covariates. |

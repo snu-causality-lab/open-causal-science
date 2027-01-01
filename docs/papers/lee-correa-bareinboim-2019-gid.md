@@ -39,3 +39,4 @@ follows Kivva et al.'s exact-source criterion.
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [UAI 2019 proceedings and July 2022 R-46/R-46e](https://proceedings.mlr.press/v115/lee20b.html) | Figure 2 prose, caption and positive finite witnesses, and the supplied-law positivity and construction changes in R-46e. | `gpt-6.2-sol` | `ultra` | [The July 2022 erratum](#the-july-2022-erratum) |
+| 2027-01-01 | UAI 2019, PMLR 115 and R-46e (July 2022) | Source comparison of Definition 4 and Appendix A | `gpt-6.3-astra` | `persistent` | The erratum states positivity for supplied distributions and revises structural equations. Later positive-model gID uses its own domain. |

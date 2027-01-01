@@ -50,3 +50,4 @@ The ICML 2019 proceedings PDF has SHA-256
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [ICML 2019 proceedings and R-42](https://proceedings.mlr.press/v97/jaber19a.html) | Proposition 2, Figure 2 and Equation (14). Compared the possible-child rule with R-86, and reconstructed 128 binary cells for each of the two printed representatives. | `gpt-6.2-sol` | `ultra` | [Paper record](jaber-zhang-bareinboim-2019-idp.md) |
+| 2027-01-01 | ICML 2019, PMLR 97 | Source comparison of Figure 2, Algorithm 1 and Corollary 1 | `gpt-6.3-astra` | `persistent` | The illustrated joint query is decomposed before the bucket removals. A single successful trace does not certify general completeness. |

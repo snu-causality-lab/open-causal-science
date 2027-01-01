@@ -17,7 +17,7 @@ version from the second author's site, with the PDF's page numbering.
 [Definition 5 and Proposition 1](https://faculty.sites.iastate.edu/jtian/files/inline-files/ecml-19-cmr.pdf#page=7) ·
 [Definition 6 and Theorem 1](https://faculty.sites.iastate.edu/jtian/files/inline-files/ecml-19-cmr.pdf#page=8) ·
 [Definition 8 and Proposition 2](https://faculty.sites.iastate.edu/jtian/files/inline-files/ecml-19-cmr.pdf#page=10) ·
-[Algorithm 1 and Proposition 3](https://faculty.sites.iastate.edu/jtian/files/inline-files/ecml-19-cmr.pdf#page=11) ·
+[Algorithm 1](https://faculty.sites.iastate.edu/jtian/files/inline-files/ecml-19-cmr.pdf#page=11) · [Proposition 3](https://faculty.sites.iastate.edu/jtian/files/inline-files/ecml-19-cmr.pdf#page=10) ·
 [Theorem 2](https://faculty.sites.iastate.edu/jtian/files/inline-files/ecml-19-cmr.pdf#page=12)
 
 ## The m-adjustment criterion
@@ -116,3 +116,9 @@ Theorems 4–5, and the ms-adjustment criterion of Section 5 (Definitions 10–1
 and Theorem 6) are not examined. Related records:
 [Perković et al. (2018)](perkovic-et-al-2018-dag-adjustment.md) ·
 [Mohan, Pearl and Tian (2013)](mohan-et-al-2013-missing-data.md)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | ECML PKDD 2019, author PDF | Source comparison of Definitions 5–8, Algorithm 1 and Theorem 2 | `gpt-6.3-astra` | `persistent` | **Corrected.** The enumeration claim requires finding the valid empty set as well. The isolated-indicator example concerns this completeness direction. Proposition 3 precedes Algorithm 1 on PDF p. 10. |

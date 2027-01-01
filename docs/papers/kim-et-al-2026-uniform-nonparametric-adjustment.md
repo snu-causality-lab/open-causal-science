@@ -79,3 +79,9 @@ lake env lean FocusedAxioms.lean
 [cuts]: ../../analysis/OpenCausalScienceAnalysis/Papers/KimEtAl2026UniformAdjustment/Support/Adjustment/Joint/HiddenTerminalCuts.lean
 [count]: ../../analysis/OpenCausalScienceAnalysis/Papers/KimEtAl2026UniformAdjustment/Adjustment/HiddenCutCount.lean
 [roots]: ../../analysis/OpenCausalScienceAnalysis/Papers/KimEtAl2026UniformAdjustment/Adjustment/HiddenRootReduction.lean
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | arXiv 2612.33308v1 | Source comparison of Theorems 1, 2 and 4 and the hidden-cut construction | `gpt-6.3-astra` | `persistent` | The criterion is stated for a fixed nonzero contrast under the paper's model. The record distinguishes graph and statistical premises. |

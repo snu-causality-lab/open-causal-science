@@ -15,3 +15,4 @@ The Lean module proves that full-graph component labels exist and uses them as i
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [UAI 2020 proceedings and supplement](https://proceedings.mlr.press/v124/perkovic20a.html) | Definition 3.3, Algorithm 1, Lemma 3.5 and Figure 4(a). Checked that the full-graph path through $V_1$ preserves the first bucket on intersection. | `gpt-6.2-sol` | `ultra` | [Paper record](perkovic-2020-partial-causal-order.md) |
+| 2027-01-01 | UAI 2020, PMLR 124 and supplement | Source comparison of Definition 3.3, Algorithm 1 and Lemmas 3.5, C.1–C.2 | `gpt-6.3-astra` | `persistent` | Sink removal uses full-graph components before intersection with the query. A connecting path can leave the query set. |

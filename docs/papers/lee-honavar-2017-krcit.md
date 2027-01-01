@@ -60,3 +60,9 @@ Within a stratum, a common conditional row law together with conditional
 joint independence gives the sampling factorization. The counterexample
 concerns the sampling argument. Calibration and empirical performance of
 the kernel test are separate questions.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2017, PMLR R15 | Source comparison of §4.3, Conditions 4–5 and Algorithm 1 | `gpt-6.3-astra` | `persistent` | Pairwise independence in the displayed conditions need not give joint independence. The witness concerns the row assumption. |

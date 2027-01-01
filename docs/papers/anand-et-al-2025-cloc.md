@@ -88,3 +88,9 @@ From the Open Causal Science repository root, run
 ```sh
 lake build OpenCausalScience.Papers.AnandEtAl2025.OrientationExamples
 ```
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2025 | Source comparison of Definitions 2 and 6, rules R0 and R5, Algorithms 2–3 | `gpt-6.3-astra` | `persistent` | The child condition belongs to the definition. A global dependence test alone does not check it. The examples concern the specified separator. |

@@ -22,7 +22,7 @@ $$
 X=(A+D)/4+\varepsilon_X,\qquad B=A/2+C+\varepsilon_B,\qquad Y=2X+C+\varepsilon_Y.
 $$
 
-The proper noncausal path $X\leftarrow A\to B\leftarrow C\to Y$ is blocked at $B$ with empty conditioning and at $A$ given $\{A,B,D\}$, so both adjustment sets are valid. For the empty set, the residual variance of $Y$ given $X$ is $2$ and the variance of $X$ is $9/8$. For $\{A,B,D\}$, the residual variance of $X$ is $1$. With $A$ known, $B-A/2=C+\varepsilon_B$ leaves residual variance $1/2$ for $C$, hence $3/2$ for $Y$ given $X,A,B,D$. Equation (3) thus gives $16/9$ for the empty set and $3/2$ for $\{A,B,D\}$. [Variance formula and Figure 2b](https://arxiv.org/pdf/1907.02435v2#page=7)
+The proper noncausal path $X\leftarrow A\to B\leftarrow C\to Y$ is blocked at $B$ with empty conditioning and at $A$ given $\{A,B,D\}$, so both adjustment sets are valid. For the empty set, the residual variance of $Y$ given $X$ is $2$ and the variance of $X$ is $9/8$. For $\{A,B,D\}$, the residual variance of $X$ is $1$. With $A$ known, $B-A/2=C+\varepsilon_B$ leaves residual variance $1/2$ for $C$, hence $3/2$ for $Y$ given $X,A,B,D$. Equation (3) thus gives $16/9$ for the empty set and $3/2$ for $\{A,B,D\}$. [Variance formula](https://arxiv.org/pdf/1907.02435v2#page=7) · [Figure 2b](https://arxiv.org/pdf/1907.02435v2#page=8)
 
 Algorithm 1 prunes $\{A,B,D\}$ to $\{A,B\}$ by testing $Y\perp D\mid X,A,B$. It prunes $\{A\}$, $\{D\}$ and $\{A,D\}$ to the empty set by the corresponding outcome-separation tests. [arXiv:1907.02435v2, Algorithm 1 and Example 3.11](https://arxiv.org/pdf/1907.02435v2#page=11)
 
@@ -31,3 +31,4 @@ Algorithm 1 prunes $\{A,B,D\}$ to $\{A,B\}$ by testing $Y\perp D\mid X,A,B$. It 
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [arXiv:1907.02435v2 and JRSS B 84(2)](https://arxiv.org/abs/1907.02435v2) | Definition 3.12, Theorems 3.9 and 3.13, Algorithm 1, Figure 2(b) and Table 2. Recomputed 12 variances and checked the pruning example against journal Example 5. | `gpt-6.2-sol` | `ultra` | [Paper record](henckel-et-al-2022-dag-o-set.md) |
+| 2027-01-01 | arXiv 1907.02435v2 and JRSS B 84 | Source comparison of Example 3.11 and journal Example 5 | `gpt-6.3-astra` | `persistent` | Both versions discuss the variance ordering. The displayed B←C→Y path survives conditioning on X. The coefficient change belongs to the companion. |

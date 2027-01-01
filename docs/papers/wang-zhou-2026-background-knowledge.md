@@ -28,3 +28,9 @@ The hypotheses require agreement, constructive completion, both realizations of 
 [Hypergraph](../../OpenCausalScience/Papers/WangZhou2026/Hypergraph.lean) proves the two-colorability equivalence for padding in `lemma13` and the independent-cover characterization in `independentCover_iff`. Under `LocalFacts` and `Changes`, `lemma15` and `theorem1` give a consistent witness and equate a possible remote arrowhead with two-colorability and a forced tail with its negation.
 
 The marks and transformations are abstract. The hypotheses require the local implications, collider exclusions, ancestry and separation constraints, and the operations that realize the independent sets and change the two sinks. Instantiating these assumptions on the constructed MAGs, proving the reduction runs in polynomial time and deriving the complexity classes remain open. The singleton identification guarantees of Theorem 4 are also outside these checks.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | arXiv 2612.24476v1, 15 December 2026 | Source comparison of the endpoint algorithm and Appendix D.4 | `gpt-6.3-astra` | `persistent` | The tail-only conclusion uses compatible requests and terminal conditions. The conditional Lean results preserve the transformation and completion hypotheses. |

@@ -35,3 +35,9 @@ blocking of a cross-arm fork by conditioning on $F$.
 The cross-regime invariances of Proposition 3.2 and Proposition
 4.4(2), the general equivalence characterization, and learner
 soundness in Theorem 6.3 remain separate from this check.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2025 | Source comparison of Definition 4.3, Proposition 4.4 and Figure 1(c) | `gpt-6.3-astra` | `persistent` | The pair construction cuts each arm at its own targets and connects the indicator to the symmetric difference in both copies. |

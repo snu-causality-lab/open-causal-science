@@ -15,7 +15,9 @@ The supplement PDF has SHA-256
 ## The ordered triples in Figure 1
 
 Definition 2 starts with unshielded triples, then uses earlier collider and
-noncollider triples to derive new orders. In Figure 1, the collider
+noncollider triples to derive new orders. Figure 1 has directed edges
+`A → B`, `B → E`, and `C → E`, and bidirected edges `B ↔ C`,
+`C ↔ D`, and `D ↔ E`. The collider
 `A–B–C` and the noncollider `A–B–E` supply order 1 for `B–C–E`. That
 noncollider and the collider `B–C–D` then supply order 2 for `C–D–E`.
 [Definition 2, Figure 1, and Table 1, p. 445](https://proceedings.mlr.press/v180/claassen22a/claassen22a.pdf#page=3)
@@ -44,12 +46,13 @@ The main text of R4′ allows `U *→ Y`, while the supplement's statement
 requires `U o→ Y`. Figure 1 separates the two versions. Definition 4 and
 Table 1 already put a head at `D` on `D ↔ E` in the core PAG. R1 orients
 `B → E`, and R2 fixes the heads at `E` on `C → E` and at `D` on
-`C ↔ D`. The remaining circle, at `A`, has no incoming head that
-could trigger R1–R3. The vertices `B,C` are now in one bidirected district
-in the graph induced by the parents of `E`. Use `X=A`, `Z=B`, `Y=E`,
-`U=D`, and `Z′=C`. The main-text rule asks for `D → E` although the
-source MAG and the core PAG both have a head at `D`. The supplement's
-circle condition excludes this application.
+`C ↔ D`. The resulting marks are those of the Figure 1 MAG except
+for `A o→ B`. The circle at `A` has no incoming head to trigger R1–R3.
+The path `A o→ B ↔ C ↔ D ↔ E` supplies the trigger with `A,E`
+nonadjacent and `B,C` in one bidirected district of the graph induced
+by the parents of `E`. With `X=A`, `Z=B`, `Y=E`, `U=D`, and
+`Z′=C`, the printed rule asks for a tail at `D` on `D ↔ E`.
+The supplement requires `D o→ E`, so the arrowhead at `D` remains.
 [Proceedings, p. 446](https://proceedings.mlr.press/v180/claassen22a/claassen22a.pdf#page=4)
 · [Supplement, Lemma 1 of its subsection on R4′](https://proceedings.mlr.press/v180/claassen22a/claassen22a-supp.pdf#page=2)
 
@@ -70,8 +73,23 @@ in Lemma 4 remain separate. The baseline neighbor operators and the
 greedy score search are also separate targets.
 [Algorithms 1–3 and Section 4.1, pp. 446–448](https://proceedings.mlr.press/v180/claassen22a/claassen22a.pdf#page=4)
 
+Build the ordered closure and the rule witness from the Open Causal
+Science checkout. From the Causal Graph Algorithms checkout, run
+`test_gps_table_one`. The test checks the literal Table 1 triples
+and compares `gps_completed_pag` with `ClosedPAG.from_mag` on Figure 1.
+
+```sh
+lake build +OpenCausalScience.Papers.ClaassenBucur2022.OrderedClosure \
+  +OpenCausalScience.Papers.ClaassenBucur2022.R4Prime
+```
+
+```sh
+python -m pytest tests/python/test_greedy_pag_search.py::test_gps_table_one
+```
+
 ## Review history
 
 | Reviewed (YYYY-MM-DD) | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-31 | UAI 2022 proceedings and supplement, with the authors' MATLAB R4′ routine | Definition 2 closure and Figure 1/Table 1. Compared and verified the endpoint restriction in R4′, with a separate district example. | not recorded | not recorded | OrderedClosure.lean and R4Prime.lean |
+| 2027-01-01 | UAI 2022, paper and supplement | Source comparison of Figure 1 and Algorithm 2, R4′ | `gpt-6.3-astra` | `persistent` | The main rule admits an arrowhead where the supplement requires a circle. The two versions differ on the indicated edge. |

@@ -5,7 +5,9 @@
 
 [Paper index](../paper-checks.md)
 
-> **Author correction** · [Definition 7, forbidden descendants](#the-stagewise-forbidden-set) · The revised stagewise graph admits an adjustment on the example chain that the published definition excludes.
+> **Proposed AI correction** · [Definition 7, forbidden descendants](#the-stagewise-forbidden-set) · The revised stagewise graph admits an adjustment on the example chain that the published definition excludes.
+
+The [proposed revision](https://www.sanghacklee.me/ai-corrected/SAC_AI_corrected_2026-10-25.pdf) is unofficial. The [publications page](https://www.sanghacklee.me/publications/) lists author review as pending.
 
 ## The stagewise forbidden set
 
@@ -20,3 +22,4 @@ The public [minSAC implementation at `a6d726e`](https://github.com/snu-causality
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [NeurIPS 2024 proceedings and author correction dated 2026-10-25](https://doi.org/10.52202/079017-0624) | Definition 7, Equation (11), Algorithm 1, Definition 9 and Lemma S.2. Checked the future-clamped chain, the corrected one-treatment example and the staged proof premises. | `gpt-6.2-sol` | `ultra` | [Paper record](jung-park-lee-2024-sequential-adjustment.md) |
+| 2027-01-01 | NeurIPS 2024 and 2026-10-25 proposal | Source comparison of Definition 7 and the four-node chain | `gpt-6.3-astra` | `persistent` | **Corrected.** The modified forbidden set is in an unofficial AI-assisted proposal awaiting author review. The two versions differ on Z. |

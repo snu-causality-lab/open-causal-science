@@ -11,3 +11,9 @@ Theorem 2.1 characterizes equivalent maximal ancestral graphs (MAGs) by their sk
 - `minimal_path_transfer_of_collider_paths` reduces invariance of minimality to collider-path transfer in both directions. A shorter path in the second graph would have a minimal collider subsequence that transfers back. [MinimalColliderPaths.lean](../../OpenCausalScience/Papers/ZhaoEtAl2005/MinimalColliderPaths.lean)
 
 The remaining necessity step constructs and orders discriminating prefixes for the shielded triples on a minimal collider path. Sufficiency and Theorem 3.2's characterization of MAGs admitting an equivalent DAG remain separate. The [local background knowledge companion](wang-qin-zhou-2023-local-background-knowledge.md) still assumes its initial PAG display condition.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Science in China Series A 48 (2005) | Source comparison of Theorem 2.1 | `gpt-6.3-astra` | `persistent` | The equivalence statement requires the same skeleton and minimal collider paths in maximal ancestral graphs. |

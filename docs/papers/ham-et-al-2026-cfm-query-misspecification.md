@@ -58,3 +58,9 @@ zero-weight query.
 finite causal models with identical observational records and different
 intervention laws. A common prediction has positive average KL on the two
 targets.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | OpenReview HZ2mgJ8OJs | Source comparison of Proposition 5.1, §6 and Appendix B | `gpt-6.3-astra` | `persistent` | The contrast decomposition and the query assumptions concern the stated structural model. The training setup is separate. |

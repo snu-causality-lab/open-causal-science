@@ -29,3 +29,9 @@ every target set. `bidirected_joins_incomparable` proves that a projected
 bidirected edge joins vertices incomparable in the retained ancestor
 relation. Equality of augmented ancestral graphs, and thus maximality
 and full m-separation preservation, remain open.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2020, PMLR 124 | Source comparison of Algorithm 2 and Figure 2(i) | `gpt-6.3-astra` | `persistent` | Singleton heads provide the directed part and two-vertex heads the bidirected part. Ancestor preservation alone does not give the full equivalence result. |

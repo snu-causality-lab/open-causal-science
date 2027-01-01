@@ -44,3 +44,9 @@ determined when the cut reveals additional edge directions.
 
 The graph decomposition in Lemma 2 and the general dynamic-programming
 recurrence in Proposition 2 remain open in Lean.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | ICML 2020 | Source comparison of §5.2 and Algorithm 4, lines 2–20 | `gpt-6.3-astra` | `persistent` | The header names one target. The loop selects a subset, and line 19 calls LazyIter on G. The empty-target case is an implementation choice. |

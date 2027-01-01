@@ -63,3 +63,9 @@ models agree on both observed laws and both source $X$-arm tables.
 $do(X=1)$. Source trials setting both $X$ and $Z$ can distinguish the models.
 
 [Lean replay and JSON fixture](../cga.md#compare-dynamic-policies-and-transport)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Statistical Science 29 (2014), UCLA R-400 reprint | Source comparison of Eq. (3.1), Figure 4(a), Theorem 2 and Corollary 1 | `gpt-6.3-astra` | `persistent` | The transport formula weights source conditional effects by the target distribution of the observed pretreatment covariates. |

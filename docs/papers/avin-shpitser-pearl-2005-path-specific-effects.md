@@ -37,4 +37,10 @@ experimental identification in Markovian models. The Lean companion
 checks the two-model construction in Theorem 3. The [recanting
 district companion](shpitser-2013-longitudinal-mediation.md) covers the
 graphical criterion for the later extension with hidden confounding.
-[IJCAI 2005, Theorems 4–5](https://ftp.cs.ucla.edu/pub/stat_ser/r321-ijcai05.pdf#page=6)
+[IJCAI 2005, Theorem 4](https://ftp.cs.ucla.edu/pub/stat_ser/r321-ijcai05.pdf#page=6) · [Theorem 5](https://ftp.cs.ucla.edu/pub/stat_ser/r321-ijcai05.pdf#page=7)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | IJCAI 2005 | Source comparison of Figure 5(a), Lemma 2 and Theorems 3–5 | `gpt-6.3-astra` | `persistent` | The two-model example concerns experimental nonidentifiability. The later recanting-district result is a separate extension. |

@@ -82,3 +82,9 @@ the tested edge, asks for bounded possibly m-connecting paths, and tries
 the first unused noncollider on each eligible path. The score replay
 uses no separator-search completeness premise.
 [R separator routine](https://github.com/adele/dcFCI/blob/a27c495acc28810a1e8e95878d535d90f82faaaf/R/dcFCI.R#L82-L149)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | TPAMI 48(10), accepted manuscript, arXiv 2505.06542v1 and code a27c495 | Source comparison of Definition 2, Example 1, Figure 2 and R score functions | `gpt-6.3-astra` | `persistent` | The accepted text prints 0.413. Its displayed inputs 0.388 and 0.198 imply 0.414 when taken as exact decimals. The comparison handles an empty list separately. |

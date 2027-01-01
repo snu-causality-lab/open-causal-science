@@ -30,3 +30,9 @@ The replay at OCS `42edd38` and CGA `61cc073` matched all 2,859
 class-and-treatment-set queries. In 205 queries, the untouched
 components contributed a factor greater than one. The Figure 2
 joint and single-treatment counts also matched.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Ann. Statist. 45 (2017) and arXiv 1407.2451v3 | Source comparison of Algorithm 5.1, Theorem 5.1 and Example 3 | `gpt-6.3-astra` | `persistent` | Relative multiplicities and the set of valid parent tuples are distinct conclusions. The joint choices must agree inside a component. |

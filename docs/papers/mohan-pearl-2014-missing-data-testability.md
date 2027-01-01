@@ -22,3 +22,9 @@ set. This restriction preserves the existence of a comparison variable.
 If a candidate indicator is needed to reveal a true variable in the
 right set, that true variable is itself a candidate. The Lean result
 uses the disjoint roles of substantive variables and response indicators.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AISTATS 2014 | Source comparison of Theorems 1 and 3 and Table 2 | `gpt-6.3-astra` | `persistent` | The binary test concerns compatibility of a manifest distribution with independence. It is separate from complete recovery. |

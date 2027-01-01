@@ -22,4 +22,10 @@ Definition 5 describes the hull as a union of hedges, while Definition 2 require
 
 ## Running example
 
-[Figures2And3.lean](../../OpenCausalScience/Papers/AkbariEtAl2025/Figures2And3.lean) transcribes Figure 2(a). `figure2_ancestors` checks that removing `x` leaves the ancestors of `{s₁,s₂}` equal to `{v₁,v₂,s₁,s₂}`. For the `Q[{s₁,s₂}]` example, `figure3_hedges` checks the two depicted hedges and `figure3_hitting_iff_v2` proves that every hitting set contains `v₂`. `figure3_singleton_optimum` proves that `{v₂}` is optimal for any cost monotone under inclusion, which includes the paper’s additive nonnegative intervention costs. After deleting `v₂`, `figure3_empty_union_case` checks the empty-union case on the same graph. [Figures 2–3](https://jmlr.org/papers/volume26/22-1516/22-1516.pdf#page=5) · [Lemma 3 example](https://jmlr.org/papers/volume26/22-1516/22-1516.pdf#page=9)
+[Figures2And3.lean](../../OpenCausalScience/Papers/AkbariEtAl2025/Figures2And3.lean) transcribes Figure 2(a). `figure2_ancestors` checks that removing `x` leaves the ancestors of `{s₁,s₂}` equal to `{v₁,v₂,s₁,s₂}`. For the `Q[{s₁,s₂}]` example, `figure3_hedges` checks the two depicted hedges and `figure3_hitting_iff_v2` proves that every hitting set contains `v₂`. `figure3_singleton_optimum` proves that `{v₂}` is optimal for any cost monotone under inclusion, which includes the paper’s additive nonnegative intervention costs. After deleting `v₂`, `figure3_empty_union_case` checks the empty-union case on the same graph. [Figure 2](https://jmlr.org/papers/volume26/22-1516/22-1516.pdf#page=5) · [Figure 3](https://jmlr.org/papers/volume26/22-1516/22-1516.pdf#page=6) · [Lemma 3 example](https://jmlr.org/papers/volume26/22-1516/22-1516.pdf#page=9)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JMLR 26 (2025) | Source comparison of Definitions 2, 5 and Algorithm 1 | `gpt-6.3-astra` | `persistent` | The strict containment in Definition 2 matters. With no proper hedge the literal union is empty while the iteration retains S. |

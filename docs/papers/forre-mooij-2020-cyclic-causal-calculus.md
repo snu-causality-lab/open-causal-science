@@ -22,3 +22,9 @@ These results verify the graphical premises on the published figure. The passage
 ## Consolidated districts
 
 Definition 9.1 adds directed strongly connected components to the bidirected connections used to form districts. `mem_consolidatedDistrict_iff` proves that the finite search returns exactly the vertices reachable by those two kinds of steps. `same_consolidated_district_equivalence` proves that membership is an equivalence relation, and `same_members_of_shared_vertex` proves that overlapping districts have the same members. These are graph results for the district operation used in §9. Kernel factorization and the recursive cyclic ID algorithm remain separate obligations. [UAI proceedings, Definition 9.1](https://proceedings.mlr.press/v115/forre20a/forre20a.pdf#page=8) [ConsolidatedDistrict.lean](../../OpenCausalScience/Papers/ForreMooij2020/ConsolidatedDistrict.lean)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | PMLR 115 (2020) | Source comparison of Figure 1, Definition 4.2 and Theorem 8.2 | `gpt-6.3-astra` | `persistent` | The example uses a feedback component. The walk criterion and the adjustment conclusion serve different purposes. |

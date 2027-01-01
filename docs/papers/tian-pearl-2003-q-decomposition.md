@@ -80,3 +80,9 @@ the SCM as the input graph. When every full assignment has positive observationa
 `successful_identify_eq_Q` proves that running the plan on the supplied
 causal factor and returning a kernel yields the target factor.
 Figure 7's fixed-point branch returns no kernel. [Figure 7](https://ftp.cs.ucla.edu/pub/stat_ser/R290-L.pdf#page=26)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UCLA R-290-L (2003) | Source comparison of Lemmas 3–4 and the Identify recursion | `gpt-6.3-astra` | `persistent` | Ancestral marginalization and c-component factorization are separate steps. Part (ii) of Lemma 4 supplies the prefix ratios. |

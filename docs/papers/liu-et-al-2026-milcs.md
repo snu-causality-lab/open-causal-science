@@ -192,3 +192,9 @@ From the repository root:
 lake build
 lake env lean OpenCausalScience/Axioms.lean
 ```
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | arXiv 2612.10686v1, PDF and source archive | Source comparison of Appendix G, Proposition 1 | `gpt-6.3-astra` | `persistent` | The archived Arxiv.tex states soundness of every OrientG orientation under oracle tests. The objection concerns a single tail. |

@@ -34,3 +34,9 @@ The [FCI+ record](claassen-et-al-2013-fci-plus.md) takes the ancestry of recorde
 ## What remains open
 
 Lemmas 3 and 4, the completeness results of Sections 4 and 5, and LoCI's Algorithm 2 and Theorem 1 remain open. Theorem 1's completeness argument uses augmented FCI completeness and Zhang's result on invariant arrowheads. The [Zhang (2008) record](zhang-2008-fci-orientation-rules.md) covers individual orientation rules. [Theorem 1, p. 7](https://arxiv.org/pdf/1202.3711#page=7) · [Discussion, p. 8](https://arxiv.org/pdf/1202.3711#page=8) · [Proof sketch of Theorem 1, p. 9](https://arxiv.org/pdf/1202.3711#page=9)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2011, arXiv 1202.3711v1 | Source comparison of §2.1, Lemma 2 and Appendix A | `gpt-6.3-astra` | `persistent` | The two implications use minimal changes of dependence with the selection set fixed. The record limits its proof to the stated DAG setting. |

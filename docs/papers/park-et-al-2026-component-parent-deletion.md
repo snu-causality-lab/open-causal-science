@@ -27,3 +27,9 @@ the deleted edge in the original DAG. Thus both incoming arrows of the new
 unshielded collider are retained compelled edges. The proof covers graph
 validity in Theorem 2. Score formulas, search dynamics and empirical results
 have separate scopes.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2026, PMLR 337 | Source comparison of Theorem 2 | `gpt-6.3-astra` | `persistent` | The result establishes validity of component-wise parent deletion on CPDAGs. The search procedure has a separate scope. |

@@ -31,3 +31,9 @@ lake build OpenCausalScience.Papers.LeeHonavar2016RpCD.RpCDBounded \
 ```
 
 The top-level [axiom report](../../OpenCausalScience/Axioms.lean) lists transitive dependencies of the reported statements.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2016 and proposed CUT erratum of 2026-11-27 | Source comparison of §4.1.1 and Theorem 9 | `gpt-6.3-astra` | `persistent` | The CUT changes concern the triple construction. The reference learner assumes an exact oracle and uses the proposed correction. |

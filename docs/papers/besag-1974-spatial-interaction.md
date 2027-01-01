@@ -7,3 +7,9 @@ Julian Besag, *Spatial Interaction and the Statistical Analysis of Lattice Syste
 [The shared clique factorization formalization](../../OpenCausalScience/Papers/Grimmett1973/CliqueFactorization.lean) gives the positive rational counterpart on a finite graph. Anchor values play the role of reference states. `positive_clique_factorization` constructs positive clique-local factors from the cross-product conditions for pairs of nonneighbors. `clique_factors_imply_pairwise_markov` proves the reverse implication. The proof uses multiplicative interactions instead of the additive potentials obtained by taking logarithms. [Grimmett companion](grimmett-1973-random-fields.md)
 
 The checked result concerns the representation of the joint table. Besag's spatial examples and estimation methods have a different scope. [Lean toolchain](../../lean-toolchain)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JRSS B 36 (1974) | Source comparison of §§2–3 and publication pages | `gpt-6.3-astra` | `persistent` | The article runs through p. 225. The scan includes the subsequent discussion. Positivity is material to the representation. |

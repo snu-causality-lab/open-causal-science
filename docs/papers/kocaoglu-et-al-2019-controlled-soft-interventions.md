@@ -32,7 +32,7 @@ and reproduces all 160 pairwise d-separation answers over the four
 observed variables and `F_X`. Each of the two augmented graphs gives
 the same answers, and `F_X` and `Y` are inseparable by observed
 conditioning. The figure suppresses the isolated root corresponding
-to the empty self-comparison. [Figure 2 and Theorem 2](https://proceedings.neurips.cc/paper/2019/file/c3d96fbd5b1b45096ff04c04038fff5d-Paper.pdf#page=7)
+to the empty self-comparison. [Figure 2](https://proceedings.neurips.cc/paper/2019/file/c3d96fbd5b1b45096ff04c04038fff5d-Paper.pdf#page=6) · [Theorem 2](https://proceedings.neurips.cc/paper/2019/file/c3d96fbd5b1b45096ff04c04038fff5d-Paper.pdf#page=7)
 
 The cross-regime d-separation equivalence in Proposition 1(2), the
 probability characterization in Theorem 2, and the learning algorithm
@@ -40,3 +40,9 @@ remain open in Lean. The [public CGA augmented MAG routine](https://github.com/s
 compares the projected graphs and replays the two source candidates.
 The [2020 extension](jaber-et-al-2020-unknown-soft-targets.md) allows both
 targets and mechanism labels to vary across candidate pairs.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2019 | Source comparison of Definition 3 and Figure 2 | `gpt-6.3-astra` | `persistent` | The augmentation uses symmetric differences of known targets. Different mechanisms on a shared target require the later formulation. |

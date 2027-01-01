@@ -18,3 +18,9 @@ The [triangle replay](../../replay/SingleCliqueRound.lean) reproduces the ordina
 lake build OpenCausalScience.Papers.ChooShiragur2023RAdaptivity.SingleCliqueRound
 lake env lean -DwarningAsError=true replay/SingleCliqueRound.lean
 ```
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2023, PMLR 216 | Source comparison of Algorithm 2, current and last rounds | `gpt-6.3-astra` | `persistent` | The unresolved clique gives a batch of singleton targets. The record separates this special case from the general adaptive bound. |

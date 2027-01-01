@@ -57,7 +57,7 @@ measured ancestors of outcome, selection and the required conditioning
 variables do so. The proof maps a path in the unblocked ancestral
 moral graph for the canonical set to a path for any candidate. Figure
 2 checks that `{W₁,W₂}` and `{W₂,Z₃}` pass when added to
-`X`, while `{W₂,Z₁,Z₂}` fails. [Theorems 2–3 and Figure 2](https://ftp.cs.ucla.edu/pub/stat_ser/r425.pdf#page=4)
+`X`, while `{W₂,Z₁,Z₂}` fails. [Figure 2 and Theorem 2](https://ftp.cs.ucla.edu/pub/stat_ser/r425.pdf#page=4) · [Theorem 3](https://ftp.cs.ucla.edu/pub/stat_ser/r425.pdf#page=5)
 
 ## Selection-backdoor formula
 
@@ -68,3 +68,9 @@ supported conditional independence from selection within each
 one in the selected sample. The weights are the population `P(z)`.
 The graph-to-adjustment step is a premise of the Lean statement.
 [Theorem 5](https://ftp.cs.ucla.edu/pub/stat_ser/r425.pdf#page=6)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AAAI 2014, R-425 | Source comparison of Theorems 1–3 and 5 | `gpt-6.3-astra` | `persistent` | The selection-backdoor formula needs the indicated population information. The selected-only case uses a different premise. |

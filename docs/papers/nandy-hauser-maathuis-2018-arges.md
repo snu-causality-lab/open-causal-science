@@ -35,3 +35,9 @@ Property (p6) states that if an interior vertex $X_s$ of the chosen path is a pa
 ## What remains open
 
 The statistical results remain open, including Corollary 4.1, ARGES consistency in Theorems 4.2 and 4.3, the high-dimensional results of Section 5, Theorem 6.1 and the nonparanormal extension in Section 7.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | arXiv 1507.02608v6 and supplement | Source comparison of Theorem 4.1 and supplement p. 15, (p5)–(p6) | `gpt-6.3-astra` | `persistent` | The supplement applies (p5) to both neighbors although its index range excludes the first endpoint. The companion uses the next neighbor. |

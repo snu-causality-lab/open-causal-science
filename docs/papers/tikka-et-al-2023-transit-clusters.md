@@ -70,7 +70,7 @@ insufficient for this lift.
 
 With a full observational source and the query outside the cluster,
 plainness or an observed vertex that is both a receiver and emitter
-suffices. [Tabell, Tikka and Karvanen (2026), Theorems 17–19](https://www.jmlr.org/papers/volume27/25-1140/25-1140.pdf#page=15)
+suffices. [Tabell, Tikka and Karvanen (2026), Theorems 17–18](https://www.jmlr.org/papers/volume27/25-1140/25-1140.pdf#page=14) · [Theorem 19](https://www.jmlr.org/papers/volume27/25-1140/25-1140.pdf#page=15)
 
 ## Contraction and acyclicity
 
@@ -79,3 +79,9 @@ acyclicity in Lemma 6. The Figure 4(a) check verifies that
 $\{r,e\}$ is a transit cluster with a latent external parent of its
 receiver. [Contraction and acyclicity](../../OpenCausalScience/Papers/TikkaEtAl2023/TransitClusters.lean) ·
 [Figure 4(a)](../../OpenCausalScience/Papers/TikkaEtAl2023/Figure4A.lean)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JMLR 24(195), 2023 | Source comparison of Definition 29, Theorem 32 and the standard district interpretation | `gpt-6.3-astra` | `persistent` | **Corrected.** The printed path can contain a hidden vertex without satisfying the usual district test. Substitution of the usual test leaves the separate contraction example. The comparison starts with Theorems 17–18 on PDF p. 14. |

@@ -39,3 +39,9 @@ implications of Theorem 4 remain open in this formalization.
 
 Source checked against the proceedings PDF, SHA-256
 `3b372c944ebcae51e2842c1e5ddef22daeaf06cf106709e4931d4a86670ddece`.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2009, PMLR R7 | Source comparison of §§2–4 and the recursive partition in Figures 1–2 | `gpt-6.3-astra` | `persistent` | The partition uses successive head removals. The graph calculations and the general distributional factorization have different scopes. |

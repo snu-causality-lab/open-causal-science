@@ -14,3 +14,9 @@ indicators with uncorrelated measurement errors.
 
 The general graphical interpretation of tetrads and the clustering guarantee
 for BuildPureClusters remain open here.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JMLR 7 (2006) | Source comparison of §3 and the BuildPureClusters procedure | `gpt-6.3-astra` | `persistent` | The measurement example uses the single-factor covariance equations. The procedure also requires discovery and purification steps. |

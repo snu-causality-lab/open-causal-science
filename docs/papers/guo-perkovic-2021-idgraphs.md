@@ -26,3 +26,9 @@ the executable shortest offending path search to the split tree, nonempty
 identifying leaves, and the pairwise functional distinction and minimal
 enumeration in Theorem 3(i)–(ii). Budgets bound operations in the Python
 planner. [CGA implementation and tests at `61cc073`](https://github.com/snu-causality-lab/cga/blob/61cc073a94cba296da1a539e0325eec16d5e355c/tests/python/test_mpdag_identification.py)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AISTATS 2021, PMLR 130 | Source comparison of IDGraphs Algorithm 1 and Theorem 3 | `gpt-6.3-astra` | `persistent` | The split uses the first undirected edge on a shortest obstructing path. The class partition and effect comparison are separate claims. |

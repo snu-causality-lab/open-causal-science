@@ -30,3 +30,4 @@ The walk formulation allows repeated vertices and includes every path-shaped vis
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [JMLR 9, pp. 1437–1474](https://www.jmlr.org/papers/v9/zhang08a.html) | Definition 8, Figure 6 and Lemma 9. The collider-path parent condition applies to interior vertices. A positive MAG and a one-edge negative control distinguish the parent condition from adjacency. | `gpt-6.2-sol` | `ultra` | [Visibility and inducing walks](#visibility-and-inducing-walks) |
+| 2027-01-01 | JMLR 9 (2008), pp. 1437–1474 | Source comparison of Definition 8, Lemma 9, Figure 6 and Appendix B | `gpt-6.3-astra` | `persistent` | The visibility test uses a witness nonadjacent to the head. The inducing-path argument uses the representing DAG premise of the lemma. |

@@ -60,3 +60,9 @@ ordinary open-walk criterion. The same conditioning set leaves them
 
 The general transfer from a cyclic graph to an acyclification, and the
 FCI output and orientation guarantees, remain open in Lean.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2020, PMLR 124 and supplement | Source comparison of Definition 3, Figure 2 and §A.1.1 | `gpt-6.3-astra` | `persistent` | The example compares σ-separation on a cycle with ordinary separation after acyclification. The acyclic equality has a narrower premise. |

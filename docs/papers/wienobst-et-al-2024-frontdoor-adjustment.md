@@ -43,3 +43,9 @@ greatest set. The paper's `O(|V| + |E|)` bound applies to its traversal.
 computes `{A, D}` with `{A, B, C, D}` allowed, including when `D` is required.
 It returns `none` when `B` is required or `D` is excluded. The latent vertices
 remain in the graph and outside the allowed set. [Figure 2](https://arxiv.org/html/2211.16468v4#S3.F2)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AAAI 2024 and arXiv 2211.16468v4 | Source comparison of §3, Theorem 2 and Algorithms 1–2 | `gpt-6.3-astra` | `persistent` | The candidate restriction precedes the greatest-subset search. The output must retain the required mediators and intercept the directed paths. |

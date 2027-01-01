@@ -96,3 +96,4 @@ The UAI PDF has SHA-256
 | Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-19 | [UAI 2006 proceedings](https://escholarship.org/uc/item/4s66k31k) | Corollary 2 and Figure 1(a). Two positive binary models agree observationally, disagree on the reduced-without-exchange marginal, and agree on the conditional after Rule 2. | `gpt-6.2-sol` | `ultra` | [Paper record](shpitser-pearl-2006-conditional-idc.md) |
+| 2027-01-01 | UAI 2006, R-329 Appendum (May 2007), arXiv 1207.4161v1 and 2307.03750v1 | Source comparison of §6, Lemma 3, Corollary 2 and the two later corrections | `gpt-6.3-astra` | `persistent` | The Appendum explicitly retracts the claim about Tian's procedure. The later hedge example bears separately on the empty-conditioning case. |

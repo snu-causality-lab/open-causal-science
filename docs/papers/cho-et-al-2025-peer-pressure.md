@@ -11,7 +11,7 @@ The source is the CVPR 2025 paper *PEER Pressure: Model-to-Model
 Regularization for Single Source Domain Generalization* and its
 supplement. The main PDF has SHA-256
 `60a2d19d0f809a3ff4e660c5feb340e2e9b05f083cffa5010911a0011ec4b758`
-and the supplement PDF has SHA-256
+and the earlier review recorded this SHA-256 for the supplement
 `ed8b4508ef2d2a85d78e70dc68e38200663f8f59e6ec26292bb6dc38cc04575c`.
 [Proceedings PDF](https://openaccess.thecvf.com/content/CVPR2025/papers/Cho_PEER_Pressure_Model-to-Model_Regularization_for_Single_Source_Domain_Generalization_CVPR_2025_paper.pdf) ·
 [Supplement PDF](https://openaccess.thecvf.com/content/CVPR2025/supplemental/Cho_PEER_Pressure_Model-to-Model_CVPR_2025_supplemental.pdf) ·
@@ -41,7 +41,7 @@ mutual information is also lower, as proved by
 `better_barlow_can_lower_gaussian_mi`. The check concerns the
 ordering of the population objectives. Bounds under other assumptions
 and empirical test performance are separate questions.
-[Supplement §B.2](https://openaccess.thecvf.com/content/CVPR2025/supplemental/Cho_PEER_Pressure_Model-to-Model_CVPR_2025_supplemental.pdf#page=3) ·
+[Supplement §B.2, Eq. (6)](https://openaccess.thecvf.com/content/CVPR2025/supplemental/Cho_PEER_Pressure_Model-to-Model_CVPR_2025_supplemental.pdf#page=3) ·
 [Gaussian formula, MIT 6.441 §2.3](https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=25)
 
 ## Finite-batch normalization and averaging
@@ -61,3 +61,9 @@ shows that predictors can agree at both snapshots and differ at the
 averaged parameters.
 [Algorithm 1 and Eq. (4)](https://openaccess.thecvf.com/content/CVPR2025/papers/Cho_PEER_Pressure_Model-to-Model_Regularization_for_Single_Source_Domain_Generalization_CVPR_2025_paper.pdf#page=5) ·
 [Supplement Eq. (5)](https://openaccess.thecvf.com/content/CVPR2025/supplemental/Cho_PEER_Pressure_Model-to-Model_CVPR_2025_supplemental.pdf#page=2)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | CVPR 2025 and supplement | Source comparison of Eq. (2), §4.3, Algorithm 1 and Supplement §B.2, Eqs. (5)–(6) | `gpt-6.3-astra` | `persistent` | The encoder assignments differ. Supplement Eq. (6) uses empirical cross-correlations. The Lean comparison concerns the population objective. The indexed text was available, but the supplement file hash could not be recomputed. |

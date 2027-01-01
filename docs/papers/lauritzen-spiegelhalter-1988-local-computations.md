@@ -26,3 +26,9 @@ intersection is supported by the [elimination-bag construction](lauritzen-speed-
 Refining the paper's absorption updates and both propagation passes,
 and combining graph construction with the full probability algorithm,
 are separate obligations.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JRSS B 50 (1988) | Source comparison of Clique potentials and separator updates | `gpt-6.3-astra` | `persistent` | The source develops local probability computations. The local proof covers division-free upward messages on a given tree. |

@@ -2,7 +2,7 @@
 
 <!-- topic: Discovery -->
 
-Colombo and Maathuis show that the sample version of PC depends on the order of the variables. They modify its adjacency search so that edge deletions within a level do not change the adjacency sets used at that level (PC-stable), and they decide v-structures from all separating sets in the adjacency sets of the endpoints (CPC- and MPC-stable). The checked source is the JMLR article, volume 15 (2014), pages 3921–3962; PDF page $k$ is journal page $3920 + k$. [Algorithm 3.2](https://jmlr.org/papers/volume15/colombo14a/colombo14a.pdf#page=6) · [Examples 1–3](https://jmlr.org/papers/volume15/colombo14a/colombo14a.pdf#page=9) · [Theorems 2 and 3](https://jmlr.org/papers/volume15/colombo14a/colombo14a.pdf#page=12) · [Algorithm 4.1 and Example 4](https://jmlr.org/papers/volume15/colombo14a/colombo14a.pdf#page=13) · [Section 4.2 and Theorem 4](https://jmlr.org/papers/volume15/colombo14a/colombo14a.pdf#page=14) · [Theorem 5 and Example 5](https://jmlr.org/papers/volume15/colombo14a/colombo14a.pdf#page=15)
+Colombo and Maathuis show that the sample version of PC depends on the order of the variables. They modify its adjacency search so that edge deletions within a level do not change the adjacency sets used at that level (PC-stable), and they decide v-structures from all separating sets in the adjacency sets of the endpoints (CPC- and MPC-stable). The checked source is the JMLR article, volume 15 (2014), pages 3921–3962; PDF page $k$ is journal page $3920 + k$. [Algorithm 3.2](https://jmlr.org/papers/volume15/colombo14a/colombo14a.pdf#page=6) · [Examples 1–2](https://jmlr.org/papers/volume15/colombo14a/colombo14a.pdf#page=9) · [Example 3](https://jmlr.org/papers/volume15/colombo14a/colombo14a.pdf#page=10) · [Theorems 2 and 3](https://jmlr.org/papers/volume15/colombo14a/colombo14a.pdf#page=12) · [Algorithm 4.1 and Example 4](https://jmlr.org/papers/volume15/colombo14a/colombo14a.pdf#page=13) · [Section 4.2 and Theorem 4](https://jmlr.org/papers/volume15/colombo14a/colombo14a.pdf#page=14) · [Theorem 5 and Example 5](https://jmlr.org/papers/volume15/colombo14a/colombo14a.pdf#page=15)
 
 ## Model
 
@@ -60,3 +60,9 @@ Steps 2–3 are formalized only as far as the [conservative PC companion](ramsey
 - statistical tests: the table is fixed.
 
 [Meek orientation companion](meek-1995-orientation.md)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JMLR 15 (2014) | Source comparison of Algorithms 3.2 and 4.1, §4.2 | `gpt-6.3-astra` | `persistent` | PC-stable freezes the candidate adjacencies for an entire depth. Collider decisions and later orientations need their own order conditions. |

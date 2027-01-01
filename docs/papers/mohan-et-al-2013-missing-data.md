@@ -13,3 +13,9 @@ Theorem 2 concerns the joint distribution of the substantive variables. It assum
 ## Recovery with cross-censoring
 
 Figure 3(b) has arrows from `X` to `Y` and to the response indicator of `Y`, and from `Y` to the response indicator of `X`. [CrossCensoring.lean](../../OpenCausalScience/Papers/MohanEtAl2013/CrossCensoring.lean) checks the separating statements and the failure of the two unconditional separations. `recover_cross_censoring` proves Equation (5) for binary rational laws of this form on supported strata. A numerical example constructed on the published graph recovers all four target cells and shows how normalizing the complete cases can instead give a biased cell. [Example 5 and Equation (5)](https://proceedings.neurips.cc/paper/2013/file/0ff8033cf9437c213ee13937b1c4c455-Paper.pdf#page=6) · [Figure 3(b)](https://proceedings.neurips.cc/paper/2013/file/0ff8033cf9437c213ee13937b1c4c455-Paper.pdf#page=8)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | NeurIPS 2013 | Source comparison of Theorem 2 and Example 5 | `gpt-6.3-astra` | `persistent` | The joint-recovery criterion restricts response mechanisms. The paper uses zero to indicate observation. |

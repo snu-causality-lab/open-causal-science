@@ -55,7 +55,7 @@ reference cells have support. The proof starts with the conditional
 ratios. Deriving them from the observed proxies and extending the
 argument to an arbitrary number of response variables are separate
 parts of Theorem 3.
-[Equation (2) and Theorem 3](https://proceedings.mlr.press/v119/nabi20a/nabi20a.pdf#page=6)
+[Equation (2)](https://proceedings.mlr.press/v119/nabi20a/nabi20a.pdf#page=7) · [Theorem 3](https://proceedings.mlr.press/v119/nabi20a/nabi20a.pdf#page=8)
 
 ## Reconstruction from masked pattern masses
 
@@ -87,3 +87,9 @@ when supported substantive values form a Cartesian product.
 their observed pattern sums, with nonzero supported cells and
 nonzero masked masses. The arbitrary colluding-path nonidentification
 construction remains open.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | ICML 2020, PMLR 119 | Source comparison of Theorems 1–4 | `gpt-6.3-astra` | `persistent` | **Corrected.** Eq. (2) and Theorem 3 are on PDF pp. 7 and 8. The DAG criterion uses self-censoring and colluders. The mixed-graph extension uses colluding paths and response positivity. |

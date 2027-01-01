@@ -10,3 +10,9 @@
 ## The sufficient direction
 
 [Equivalence.lean](../../OpenCausalScience/Papers/VermaPearl1990/Equivalence.lean) proves `same_dConnections_iff_same_signature` for arbitrary finite DAGs with the same labelled vertex universe. From equality of skeletons and unshielded colliders, the [covered-reversal construction](chickering-1995-covered-reversals.md) reaches the target edge function. Each reversal preserves the query answers, and equal edge functions give the same answers for any choice of topological ranks. The theorem `signaturesMatch_iff_same_dConnections` relates the executable signature test to this equivalence.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 1990, arXiv 1304.1108v1 | Source comparison of Lemmas 1–2 and Theorem 1 | `gpt-6.3-astra` | `persistent` | The paper's links and uncoupled head-to-head patterns correspond to the skeleton and unshielded colliders. |

@@ -158,3 +158,9 @@ in §7. [Lean counterexample](../../OpenCausalScience/Papers/KarlssonEtAl2026/Va
 The modules use the root Lean package and its pinned toolchain. `lake build`
 includes all three modules. Run `lake env lean -DwarningAsError=true
 OpenCausalScience/Axioms.lean` for the axiom reports.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AISTATS 2026, PMLR 300 | Source comparison of Theorem 1, Lemma 1, §4.2 and Appendix A.2 | `gpt-6.3-astra` | `persistent` | The variance objection uses varying assignment probability. The cross term concerns a separate algebraic step, leaving the pseudo-risk identity distinct. |

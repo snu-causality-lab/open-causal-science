@@ -46,7 +46,7 @@ minimizes the worst-case **unoriented clique number** after an experiment
 whose target may contain several vertices. Algorithm 2 scans vertices by
 label and keeps the first minimizer. Proposition 4 returns the empty
 selection if the current graph has no line. [Eq. (1), p. 928](https://people.math.ethz.ch/~peterbu/Files/Manuscripts/active-learning.pdf#page=3) ·
-[Proposition 4 and Algorithm 2, pp. 930–931](https://people.math.ethz.ch/~peterbu/Files/Manuscripts/active-learning.pdf#page=6)
+[Proposition 4, p. 930](https://people.math.ethz.ch/~peterbu/Files/Manuscripts/active-learning.pdf#page=5) · [Algorithm 2, p. 931](https://people.math.ethz.ch/~peterbu/Files/Manuscripts/active-learning.pdf#page=6)
 
 [OptSingle.lean](../../OpenCausalScience/Papers/HauserBuhlmann2014/OptSingle.lean)
 proves the graphical form of Lemma 2. In a conservative intervention class,
@@ -97,3 +97,9 @@ scores. A general proof that the clique-prefix LexBFS step produces
 such representatives and the proof of Proposition 5 are separate.
 The proofs concern graphical classes. The probability-model step in
 Theorem 10(i) of the 2012 paper remains open.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Int. J. Approx. Reason. 55 (2014) | Source comparison of Figure 3(c), Algorithm 2 and coloring construction | `gpt-6.3-astra` | `persistent` | The second row reports four remaining edges where only three undirected edges remain. Color 4 needs three bits in ordinary binary. |

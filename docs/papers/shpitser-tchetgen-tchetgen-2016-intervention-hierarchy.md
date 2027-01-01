@@ -42,3 +42,9 @@ mediator path leaves the direct route uncovered, and giving the routes
 different values fails agreement. Theorem 5.2's general nonidentification
 result for edge-inconsistent paths requires a separate proof.
 [Annals of Statistics, §5.3](https://arxiv.org/pdf/1411.2127#page=26)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Annals of Statistics 44 (2016), arXiv 1411.2127v3 | Source comparison of Lemmas 5.6–5.7 and Theorem 5.2 | `gpt-6.3-astra` | `persistent` | The edge g-formula uses the intervention value at the receiving node. Reducing selected paths to this operation requires edge consistency for the outcomes. |

@@ -10,3 +10,9 @@ Chickering's local transformation gives a way to move between equivalent DAGs wh
 - [Transformation.lean](../../OpenCausalScience/Papers/Chickering1995/Transformation.lean) proves the sequence existence in Theorem 2. `reversal_sequence` takes DAGs with the same d-separation queries and reaches the target edge function through covered reversals. `reversal_sequence_of_same_signature` obtains the sequence directly from the common skeleton and unshielded colliders. Each step reverses an edge that differs from the target, introduces no new differences and preserves d-separation.
 
 The sequence theorem records the allowed steps and the final edge function. The proof uses the number of differing arrows as a decreasing measure. The greedy search operators and their large-sample guarantees belong to a separate paper. [Chickering's greedy search paper](https://jmlr.org/papers/v3/chickering02b.html)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 1995, arXiv 1302.4938v1 | Source comparison of Lemma 2 and Theorem 2 | `gpt-6.3-astra` | `persistent` | The local test is for covered reversals. Sequencing reversals within an equivalence class is distinct from a GES search guarantee. |

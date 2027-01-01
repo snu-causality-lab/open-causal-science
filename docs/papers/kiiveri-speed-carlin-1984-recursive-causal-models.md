@@ -22,3 +22,9 @@ The companion on [directed Markov fields](lauritzen-et-al-1990-directed-markov-f
 handles a finite rational law and its recursive factorization. The
 1984 result additionally treats an undirected graph on the exogenous
 variables.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | J. Aust. Math. Soc. A 36 (1984) | Source comparison of Example 3, p. 41 | `gpt-6.3-astra` | `persistent` | The directed constraint conditions on 1. The skeleton constraint also conditions on 4. |

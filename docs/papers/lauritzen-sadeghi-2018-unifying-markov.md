@@ -27,3 +27,9 @@ multivariate regression records give their own scopes.
 
 Source checked against arXiv:1608.05810v4, PDF SHA-256
 `a0d8d18810b5bf45c0fa3f16988413da63dd344eb207f4fd2d7d9155245d27fd`.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Ann. Statist. 46 (2018) and arXiv 1608.05810v4 | Source comparison of §3.2, Lemma 2 and Theorem 2 | `gpt-6.3-astra` | `persistent` | Lemma 2 compares separation criteria for summary graphs. The local graphoid results have their own marked-graph domain. |

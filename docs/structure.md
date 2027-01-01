@@ -49,7 +49,7 @@ An established counterexample, author correction, or checked discrepancy can be 
 > **Verified counterexample** · [Theorem 2, necessity](#where-the-selected-only-rc-procedure-stops) · RC stops on a graph where selected-only adjustment recovers the effect.
 ```
 
-The other supported labels are **Author correction** and **Verified discrepancy**. Published examples that illustrate a theorem already stated in the paper stay in their ordinary sections.
+Use **Author correction** for an author-issued correction and **Proposed AI correction** for an unofficial revision awaiting author review. Use **Verified discrepancy** for a checked mismatch between statements or between a statement and its example. Published examples that illustrate a theorem already stated in the paper stay in their ordinary sections.
 
 Regenerate the topic index after adding or editing a record.
 
@@ -104,6 +104,53 @@ that a particular model already checked the claim.
 Keep a shared source review in the OCS paper record and link to it from
 CGA. A CGA-specific review should identify the code revision and the
 public API or fixture checked.
+
+### Incremental source checks
+
+The [Markdown review table](fact-checks.tsv) records the last source
+comparison for each document. Run the [status script](../scripts/review-status.py)
+from this checkout. Use `--show` to read one record or `--repo` to check a
+separate CGA checkout.
+
+```sh
+python3 scripts/review-status.py
+python3 scripts/review-status.py --show docs/papers/runge-2021-o-set.md
+python3 scripts/review-status.py --repo ../cga
+```
+
+The script compares the exact Markdown bytes and the local files listed in
+`inputs`. It reports new, changed and removed documents and changes to those
+inputs. Use `--model MODEL_ID` when you need a review by a particular model.
+Use `--source URL FILE` to compare a local copy with a reviewed edition.
+Copy the URL before `#sha256=` from the table. Supply the actual PDF,
+archive, supplement or raw source file, even when the URL leads to a
+landing page. A URL without a digest records a citation only. The script
+never downloads a new edition.
+
+Reuse a `checked` or `corrected` result within its recorded scope.
+`corrected` means the review led to an edit in this repository. The
+finding describes what changed. An `open` row names the missing evidence
+and stays visible on every run. Revisit only the unresolved question or
+the claims affected by a change. These comparisons do not establish
+proof soundness, test results or changes in unlisted dependencies.
+
+Exit status 0 means no changes were detected, even if questions remain
+open. Status 1 reports changes and status 2 indicates invalid input.
+Run `python3 scripts/test_review_status.py` to check the reporting logic.
+
+After a manual check, preserve earlier paper history, rebuild the index
+if needed and update the affected rows. Record the date, model, effort,
+runner version, base Git revision, edition, scope, finding and sources.
+The revision identifies the starting checkout. The hashes include local
+edits. To print the document and input hashes, run the following command.
+Repeat `--input PATH` to supply a replacement list of local evidence files.
+
+```sh
+python3 scripts/review-status.py --fingerprint README.md
+```
+
+The script never writes a review. Review any changed evidence before
+replacing its hashes.
 
 ## Naming
 

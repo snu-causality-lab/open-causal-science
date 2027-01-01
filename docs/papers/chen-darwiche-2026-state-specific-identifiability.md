@@ -15,3 +15,9 @@ Proposition 6 separates identification of one intervention and outcome state fro
 `Model.entry_level_identifiable` then proves equality of that cell across compatible parameterizations with the same positive observed law.
 
 The two published parameterizations satisfy the same context-specific constraint and give exactly the same twelve strictly positive observed cells. Their `P(J = 1, S = 1 | do(Y = 0))` cells equal `99/400` and `99/20000`. The latent conditional tables may contain zero cells under the paper's positivity condition. `state_identifiable_variable_not_identifiable` combines these two results. The positive direction follows directly from the Figure 1(a) factorization and truncation. Algorithm 1 and the other separation propositions remain open here.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2026, PMLR 337 | Source comparison of Figure 1(a), Proposition 6 and Appendix D.2 | `gpt-6.3-astra` | `persistent` | The example separates one state-specific effect from identification for all states. The entry-level context and positivity restriction matter. |

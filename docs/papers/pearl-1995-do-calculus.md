@@ -100,3 +100,9 @@ cell and readouts using only their declared endpoint coordinates.
 Deriving that tabulation directly from a general structural causal
 model, including the graph construction for earlier and simultaneous
 actions, is a separate probability-model step.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | AISTATS 1995, PMLR R0 | Source comparison of Theorem 4.1, Eqs. (10)–(11) | `gpt-6.3-astra` | `persistent` | Observation deletion and action–observation exchange have different cut graphs. Division in the finite result requires supported cells. |

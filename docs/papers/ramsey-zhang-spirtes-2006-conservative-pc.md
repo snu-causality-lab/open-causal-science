@@ -52,3 +52,9 @@ Several parts of the source are not formalized:
 - the simulations of Section 4.
 
 [PC companion](spirtes-glymour-1991-pc.md) · [Meek orientation companion](meek-1995-orientation.md)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | UAI 2006, arXiv 1206.6843v1 | Source comparison of Implication 1, step S3′ and Theorem 1 | `gpt-6.3-astra` | `persistent` | The oracle result assumes Markov and adjacency-faithfulness. Disagreement about the center vertex gives an ambiguous triple. |

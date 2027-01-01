@@ -23,3 +23,9 @@ The Lean equalities use score increments. Equations (7)–(8) give the single-ar
 
 
 Theorem 7's printed statement omits that descendant condition. In the DAG $A\leftarrow X\to Y$, the O-set defined there is empty and $\{X\}$ is a valid adjustment set. For example, let $X$ be an observed fair bit and let $A$ and $Y$ each match $X$ with probability $3/4$, independently given $X$. Then $P(Y=1\mid A=1)=5/8$ while $P(Y=1\mid do(A=1))=1/2$, so empty adjustment fails. This example concerns the scope of Theorem 7. The Lean comparison assumes the two d-separations explicitly. [Theorem 7, p. 18](https://www.jmlr.org/papers/volume21/19-1026/19-1026.pdf#page=18)
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | JMLR 21 (2020) and Henckel et al., arXiv 1907.02435v2 | Source comparison of Lemmas 4–5, Theorems 6–7 and Appendix E of the cited paper | `gpt-6.3-astra` | `persistent` | The comparison combines two variance inequalities. The graphical result retains the two separation premises and the outcome-descendant qualification. |

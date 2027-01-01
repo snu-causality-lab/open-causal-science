@@ -6,7 +6,7 @@
 
 > **Verified discrepancy** · [Section 3 example](#graph-examples) · The text says that $Z_1$ and $X$ are initially independent, but the DAG has $Z_1 \to X$; the marginally independent pair is $Z_2$ and $X$.
 
-For an arrow $X \to Y$ in a DAG with measured variables $M$, Theorem 3.4 equates the existence of a conditional instrument and of an ancestral instrument. Section 4 uses nearest separators to search for ancestral instruments. Theorem 4.6 establishes that deciding whether a given $Z$ is a conditional instrument is NP-complete. [IJCAI 2015](https://www.ijcai.org/proceedings/2015/457) · [Definitions 3.2–3.3 and Theorem 3.4](https://ijcai.org/proceedings/2015/0457.pdf#page=2) · [Section 4](https://ijcai.org/proceedings/2015/0457.pdf#page=4)
+For an arrow $X \to Y$ in a DAG with measured variables $M$, Theorem 3.4 equates the existence of a conditional instrument and of an ancestral instrument. Section 4 uses nearest separators to search for ancestral instruments. Theorem 4.6 establishes that deciding whether a given $Z$ is a conditional instrument is NP-complete. [IJCAI 2015](https://www.ijcai.org/proceedings/2015/457) · [Definition 3.2](https://ijcai.org/proceedings/2015/0457.pdf#page=2) · [Definition 3.3 and Theorem 3.4](https://ijcai.org/proceedings/2015/0457.pdf#page=3) · [Section 4](https://ijcai.org/proceedings/2015/0457.pdf#page=4)
 
 ## Conditional and ancestral instruments
 
@@ -44,3 +44,9 @@ For Figure 1(B), `Figure1Coefficients.figure1b_ratio` computes both partial cova
 ## Open
 
 The ratio proof covers one covariate. Deriving vanishing partial covariance from d-separation in a linear structural equation model remains open, along with the running time bounds, Corollary 4.4, the complexity result of Theorem 4.6 and sets of instruments.
+
+## Review history
+
+| Reviewed | Checked edition | Scope | Model ID | Effort | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | IJCAI 2015 and PMLR 115 (2020) | Source comparison of the §3 example, Theorem 3.4 and the search in §4 | `gpt-6.3-astra` | `persistent` | The text names Z₁ as independent of X, despite the direct arrow. The graph gives marginal independence for Z₂ instead. |
